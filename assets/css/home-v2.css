@@ -179,6 +179,16 @@
 }
 .hv2-tab:hover { color: #fff; border-color: rgba(255, 255, 255, .28); }
 .hv2-tab.is-on { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+/* Best sellers 页签：13 个分类；下面一行静态文本链保住 12 条分类页内链与 SKU 数 */
+.hv2-best .hv2-tabs { margin-bottom: 14px; }
+.hv2-famlinks {
+  display: flex; flex-wrap: wrap; gap: 2px 14px; justify-content: center;
+  margin: 0 0 32px; font-size: .84rem; color: var(--text-3); line-height: 1.9;
+}
+.hv2-famlinks .lead { color: var(--text-3); }
+.hv2-famlinks a { color: var(--text-2); text-decoration: none; white-space: nowrap; }
+.hv2-famlinks a:hover { color: var(--primary); }
+.hv2-famlinks .n { color: var(--text-3); font-size: .76rem; margin-left: 5px; }
 .hv2-best .product-grid { grid-template-columns: repeat(4, 1fr); }
 /* Re-skin the shared product card: light studio plate instead of a dark tile */
 .hv2-best .product-thumb { aspect-ratio: 1/1; background: radial-gradient(130% 105% at 50% 12%, #ffffff 0%, #e8ecf1 62%, #d2d9e1 100%); }
@@ -284,6 +294,13 @@
   .hv2-cat.is-lead .hv2-shot { aspect-ratio: 16/10; }
   .hv2-cat.is-lead .hv2-shot img { padding: 24px; }
   .hv2-best .product-grid { grid-template-columns: repeat(2, 1fr); }
+  /* 13 个页签在窄屏改为横向滑动，避免占掉 4 行纵向空间 */
+  .hv2-tabs {
+    flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start;
+    padding-bottom: 8px; scrollbar-width: none;
+  }
+  .hv2-tabs::-webkit-scrollbar { display: none; }
+  .hv2-tab { flex: 0 0 auto; }
   .hv2-apps, .hv2-oem-steps, .hv2-faq-cols { grid-template-columns: 1fr 1fr; }
   .hv2-apps { grid-template-columns: repeat(2, 1fr); }
   .hv2-contact { padding: 34px; }
