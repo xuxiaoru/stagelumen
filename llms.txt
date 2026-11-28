@@ -36,6 +36,7 @@
 ## Catalogue — 632 models in 12 ranges
 ### Pixel & Effects — 81 models (Pixel Bar · Pixel Matrix · Effect Light)
 - Category page: https://www.rigebalighting.com/products?cat=pixel
+- Range page (specs, FAQs, model table): https://www.rigebalighting.com/pixel-effect-lighting
 - RG-TB120S28D-8 — IP65 Outdoor 360 degree ve — https://www.rigebalighting.com/products/pixel/rg-tb120s28d-8
 - RG-EL0001FL-3e144 — 7 Halo Hexagon RGB 3in1 LE — https://www.rigebalighting.com/products/pixel/rg-el0001fl-3e144
 - RG-EL0001FL-3e844 — 7 Halo Hexagon LED Pixel L — https://www.rigebalighting.com/products/pixel/rg-el0001fl-3e844
@@ -43,6 +44,7 @@
 
 ### LED Dance Floor Light — 28 models (3D Mirror · Interactive · Magnetic · Starry · Video · Digital dance floors)
 - Category page: https://www.rigebalighting.com/products?cat=floor
+- Range page (specs, FAQs, model table): https://www.rigebalighting.com/led-dance-floor
 - RG-DDF40S45-V32 — led pole dance stage — https://www.rigebalighting.com/products/floor/rg-ddf40s45-v32
 - RG-VDF44S2976-KV0 — P2.976 Led Video Dance Flo — https://www.rigebalighting.com/products/floor/rg-vdf44s2976-kv0
 - RG-VDF44S391-KV0 — P3.91 Led Video Dance Floo — https://www.rigebalighting.com/products/floor/rg-vdf44s391-kv0
@@ -50,6 +52,7 @@
 
 ### LED Kinetic Winch & Lighting Ball — 19 models (Kinetic Winch · Lifting Ball · Ring · Tube · Special Effects)
 - Category page: https://www.rigebalighting.com/products?cat=kinetic
+- Range page (specs, FAQs, model table): https://www.rigebalighting.com/kinetic-lighting
 - SH-AR15A40AAd-B6Kf — LED circle RGB ring one se — https://www.rigebalighting.com/products/kinetic/sh-ar15a40aad-b6kf
 - TS-MG2D1H4LBS14YT1-N1 — 5KG DMX winch kinetic moto — https://www.rigebalighting.com/products/kinetic/ts-mg2d1h4lbs14yt1-n1
 - EP-LFBA040B1-DhWf — 10KG DMX winch kinetic mot — https://www.rigebalighting.com/products/kinetic/ep-lfba040b1-dhwf
@@ -57,6 +60,7 @@
 
 ### Moving Heads — 64 models (Beam · Spot · Wash · Hybrid · Outdoor IP65)
 - Category page: https://www.rigebalighting.com/products?cat=moving
+- Range page (specs, FAQs, model table): https://www.rigebalighting.com/moving-heads
 - RG-M420BN-KH24 — NEW 420W IP65 Outdoor beam — https://www.rigebalighting.com/products/moving/rg-m420bn-kh24
 - 380W Indoor Beam Light Indoor — 380W Indoor Beam Light Ind — https://www.rigebalighting.com/products/moving/380w-indoor-beam-light-indoor
 - RG-M380B-KOH16 — 380W Outdoor Beam spot was — https://www.rigebalighting.com/products/moving/rg-m380b-koh16
@@ -64,6 +68,7 @@
 
 ### LED PAR & Uplights — 62 models (LED PAR · Battery / Wireless Uplight · Wall Washer & City Color)
 - Category page: https://www.rigebalighting.com/products?cat=par
+- Range page (specs, FAQs, model table): https://www.rigebalighting.com/led-par-uplights
 - RG-W25TB10-Ke120A — 120*10W RGBW 4in1 LED City — https://www.rigebalighting.com/products/par/rg-w25tb10-ke120a
 - RG-W25TB10-Ke96A — 96*10W RGBW 4in1 outdoor L — https://www.rigebalighting.com/products/par/rg-w25tb10-ke96a
 - RG-W25TB8-Ke72 — New Version 72leds 8W outd — https://www.rigebalighting.com/products/par/rg-w25tb8-ke72
@@ -71,6 +76,7 @@
 
 ### LED Profile Spot — 33 models (Ellipsoidal · Fixed 19°/26°/36° · Zoom 15–30° / 25–50° · Tunable · RGBW / RGBAL)
 - Category page: https://www.rigebalighting.com/products?cat=profile
+- Range page (specs, FAQs, model table): https://www.rigebalighting.com/led-profile-spot
 - 300AZ-RGBAL — IP65 PROFILE outdoor RGBAL — https://www.rigebalighting.com/products/profile/300az-rgbal
 - RG-PS300A17T50-W — 300W LED Zoom Profile Ligh — https://www.rigebalighting.com/products/profile/rg-ps300a17t50-w
 - RG-PS300A19F-W — 300W LED Profile Light-Whi — https://www.rigebalighting.com/products/profile/rg-ps300a19f-w
@@ -78,6 +84,7 @@
 
 ### Theatre Lighting — 17 models (Audience Blinder · LED Strobe)
 - Category page: https://www.rigebalighting.com/products?cat=theatre
+- Range page (specs, FAQs, model table): https://www.rigebalighting.com/theatre-lighting
 - RG-TH4B400-W4 — Outdoor led Blinder RGB — https://www.rigebalighting.com/products/theatre/rg-th4b400-w4-2
 - RG-TH4B400-W4 — Outdoor led Blinder White — https://www.rigebalighting.com/products/theatre/rg-th4b400-w4
 - RG-TH8B600S — Eight eyes audience light — https://www.rigebalighting.com/products/theatre/rg-th8b600s
@@ -85,6 +92,7 @@
 
 ### Lasers — 37 models (RGB Laser Systems)
 - Category page: https://www.rigebalighting.com/products?cat=laser
+- Range page (specs, FAQs, model table): https://www.rigebalighting.com/laser-lights
 - RG-LL60000f1LN — Laser — https://www.rigebalighting.com/products/laser/rg-ll60000f1ln
 - 20W Single green label — 20W Single green label — https://www.rigebalighting.com/products/laser/20w-single-green-label
 - 30W Color landmarks — 30W Color landmarks — https://www.rigebalighting.com/products/laser/30w-color-landmarks
@@ -92,6 +100,7 @@
 
 ### LED Gobo & Logo Projector Light — 37 models (Logo & Gobo · Water Wave & Ripple · Aurora & Water Pattern · Multi-Pattern DMX)
 - Category page: https://www.rigebalighting.com/products?cat=gobo
+- Range page (specs, FAQs, model table): https://www.rigebalighting.com/led-gobo-projector
 - RG-GB750L4C0-BK — IP65 High power 700W outdo — https://www.rigebalighting.com/products/gobo/rg-gb750l4c0-bk
 - RG-PJ600BL1S0N1-WK — IP65 600W outdoor rotating — https://www.rigebalighting.com/products/gobo/rg-pj600bl1s0n1-wk
 - RG-GB500L4C0-BK — RG-GB500L4C0-BK IP65 500W — https://www.rigebalighting.com/products/gobo/rg-gb500l4c0-bk
@@ -99,6 +108,7 @@
 
 ### Controllers — 67 models (DMX · Art-Net / sACN Consoles)
 - Category page: https://www.rigebalighting.com/products?cat=controller
+- Range page (specs, FAQs, model table): https://www.rigebalighting.com/dmx-controllers
 - MA-G3A — Controller — https://www.rigebalighting.com/products/controller/ma-g3a
 - MA-G2A — Controller — https://www.rigebalighting.com/products/controller/ma-g2a
 - MA2 — MA2 — https://www.rigebalighting.com/products/controller/ma2
@@ -106,6 +116,7 @@
 
 ### Stage Effect Machines — 59 models (Spark & Flame · CO2 · Fog & Haze · Snow · Bubble & Foam · Dry Ice · Confetti)
 - Category page: https://www.rigebalighting.com/products?cat=effect
+- Range page (specs, FAQs, model table): https://www.rigebalighting.com/stage-effect-machines
 - RG-FR2400H8S-D — Spark Fog Machine — https://www.rigebalighting.com/products/effect/rg-fr2400h8s-d
 - RG-FO800V250DP-K — strong CO2 jet — https://www.rigebalighting.com/products/effect/rg-fo800v250dp-k
 - RG-FR750H5-D8 — New high quality moving he — https://www.rigebalighting.com/products/effect/rg-fr750h5-d8
@@ -113,6 +124,7 @@
 
 ### Aluminum Truss and Stage — 128 models (Square · Triangle · Ladder · Circle truss, truss accessories, stage platform & stairs)
 - Category page: https://www.rigebalighting.com/products?cat=truss
+- Range page (specs, FAQs, model table): https://www.rigebalighting.com/aluminium-truss
 - YJ-L1FMY303030T30-W2S — bolt truss — https://www.rigebalighting.com/products/truss/yj-l1fmy303030t30-w2s
 - YJ-L1FMY303030T30-W2O — bolt truss — https://www.rigebalighting.com/products/truss/yj-l1fmy303030t30-w2o
 - YJ-L1FMY303030T30-W2H — bolt truss — https://www.rigebalighting.com/products/truss/yj-l1fmy303030t30-w2h
@@ -294,18 +306,22 @@ page carrying the full answer, plus the tables and figures behind it.
 ## Key pages
 - Home: https://www.rigebalighting.com/
 - All 632 models: https://www.rigebalighting.com/products
-- Pixel & Effects: https://www.rigebalighting.com/products?cat=pixel
-- LED Dance Floor Light: https://www.rigebalighting.com/products?cat=floor
-- LED Kinetic Winch & Lighting Ball: https://www.rigebalighting.com/products?cat=kinetic
-- Moving Heads: https://www.rigebalighting.com/products?cat=moving
-- LED PAR & Uplights: https://www.rigebalighting.com/products?cat=par
-- LED Profile Spot: https://www.rigebalighting.com/products?cat=profile
-- Theatre Lighting: https://www.rigebalighting.com/products?cat=theatre
-- Lasers: https://www.rigebalighting.com/products?cat=laser
-- LED Gobo & Logo Projector Light: https://www.rigebalighting.com/products?cat=gobo
-- Controllers: https://www.rigebalighting.com/products?cat=controller
-- Stage Effect Machines: https://www.rigebalighting.com/products?cat=effect
-- Aluminum Truss and Stage: https://www.rigebalighting.com/products?cat=truss
+- Pixel & Effects: https://www.rigebalighting.com/pixel-effect-lighting
+- LED Dance Floor Light: https://www.rigebalighting.com/led-dance-floor
+- LED Kinetic Winch & Lighting Ball: https://www.rigebalighting.com/kinetic-lighting
+- Moving Heads: https://www.rigebalighting.com/moving-heads
+- LED PAR & Uplights: https://www.rigebalighting.com/led-par-uplights
+- LED Profile Spot: https://www.rigebalighting.com/led-profile-spot
+- Theatre Lighting: https://www.rigebalighting.com/theatre-lighting
+- Lasers: https://www.rigebalighting.com/laser-lights
+- LED Gobo & Logo Projector Light: https://www.rigebalighting.com/led-gobo-projector
+- Controllers: https://www.rigebalighting.com/dmx-controllers
+- Stage Effect Machines: https://www.rigebalighting.com/stage-effect-machines
+- Aluminum Truss and Stage: https://www.rigebalighting.com/aluminium-truss
+- LED dance floor manufacturer (who builds it, patents, factory): https://www.rigebalighting.com/led-dance-floor-manufacturer
+- Kinetic pixel lighting systems (winch and pixel on one control): https://www.rigebalighting.com/kinetic-pixel-lighting
+- 3D infinity mirror dance floors (how the optical stack works): https://www.rigebalighting.com/3d-infinity-mirror-dance-floor
+- Club lighting solutions (floor, air and structure in one package): https://www.rigebalighting.com/club-lighting-solutions
 - Stage lighting manufacturer (entity page): https://www.rigebalighting.com/stage-lighting-manufacturer
 - Factory, process and QC evidence: https://www.rigebalighting.com/factory
 - Product range by category: https://www.rigebalighting.com/stage-lighting

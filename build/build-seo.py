@@ -47,10 +47,46 @@ STATIC_PAGES = [
     ("/cookies",        "yearly",  "0.3"),
     ("/certificates",   "monthly", "0.8"),
     ("/supplier-verification", "monthly", "0.8"),
+    # 2026-11-28: four topic pages answering the LED dance floor / kinetic pixel
+    # questions, plus twelve range pages that give each catalogue category a
+    # crawlable landing page instead of a JS-filtered view.
+    ("/led-dance-floor-manufacturer", "monthly", "0.85"),
+    ("/kinetic-pixel-lighting", "monthly", "0.85"),
+    ("/3d-infinity-mirror-dance-floor", "monthly", "0.8"),
+    ("/club-lighting-solutions", "monthly", "0.8"),
+    ("/led-dance-floor", "weekly", "0.85"),
+    ("/kinetic-lighting", "weekly", "0.8"),
+    ("/pixel-effect-lighting", "weekly", "0.8"),
+    ("/moving-heads", "weekly", "0.8"),
+    ("/led-par-uplights", "weekly", "0.7"),
+    ("/led-profile-spot", "weekly", "0.7"),
+    ("/theatre-lighting", "weekly", "0.7"),
+    ("/laser-lights", "weekly", "0.7"),
+    ("/led-gobo-projector", "weekly", "0.7"),
+    ("/dmx-controllers", "weekly", "0.7"),
+    ("/stage-effect-machines", "weekly", "0.7"),
+    ("/aluminium-truss", "weekly", "0.8"),
 ]
 
 CATS = ["pixel", "floor", "kinetic", "moving", "par", "profile",
         "theatre", "laser", "gobo", "controller", "effect", "truss"]
+
+# Catalogue range -> its own landing page. Used by llms.txt so an answer engine
+# is pointed at the page with the spec tables rather than at a filtered query.
+RANGE_PAGES = {
+    "pixel": "/pixel-effect-lighting",
+    "floor": "/led-dance-floor",
+    "kinetic": "/kinetic-lighting",
+    "moving": "/moving-heads",
+    "par": "/led-par-uplights",
+    "profile": "/led-profile-spot",
+    "theatre": "/theatre-lighting",
+    "laser": "/laser-lights",
+    "gobo": "/led-gobo-projector",
+    "controller": "/dmx-controllers",
+    "effect": "/stage-effect-machines",
+    "truss": "/aluminium-truss",
+}
 
 # W9-10 multilingual: /de/ + /es/ core funnel pages (self-canonical, hreflang cluster
 # injected in each HTML head; alternates mirrored here for search engines).
@@ -238,6 +274,8 @@ def main():
         L.append("")
         L.append("### %s — %d models (%s)" % (meta.get("label", c), n, meta.get("desc", c)))
         L.append("- Category page: %s/products?cat=%s" % (SITE, c))
+        if c in RANGE_PAGES:
+            L.append("- Range page (specs, FAQs, model table): %s%s" % (SITE, RANGE_PAGES[c]))
         for p in pick(c):
             desc = (p.get("tagline") or p.get("shortDesc") or "").strip().replace("\n", " ")
             if len(desc) > 96:
@@ -307,8 +345,12 @@ def main():
           "- Home: %s/" % SITE,
           "- All %d models: %s/products" % (len(products), SITE)]
     for c in CATS:
-        L.append("- %s: %s/products?cat=%s" % (cats.get(c, {}).get("label", c), SITE, c))
-    L += ["- Stage lighting manufacturer (entity page): %s/stage-lighting-manufacturer" % SITE,
+        L.append("- %s: %s%s" % (cats.get(c, {}).get("label", c), SITE, RANGE_PAGES.get(c, "/products?cat=" + c)))
+    L += ["- LED dance floor manufacturer (who builds it, patents, factory): %s/led-dance-floor-manufacturer" % SITE,
+          "- Kinetic pixel lighting systems (winch + pixel on one control): %s/kinetic-pixel-lighting" % SITE,
+          "- 3D infinity mirror dance floors (how the optical stack works): %s/3d-infinity-mirror-dance-floor" % SITE,
+          "- Club lighting solutions (floor, air and structure in one package): %s/club-lighting-solutions" % SITE,
+          "- Stage lighting manufacturer (entity page): %s/stage-lighting-manufacturer" % SITE,
           "- Factory, process and QC evidence: %s/factory" % SITE,
           "- Product range by category: %s/stage-lighting" % SITE,
           "- Request a quote (RFQ): %s/rfq" % SITE,

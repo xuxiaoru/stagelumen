@@ -1,0 +1,264 @@
+/* Catalogue and topic pages (16 pages, built 2026-11-28).
+ *
+ * Own file, `catp-` prefix, for the house rule: style.css is cached for a year
+ * and changing it forces a ?v= bump across ~690 pages. Reuses .page-hero,
+ * .section, .section-head, .section-title, .section-sub, .section-eyebrow,
+ * .container, .btn, .faq-list and .faq-item from style.css.
+ */
+
+.catp-hero { padding-bottom: 8px; }
+
+.catp-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  letter-spacing: .04em;
+  color: var(--text-3, #6b6b6b);
+  margin-bottom: 22px;
+}
+.catp-crumb a { color: var(--text-2, #a0a0a0); }
+.catp-crumb a:hover { color: var(--primary, #ff6b00); }
+.catp-crumb b { color: var(--text-2, #a0a0a0); font-weight: 500; }
+
+.catp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 26px;
+}
+
+.catp-facts {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 12px;
+  margin: 26px auto 0;
+  padding: 0;
+  max-width: 900px;
+}
+.catp-facts li {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--text-2, #a0a0a0);
+  border: 1px solid var(--border, #2a2a2a);
+  border-radius: 999px;
+  padding: 6px 13px;
+  background: rgba(255, 255, 255, .02);
+}
+
+.catp-narrow { max-width: 840px; margin-left: auto; margin-right: auto; }
+.catp-left { text-align: left; }
+
+.catp-intro p,
+.catp-sec p {
+  color: var(--text-2, #a0a0a0);
+  font-size: 1.02rem;
+  line-height: 1.75;
+  margin-bottom: 16px;
+}
+.catp-intro p:last-child { margin-bottom: 0; }
+
+.catp-list {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+}
+.catp-list li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 9px;
+  color: var(--text-2, #a0a0a0);
+  font-size: .96rem;
+  line-height: 1.6;
+}
+.catp-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--primary, #ff6b00);
+}
+
+/* ---- sub-range chips ---- */
+.catp-subs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-top: 28px;
+}
+.catp-subs-card {
+  border: 1px solid var(--border, #2a2a2a);
+  border-radius: 10px;
+  padding: 16px 18px;
+  background: var(--surface, #1a1a1a);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.catp-subs-name { font-size: .95rem; font-weight: 600; color: var(--text, #fff); }
+.catp-subs-n { font-size: 12.5px; color: var(--text-3, #6b6b6b); }
+
+/* ---- product grid ---- */
+.catp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+  margin-top: 30px;
+}
+.catp-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border, #2a2a2a);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface, #1a1a1a);
+  transition: border-color .25s ease, transform .25s ease;
+}
+.catp-card:hover {
+  border-color: var(--primary, #ff6b00);
+  transform: translateY(-2px);
+}
+.catp-shot {
+  display: block;
+  aspect-ratio: 4 / 3;
+  background:
+    radial-gradient(ellipse at 50% 42%, #f4f4f4 0%, #dcdcdc 46%, #b9b9b9 100%);
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+.catp-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.catp-noimg {
+  font-size: 12px;
+  color: #555;
+  letter-spacing: .04em;
+}
+.catp-card-body {
+  display: block;
+  padding: 12px 14px 15px;
+}
+.catp-card-model {
+  display: block;
+  font-size: 11.5px;
+  letter-spacing: .05em;
+  color: var(--primary, #ff6b00);
+  margin-bottom: 5px;
+}
+.catp-card-name {
+  display: block;
+  font-size: .88rem;
+  line-height: 1.45;
+  color: var(--text-2, #a0a0a0);
+}
+
+.catp-more { margin-top: 26px; text-align: center; font-size: .92rem; }
+.catp-more a { color: var(--primary, #ff6b00); }
+
+/* ---- spec table ---- */
+.catp-table-wrap {
+  margin-top: 26px;
+  overflow-x: auto;
+  border: 1px solid var(--border, #2a2a2a);
+  border-radius: 12px;
+}
+.catp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .87rem;
+  min-width: 640px;
+}
+.catp-table thead th {
+  text-align: left;
+  padding: 13px 16px;
+  background: var(--surface-2, #222);
+  color: var(--text-2, #a0a0a0);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.catp-table tbody th,
+.catp-table tbody td {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border, #2a2a2a);
+  text-align: left;
+  vertical-align: top;
+  color: var(--text-2, #a0a0a0);
+}
+.catp-table tbody th {
+  color: var(--text, #fff);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.catp-table tbody th a { color: var(--text, #fff); }
+.catp-table tbody th a:hover { color: var(--primary, #ff6b00); }
+
+.catp-faq { margin-top: 24px; }
+
+/* ---- related ---- */
+.catp-rel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 26px;
+}
+.catp-rel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--border, #2a2a2a);
+  border-radius: 10px;
+  padding: 16px 18px;
+  background: var(--surface, #1a1a1a);
+}
+.catp-rel:hover { border-color: var(--primary, #ff6b00); }
+.catp-rel-name { font-size: .95rem; color: var(--text, #fff); }
+.catp-rel-go { font-size: 12px; color: var(--text-3, #6b6b6b); white-space: nowrap; }
+
+.catp-cta { border-top: 1px solid var(--border, #2a2a2a); }
+.catp-cta .catp-actions { justify-content: flex-start; }
+
+/* ---- range strip on /products ---- */
+.catp-range-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 20px;
+}
+.catp-range-strip a {
+  font-size: 12.5px;
+  line-height: 1;
+  padding: 8px 13px;
+  border: 1px solid var(--border, #2a2a2a);
+  border-radius: 999px;
+  color: var(--text-2, #a0a0a0);
+  background: rgba(255, 255, 255, .02);
+  white-space: nowrap;
+}
+.catp-range-strip a:hover {
+  border-color: var(--primary, #ff6b00);
+  color: var(--primary, #ff6b00);
+}
+
+@media (max-width: 720px) {
+  .catp-facts { justify-content: flex-start; }
+  .catp-actions { justify-content: flex-start; }
+  .catp-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+}

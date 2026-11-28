@@ -52,6 +52,25 @@ const ENTITY_PAGES = {
   'supplier-verification.html': { crumb: 'Supplier Verification', kind: 'about' },
   // Added 2026-11-28: the OEM/ODM page had no canonical, description or JSON-LD.
   'oem-odm.html': { crumb: 'OEM & ODM', kind: 'service' },
+  // Added 2026-11-28: twelve category landing pages and four topic pages built
+  // for the LED dance floor / kinetic pixel positioning. `cat` scopes the
+  // CollectionPage to that category instead of spreading the whole catalogue.
+  'led-dance-floor.html': { crumb: 'LED Dance Floors', kind: 'category', cat: 'floor' },
+  'kinetic-lighting.html': { crumb: 'Kinetic Lifting Lights', kind: 'category', cat: 'kinetic' },
+  'pixel-effect-lighting.html': { crumb: 'Pixel & Effects', kind: 'category', cat: 'pixel' },
+  'moving-heads.html': { crumb: 'Moving Heads', kind: 'category', cat: 'moving' },
+  'led-par-uplights.html': { crumb: 'LED PAR & Uplights', kind: 'category', cat: 'par' },
+  'led-profile-spot.html': { crumb: 'LED Profile Spot', kind: 'category', cat: 'profile' },
+  'theatre-lighting.html': { crumb: 'Theatre Lighting', kind: 'category', cat: 'theatre' },
+  'laser-lights.html': { crumb: 'Lasers', kind: 'category', cat: 'laser' },
+  'led-gobo-projector.html': { crumb: 'LED Gobo & Logo Projector', kind: 'category', cat: 'gobo' },
+  'dmx-controllers.html': { crumb: 'Controllers', kind: 'category', cat: 'controller' },
+  'stage-effect-machines.html': { crumb: 'Stage Effect Machines', kind: 'category', cat: 'effect' },
+  'aluminium-truss.html': { crumb: 'Aluminium Truss & Stage', kind: 'category', cat: 'truss' },
+  'led-dance-floor-manufacturer.html': { crumb: 'LED Dance Floor Manufacturer' },
+  'kinetic-pixel-lighting.html': { crumb: 'Kinetic Pixel Lighting' },
+  '3d-infinity-mirror-dance-floor.html': { crumb: '3D Infinity Mirror Dance Floors' },
+  'club-lighting-solutions.html': { crumb: 'Club Lighting Solutions' },
 };
 
 /** Factory footage used on the homepage and factory page. */
@@ -537,6 +556,36 @@ function main() {
         },
       });
       blocks.push({ id: 'itemlist', data: { '@context': 'https://schema.org', ...list, '@id': pageUrl(rel) + '#itemlist' } });
+    }
+
+    if (extra && extra.kind === 'category') {
+      // One CollectionPage per catalogue range. Kept to the category's own
+      // models so the ItemList is a real answer to "what do you make in X",
+      // not a re-shuffle of the entire catalogue.
+      const products = siteData().products.filter((p) => p.category === extra.cat);
+      const list = {
+        '@type': 'ItemList',
+        numberOfItems: products.length,
+        itemListElement: products.map((p, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: p.model || p.name || p.id,
+          url: SITE + '/products/' + p.category + '/' + p.id,
+        })),
+      };
+      blocks.push({
+        id: 'collection',
+        data: {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          '@id': pageUrl(rel) + '#collection',
+          url: pageUrl(rel),
+          name: pageTitle(src),
+          isPartOf: { '@id': SITE + '/#website' },
+          about: { '@id': orgId },
+          mainEntity: list,
+        },
+      });
     }
 
     if (extra && extra.kind === 'certificates') {
