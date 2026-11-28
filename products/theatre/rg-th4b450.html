@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="RG-TH4B450 Four eyes audience light" />
   <meta name="twitter:image" content="https://www.rigebalighting.com/assets/images/products/rg-th4b450.jpg" />
   <script type="application/ld+json" data-jsonld="product-static">{"@context": "https://schema.org", "@type": "Product", "@id": "https://www.rigebalighting.com/products/theatre/rg-th4b450#product", "name": "RG-TH4B450 Four eyes audience light", "brand": {"@type": "Brand", "name": "RiGeBa Lighting"}, "url": "https://www.rigebalighting.com/products/theatre/rg-th4b450", "description": "RG-TH4B450 is part of the RIGE Audience Blinder range built in our own Guangzhou plant. Input voltage:100-240V 50/60Hz Every unit is assembled on our own line, run for 48 hours before packing and shipped with an individual QC card and DMX chart, so rental houses and distributors can put it straight into stock. OEM / ODM branding and custom configurations are available on request.", "sku": "RG-TH4B450", "mpn": "RG-TH4B450", "category": "Theatre Lighting", "image": ["https://www.rigebalighting.com/assets/images/products/rg-th4b450.jpg"], "offers": {"@type": "Offer", "url": "https://www.rigebalighting.com/products/theatre/rg-th4b450", "price": 95, "priceCurrency": "USD", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}, "additionalProperty": [{"@type": "PropertyValue", "name": "Size", "value": "925x900x500mm"}, {"@type": "PropertyValue", "name": "Weight", "value": "8.5KG"}, {"@type": "PropertyValue", "name": "Input Voltage", "value": "100-240V 50/60Hz"}, {"@type": "PropertyValue", "name": "Total Power", "value": "450W"}, {"@type": "PropertyValue", "name": "LED Configuration", "value": "4*100W Cool white+Warm white high power led"}, {"@type": "PropertyValue", "name": "Viewing angle", "value": "reflective glass"}, {"@type": "PropertyValue", "name": "Illumination", "value": "960lux (5m)"}, {"@type": "PropertyValue", "name": "Control mode", "value": "DMX512, master-slave mode or manual mode"}, {"@type": "PropertyValue", "name": "Luminous flux", "value": "8624lm"}, {"@type": "PropertyValue", "name": "Color temperature", "value": "3200K-5600K adjustable."}, {"@type": "PropertyValue", "name": "Best projection distance", "value": "15-30m"}, {"@type": "PropertyValue", "name": "Dimmer", "value": "linear dimming 0-100%"}, {"@type": "PropertyValue", "name": "Strobe", "value": "0-25 times / sec"}, {"@type": "PropertyValue", "name": "Channel", "value": "6CH"}, {"@type": "PropertyValue", "name": "Cooling", "value": "air-cooled"}, {"@type": "PropertyValue", "name": "Protection", "value": "IP20"}, {"@type": "PropertyValue", "name": "EXW Price", "value": "US$95 / unit"}, {"@type": "PropertyValue", "name": "EXW Price (RMB)", "value": "￥627"}, {"@type": "PropertyValue", "name": "Volume Price", "value": "US$89 (over 100 pcs)"}, {"@type": "PropertyValue", "name": "Price Terms", "value": "EXW Guangzhou · T/T · tax & delivery excluded · volume discount available"}]}</script>
-  <script type="application/ld+json" data-jsonld="breadcrumb-static">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.rigebalighting.com/"}, {"@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.rigebalighting.com/products"}, {"@type": "ListItem", "position": 3, "name": "RG-TH4B450 Four eyes audience light", "item": "https://www.rigebalighting.com/products/theatre/rg-th4b450"}]}</script>
+  <script type="application/ld+json" data-jsonld="breadcrumb-static">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.rigebalighting.com/"}, {"@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.rigebalighting.com/products"}, {"@type": "ListItem", "position": 3, "name": "Theatre Lighting", "item": "https://www.rigebalighting.com/theatre-lighting"}, {"@type": "ListItem", "position": 4, "name": "RG-TH4B450 Four eyes audience light", "item": "https://www.rigebalighting.com/products/theatre/rg-th4b450"}]}</script>
   <link rel="stylesheet" href="assets/css/style.css?v=18" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/brand/favicon-32.png" />
@@ -112,9 +112,10 @@
 
 <section class="page-hero">
   <div class="container">
-    <div class="breadcrumb" id="breadcrumb">
+    <div class="breadcrumb" id="breadcrumb" style="flex-wrap: wrap;">
       <a href="index.html">Home</a><span>›</span>
       <a href="products.html" class="active">Products</a><span>›</span>
+      <a href="https://www.rigebalighting.com/theatre-lighting" id="breadcrumbCat">Theatre Lighting</a><span>›</span>
       <span id="breadcrumbName">RG-TH4B450 Four eyes audience light</span>
     </div>
   </div>
@@ -181,7 +182,7 @@
 
         <div style="display:flex; gap:12px; flex-wrap:wrap;">
           <a href="rfq.html" class="btn btn-primary">Get Bulk Quote</a>
-          <a href="/assets/specs/rg-th4b450.pdf" class="btn btn-ghost">Download Spec Sheet (PDF)</a>
+          <a href="/assets/specs/rg-th4b450.pdf" class="btn btn-ghost" id="specPdf" data-role="spec-pdf">Download Spec Sheet (PDF)</a>
         </div>
       </div>
     </div>
@@ -334,7 +335,29 @@
   (async () => {
     const params = new URLSearchParams(window.location.search);
     let productId = window.__PRODUCT_ID__ || params.get('id');
+
+    // The spec sheet is a real generated PDF per product. The static pages have
+    // the path baked in; here the id is only known at runtime.
+    const specLink = document.getElementById('specPdf');
+    if (specLink && productId) specLink.href = '/assets/specs/' + productId + '.pdf';
     if (!productId) productId = 'sl-b230'; // fallback 默认展示 SL-B230
+
+    // 分类 -> 分类落地页（面包屑第 3 级）。
+    // 静态页由 build-product-pages.py 用同一套值 SSR 预填，两边必须一字不差。
+    const RANGE = {
+      floor: ['LED Dance Floors', 'led-dance-floor'],
+      kinetic: ['Kinetic Lighting', 'kinetic-lighting'],
+      pixel: ['Pixel & Effect Lighting', 'pixel-effect-lighting'],
+      moving: ['Moving Heads', 'moving-heads'],
+      par: ['LED PAR & Uplights', 'led-par-uplights'],
+      profile: ['LED Profile Spot', 'led-profile-spot'],
+      theatre: ['Theatre Lighting', 'theatre-lighting'],
+      laser: ['Laser Lights', 'laser-lights'],
+      gobo: ['LED Gobo Projectors', 'led-gobo-projector'],
+      controller: ['DMX Controllers', 'dmx-controllers'],
+      effect: ['Stage Effect Machines', 'stage-effect-machines'],
+      truss: ['Aluminium Truss', 'aluminium-truss'],
+    };
 
     const p = await StageLumenProducts.get(productId);
     if (!p) {
@@ -352,7 +375,13 @@
 
 
 
-    // 2. 顶部名称
+    // 2. 顶部名称 + 面包屑分类级（静态页已 SSR 预填，这里兜住 ?id= 直开的老链接）
+    const _bcCat = document.getElementById('breadcrumbCat');
+    if (_bcCat && p.category) {
+      const _rng = RANGE[p.category] || [p.category, null];
+      _bcCat.textContent = _rng[0];
+      if (_rng[1]) _bcCat.href = '/' + _rng[1];
+    }
     document.getElementById('breadcrumbName').textContent = p.name;
     document.getElementById('productName').textContent = p.name;
 

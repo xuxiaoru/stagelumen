@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="RG-CTD512S2 SUNLITE2 DMX software" />
   <meta name="twitter:image" content="https://www.rigebalighting.com/assets/images/products/rg-ctd512s2.jpg" />
   <script type="application/ld+json" data-jsonld="product-static">{"@context": "https://schema.org", "@type": "Product", "@id": "https://www.rigebalighting.com/products/controller/rg-ctd512s2#product", "name": "RG-CTD512S2 SUNLITE2 DMX software", "brand": {"@type": "Brand", "name": "RiGeBa Lighting"}, "url": "https://www.rigebalighting.com/products/controller/rg-ctd512s2", "description": "RG-CTD512S2 is part of the RIGE Controller range built in our own Guangzhou plant. Standard 2*DMX512 output Every unit is assembled on our own line, run for 48 hours before packing and shipped with an individual QC card and DMX chart, so rental houses and distributors can put it straight into stock. OEM / ODM branding and custom configurations are available on request.", "sku": "RG-CTD512S2", "mpn": "RG-CTD512S2", "category": "Controllers", "image": ["https://www.rigebalighting.com/assets/images/products/rg-ctd512s2.jpg"], "offers": {"@type": "Offer", "url": "https://www.rigebalighting.com/products/controller/rg-ctd512s2", "price": 145, "priceCurrency": "USD", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock"}, "additionalProperty": [{"@type": "PropertyValue", "name": "EXW Price", "value": "US$145 / unit"}, {"@type": "PropertyValue", "name": "Price Terms", "value": "EXW Guangzhou · T/T · tax & delivery excluded · volume discount available"}]}</script>
-  <script type="application/ld+json" data-jsonld="breadcrumb-static">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.rigebalighting.com/"}, {"@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.rigebalighting.com/products"}, {"@type": "ListItem", "position": 3, "name": "RG-CTD512S2 SUNLITE2 DMX software", "item": "https://www.rigebalighting.com/products/controller/rg-ctd512s2"}]}</script>
+  <script type="application/ld+json" data-jsonld="breadcrumb-static">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.rigebalighting.com/"}, {"@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.rigebalighting.com/products"}, {"@type": "ListItem", "position": 3, "name": "DMX Controllers", "item": "https://www.rigebalighting.com/dmx-controllers"}, {"@type": "ListItem", "position": 4, "name": "RG-CTD512S2 SUNLITE2 DMX software", "item": "https://www.rigebalighting.com/products/controller/rg-ctd512s2"}]}</script>
   <link rel="stylesheet" href="assets/css/style.css?v=18" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/brand/favicon-32.png" />
@@ -112,9 +112,10 @@
 
 <section class="page-hero">
   <div class="container">
-    <div class="breadcrumb" id="breadcrumb">
+    <div class="breadcrumb" id="breadcrumb" style="flex-wrap: wrap;">
       <a href="index.html">Home</a><span>›</span>
       <a href="products.html" class="active">Products</a><span>›</span>
+      <a href="https://www.rigebalighting.com/dmx-controllers" id="breadcrumbCat">DMX Controllers</a><span>›</span>
       <span id="breadcrumbName">RG-CTD512S2 SUNLITE2 DMX software</span>
     </div>
   </div>
@@ -163,7 +164,7 @@
 
         <div style="display:flex; gap:12px; flex-wrap:wrap;">
           <a href="rfq.html" class="btn btn-primary">Get Bulk Quote</a>
-          <a href="/assets/specs/rg-ctd512s2.pdf" class="btn btn-ghost">Download Spec Sheet (PDF)</a>
+          <a href="/assets/specs/rg-ctd512s2.pdf" class="btn btn-ghost" id="specPdf" data-role="spec-pdf">Download Spec Sheet (PDF)</a>
         </div>
       </div>
     </div>
@@ -320,7 +321,29 @@
   (async () => {
     const params = new URLSearchParams(window.location.search);
     let productId = window.__PRODUCT_ID__ || params.get('id');
+
+    // The spec sheet is a real generated PDF per product. The static pages have
+    // the path baked in; here the id is only known at runtime.
+    const specLink = document.getElementById('specPdf');
+    if (specLink && productId) specLink.href = '/assets/specs/' + productId + '.pdf';
     if (!productId) productId = 'sl-b230'; // fallback 默认展示 SL-B230
+
+    // 分类 -> 分类落地页（面包屑第 3 级）。
+    // 静态页由 build-product-pages.py 用同一套值 SSR 预填，两边必须一字不差。
+    const RANGE = {
+      floor: ['LED Dance Floors', 'led-dance-floor'],
+      kinetic: ['Kinetic Lighting', 'kinetic-lighting'],
+      pixel: ['Pixel & Effect Lighting', 'pixel-effect-lighting'],
+      moving: ['Moving Heads', 'moving-heads'],
+      par: ['LED PAR & Uplights', 'led-par-uplights'],
+      profile: ['LED Profile Spot', 'led-profile-spot'],
+      theatre: ['Theatre Lighting', 'theatre-lighting'],
+      laser: ['Laser Lights', 'laser-lights'],
+      gobo: ['LED Gobo Projectors', 'led-gobo-projector'],
+      controller: ['DMX Controllers', 'dmx-controllers'],
+      effect: ['Stage Effect Machines', 'stage-effect-machines'],
+      truss: ['Aluminium Truss', 'aluminium-truss'],
+    };
 
     const p = await StageLumenProducts.get(productId);
     if (!p) {
@@ -338,7 +361,13 @@
 
 
 
-    // 2. 顶部名称
+    // 2. 顶部名称 + 面包屑分类级（静态页已 SSR 预填，这里兜住 ?id= 直开的老链接）
+    const _bcCat = document.getElementById('breadcrumbCat');
+    if (_bcCat && p.category) {
+      const _rng = RANGE[p.category] || [p.category, null];
+      _bcCat.textContent = _rng[0];
+      if (_rng[1]) _bcCat.href = '/' + _rng[1];
+    }
     document.getElementById('breadcrumbName').textContent = p.name;
     document.getElementById('productName').textContent = p.name;
 

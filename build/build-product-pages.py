@@ -41,6 +41,24 @@ TITLE_CAT = {
     "truss": "Stage Truss", "floor": "LED Dance Floor",
 }
 
+# 面包屑第 3 级：分类 -> 分类落地页（短标签 + pretty URL）。
+# 产品页不再直接挂在 /products 总表下，而是走各自的商业分类页，
+# 让 632 个详情页的权重汇聚到 12 个 range page，而不是一个泛目录。
+CAT_RANGE = {
+    "floor": ("LED Dance Floors", "led-dance-floor"),
+    "kinetic": ("Kinetic Lighting", "kinetic-lighting"),
+    "pixel": ("Pixel & Effect Lighting", "pixel-effect-lighting"),
+    "moving": ("Moving Heads", "moving-heads"),
+    "par": ("LED PAR & Uplights", "led-par-uplights"),
+    "profile": ("LED Profile Spot", "led-profile-spot"),
+    "theatre": ("Theatre Lighting", "theatre-lighting"),
+    "laser": ("Laser Lights", "laser-lights"),
+    "gobo": ("LED Gobo Projectors", "led-gobo-projector"),
+    "controller": ("DMX Controllers", "dmx-controllers"),
+    "effect": ("Stage Effect Machines", "stage-effect-machines"),
+    "truss": ("Aluminium Truss", "aluminium-truss"),
+}
+
 
 def tidy(s):
     """Deterministic cleanup only - never invents product facts."""
@@ -109,6 +127,10 @@ def build_page(tpl, p):
         "truss": "Aluminum Truss and Stage", "floor": "LED Dance Floor Light",
     }
     url = page_url(p)
+    # 未知分类退化为 /products，绝不生成 404 链接
+    range_label, range_slug = CAT_RANGE.get(
+        p["category"], (cat_label.get(p["category"], p["category"]), None))
+    range_url = "%s/%s" % (SITE, range_slug) if range_slug else SITE + "/products"
     name = p.get("name") or p["id"]
     # title 不拼 tagline：库里 tagline 多为截断文本（如 "Outdoor 360 degree emittin"），
     # name 本身已含型号 + 完整描述，SEO 价值更高
@@ -158,7 +180,8 @@ def build_page(tpl, p):
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "Products", "item": SITE + "/products"},
-            {"@type": "ListItem", "position": 3, "name": name, "item": url},
+            {"@type": "ListItem", "position": 3, "name": range_label, "item": range_url},
+            {"@type": "ListItem", "position": 4, "name": name, "item": url},
         ],
     }
     def ld_script(obj, kind):
@@ -244,6 +267,12 @@ def build_page(tpl, p):
     subs = [
         ('<h1 id="productName">Loading…</h1>', '<h1 id="productName">%s</h1>' % h(name)),
         ('<span id="breadcrumbName">Loading…</span>', '<span id="breadcrumbName">%s</span>' % h(name)),
+        ('<a href="products.html" id="breadcrumbCat">Loading…</a>',
+         '<a href="%s" id="breadcrumbCat">%s</a>' % (h(range_url), h(range_label))),
+        # 规格书 PDF 是逐款生成的静态资产，必须烘进 href：无 JS 爬虫也要能拿到链接
+        ('<a href="#" class="btn btn-ghost" id="specPdf" data-role="spec-pdf">',
+         '<a href="/assets/specs/%s.pdf" class="btn btn-ghost" id="specPdf" data-role="spec-pdf">'
+         % h(p["id"])),
         ('<img src="" alt="" id="galleryMainImg" class="gallery-main-img" />',
          '<img src="%s" alt="%s" id="galleryMainImg" class="gallery-main-img" />'
          % (h(imgs_abs[0]) if imgs_abs else "", h(name))),

@@ -96,9 +96,10 @@
 
 <section class="page-hero">
   <div class="container">
-    <div class="breadcrumb" id="breadcrumb">
+    <div class="breadcrumb" id="breadcrumb" style="flex-wrap: wrap;">
       <a href="index.html">Home</a><span>›</span>
       <a href="products.html" class="active">Products</a><span>›</span>
+      <a href="products.html" id="breadcrumbCat">Loading…</a><span>›</span>
       <span id="breadcrumbName">Loading…</span>
     </div>
   </div>
@@ -302,6 +303,23 @@
     if (specLink && productId) specLink.href = '/assets/specs/' + productId + '.pdf';
     if (!productId) productId = 'sl-b230'; // fallback 默认展示 SL-B230
 
+    // 分类 -> 分类落地页（面包屑第 3 级）。
+    // 静态页由 build-product-pages.py 用同一套值 SSR 预填，两边必须一字不差。
+    const RANGE = {
+      floor: ['LED Dance Floors', 'led-dance-floor'],
+      kinetic: ['Kinetic Lighting', 'kinetic-lighting'],
+      pixel: ['Pixel & Effect Lighting', 'pixel-effect-lighting'],
+      moving: ['Moving Heads', 'moving-heads'],
+      par: ['LED PAR & Uplights', 'led-par-uplights'],
+      profile: ['LED Profile Spot', 'led-profile-spot'],
+      theatre: ['Theatre Lighting', 'theatre-lighting'],
+      laser: ['Laser Lights', 'laser-lights'],
+      gobo: ['LED Gobo Projectors', 'led-gobo-projector'],
+      controller: ['DMX Controllers', 'dmx-controllers'],
+      effect: ['Stage Effect Machines', 'stage-effect-machines'],
+      truss: ['Aluminium Truss', 'aluminium-truss'],
+    };
+
     const p = await StageLumenProducts.get(productId);
     if (!p) {
       document.getElementById('productName').textContent = 'Product not found';
@@ -326,7 +344,10 @@
       const ORG_ID = SITE_ORIGIN + '/#organization';
       const CAT_LABEL = {
         moving: 'Moving Heads', pixel: 'Pixel & Effects', theatre: 'Theatre Lighting',
-        par: 'LED PAR & Uplights', laser: 'Lasers', controller: 'Controllers', profile: 'LED Profile Spot'
+        par: 'LED PAR & Uplights', laser: 'Lasers', controller: 'Controllers', profile: 'LED Profile Spot',
+        floor: 'LED Dance Floor Light', kinetic: 'LED Kinetic Winch & Lighting Ball',
+        gobo: 'LED Gobo & Logo Projector Light', effect: 'Stage Effect Machines',
+        truss: 'Aluminum Truss and Stage'
       };
       const _abs = (u) => (/^https?:\/\//.test(u || '') ? u : SITE_ORIGIN + '/' + String(u || '').replace(/^\//, ''));
       const _txt = (s) => String(s || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -373,13 +394,16 @@
           .map((s) => ({ '@type': 'PropertyValue', name: String(s.label), value: String(s.value) }));
       }
 
+      const _rng = RANGE[p.category] || [p.category, null];
+      const _rngUrl = _rng[1] ? SITE_ORIGIN + '/' + _rng[1] : SITE_ORIGIN + '/products';
       const breadcrumb = {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_ORIGIN + '/' },
           { '@type': 'ListItem', position: 2, name: 'Products', item: SITE_ORIGIN + '/products' },
-          { '@type': 'ListItem', position: 3, name: p.name, item: pageUrl }
+          { '@type': 'ListItem', position: 3, name: _rng[0], item: _rngUrl },
+          { '@type': 'ListItem', position: 4, name: p.name, item: pageUrl }
         ]
       };
 
@@ -396,7 +420,13 @@
       _mk(breadcrumb, 'breadcrumb-runtime');
     } catch (e) { /* 结构化数据失败绝不能影响页面渲染 */ }
 
-    // 2. 顶部名称
+    // 2. 顶部名称 + 面包屑分类级（静态页已 SSR 预填，这里兜住 ?id= 直开的老链接）
+    const _bcCat = document.getElementById('breadcrumbCat');
+    if (_bcCat && p.category) {
+      const _rng = RANGE[p.category] || [p.category, null];
+      _bcCat.textContent = _rng[0];
+      if (_rng[1]) _bcCat.href = '/' + _rng[1];
+    }
     document.getElementById('breadcrumbName').textContent = p.name;
     document.getElementById('productName').textContent = p.name;
 
