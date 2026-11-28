@@ -63,3 +63,15 @@ The benefits of using a console expansion solution include increased flexibility
 To learn more about the RG-CA8802PRO-A DMX Smart Splitter, visit [RG-CA8802PRO-A](/products/controller/rg-ca8802pro-a). For more information about the RG-CTD40S4F-K LED Operator 2 Lighting Controller, visit [RG-CTD40S4F-K](/products/controller/rg-ctd40s4f-k). 
 
 Next, review the specifications of the 6 heads full-color swinging laser and determine if it is compatible with your existing console and DMX smart splitter.
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-CA8802 | 8 outputs | US$84 |
+| RG-CA8802PRO-A | 8 outputs | US$84 |
+| RG-CA8402MINI | 4 outputs | US$51 |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [RG-PDS28S10IA-V25](/products/pixel/rg-pds28s10ia-v25) and [RG-M300BH-KYH16M](/products/moving/rg-m300bh-kyh16m). Open each one for the full spec list, the volume tiers and the current EXW price.
