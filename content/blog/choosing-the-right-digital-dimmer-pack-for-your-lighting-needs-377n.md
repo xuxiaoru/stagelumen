@@ -81,3 +81,19 @@ To integrate the RG-CTM12A20S-H12 12CH Digital dimmer 4KW/CH into your existing 
 | RG-CTM6A10T-H6 | 49*38*9cm | AC 110-120V/60Hz | US$164 |
 
 Visit the [RG-CTM12A20S-H12](/products/controller/rg-ctm12a20s-h12) product page to learn more about the device and its specifications. Contact a RiGeBa Lighting representative to discuss your lighting needs and to determine the best digital dimmer pack for your application.
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-CA8802 | 8 outputs | US$51 |
+| RG-CA8402MINI | 4 outputs | US$51 |
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-CTM6A10T-H6 | 6CH | US$164 |
+| RG-CTM1A10-H1 | 1CH | US$73 |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [RG-CTM12A20S-H12](/products/controller/rg-ctm12a20s-h12) and [RG-CTM12A10W-H12](/products/controller/rg-ctm12a10w-h12). Open each one for the full spec list, the volume tiers and the current EXW price.
