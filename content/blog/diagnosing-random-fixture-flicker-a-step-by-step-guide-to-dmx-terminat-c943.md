@@ -64,3 +64,23 @@ To troubleshoot a fixture configuration error, you need to check the fixture's c
 | FG-W3P7PX1L80H22-KDp | 3*0.3㎡ 80CM | $2 |
 
 Next, check the DMX cable for damage or faults and ensure that the fixtures are properly connected and configured. If you are still experiencing issues, contact RiGeBa Lighting for further assistance.
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-CA8802 | 8 outputs | US$51 |
+| RG-CA8402MINI | 4 outputs | US$51 |
+| FG-W3PE3L100H13-KDp | 3*2.5㎡ 100CM | US$3 |
+| FG-W3P7PX1L80H22-KDp | 3*0.3㎡ 80CM | US$2 |
+
+| Model | Configuration | EXW |
+|---|---|---|
+| EP-LFBA067L-DhWf | 18CH/67CH | US$135 |
+| EP-LFBA020L-DhWA | 10CH | US$92 |
+| RG-PDS28S10IA-V25 | 6pcs 5050 RGB ×25 light guide columns | US$75 |
+| RG-MINI1024 | 40 primary + 40 fine tune | US$300 |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [RG-MINI1024](/products/controller/rg-mini1024) and [RG-PDS28S10IA-V25](/products/pixel/rg-pds28s10ia-v25). Open each one for the full spec list, the volume tiers and the current EXW price.
