@@ -165,6 +165,13 @@
 .hv2-cat-body h3 { font-size: 1.06rem; letter-spacing: -.3px; }
 .hv2-cat.is-lead .hv2-cat-body h3 { font-size: 1.5rem; }
 .hv2-cat.is-lead .hv2-cat-body { flex: 0 0 auto; padding-bottom: 28px; }
+/* hover 视频：默认不挂 <video>，桌面 hover 时由脚本创建；静图始终作为兜底 */
+.hv2-shot.is-video > img { transition: opacity .25s ease; }
+.hv2-shot.is-playing > img { opacity: 0; }
+.hv2-shot.is-playing .hv2-cat-video { opacity: 1; }
+@media (hover: none), (pointer: coarse) {
+  .hv2-shot.is-video { background-image: none !important; }
+}
 /* 主卡是 2x2，正文若跟着拉伸会在描述与 CTA 之间留出大片空白；
    让图片吃掉多余高度，文字区按内容收缩 */
 .hv2-cat-body p { color: var(--text-3); font-size: .86rem; line-height: 1.6; }
