@@ -59,3 +59,19 @@ Using a console wing with a fader expansion can provide additional faders and co
 To troubleshoot common issues with your lighting console, you should first consult the manufacturer's instructions and ensure that the console is properly configured. You may also need to check the power requirements of the console, such as the supply of DC 9V 300mA min required by the RG-CTD40S4F-K LED Operator 2 Lighting Controller. If you are still experiencing issues, you may want to consider contacting the manufacturer's support team for further assistance.
 
 Next, review the specifications of the [6 heads full-color swinging laser](/products/laser/6-heads-full-color-swinging-laser) and consider how it can be integrated into your lighting setup.
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-CA8802 | 8 outputs | US$84 |
+| RG-CA8802PRO-A | 8 outputs | US$84 |
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-CA8402MINI | 4 outputs | US$51 |
+| RG-CA8402MINI | 4 outputs | US$51 |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [RG-PDS28S10IA-V25](/products/pixel/rg-pds28s10ia-v25) and [RG-M300BH-KYH16M](/products/moving/rg-m300bh-kyh16m). Open each one for the full spec list, the volume tiers and the current EXW price.
