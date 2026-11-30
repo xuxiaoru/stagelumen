@@ -40,7 +40,6 @@ STATIC_PAGES = [
     ("/contact",        "monthly", "0.7"),
     ("/projects",       "monthly", "0.7"),
     ("/support",        "monthly", "0.7"),
-    ("/resources",      "monthly", "0.6"),
     ("/news",           "weekly",  "0.6"),
     ("/privacy",        "yearly",  "0.3"),
     ("/terms",          "yearly",  "0.3"),
@@ -188,8 +187,6 @@ def main():
         lines += ["    <lastmod>%s</lastmod>" % TODAY, "    <changefreq>monthly</changefreq>",
                   "    <priority>0.7</priority>", "  </url>"]
         body.append("\n".join(lines))
-    for c in CATS:
-        body.append(url_block("%s/products?cat=%s" % (SITE, c), TODAY, "weekly", "0.8"))
     body.append("  <!-- WARNING: do not index the Cloudflare preview host stagelumen.pages.dev -->")
     blog_entries = []
     for p in posts:
@@ -247,7 +244,7 @@ def main():
           "- Location: No. 21, Lingdong Road, Xiuquan Street, Huadu District, Guangzhou, China",
           "- Manufacturing since 2010; own factory ~10,000 m2 with 300 engineers, assemblers and QC staff",
           "- In-house SMT line and aging test before packing",
-          "- Compliance documents: CE EMC/LVD certificates for listed models (see /certificates); ",
+          "- Compliance documents: CE test reports (EMC and LVD) for listed models (see /certificates); ",
           "  SGS-conducted onsite supplier assessment (Alibaba Gold Plus 498917075_P+T, ",
           "  valid to 21 Oct 2027); destination-market documentation on request",
           "- Stage truss: 128 SKUs — square, triangle, ladder, circle and custom truss, stage platforms and accessories; see /products?cat=truss",

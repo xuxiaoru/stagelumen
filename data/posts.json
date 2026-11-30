@@ -1,7 +1,459 @@
 {
-  "generated": "2026-11-18T17:02:25.153Z",
-  "count": 154,
+  "generated": "2026-11-30T14:07:07.118Z",
+  "count": 184,
   "posts": [
+    {
+      "title": "Diagnosing Random Fixture Flicker: A Step-by-Step Guide to DMX Termination and Cable Topology",
+      "slug": "diagnosing-random-fixture-flicker-a-step-by-step-guide-to-dmx-terminat-c943",
+      "date": "2026-11-29T22:15:15.481Z",
+      "datePretty": "November 29, 2026",
+      "category": "How-To",
+      "excerpt": "The EP-LFBA067L-DhWf 3KG DMX winch/lifting football light has 18CH/67CH control modes",
+      "tags": [
+        "DMX",
+        "cable topology",
+        "fixture flicker"
+      ],
+      "url": "content/blog/diagnosing-random-fixture-flicker-a-step-by-step-guide-to-dmx-terminat-c943.html",
+      "image": "assets/images/products/ep-lfba067l-dhwf.jpg"
+    },
+    {
+      "title": "Lighting Desk Backup: A Step-by-Step Guide",
+      "slug": "lighting-desk-backup-a-step-by-step-guide-z0bf",
+      "date": "2026-11-29T22:14:20.086Z",
+      "datePretty": "November 29, 2026",
+      "category": "How-To",
+      "excerpt": "The MA LAPTOP model can be used for lighting desk backup, with a wide voltage range of AC110V-264V and a power consumption of 90W.",
+      "tags": [
+        "lighting desk",
+        "backup",
+        "laptop"
+      ],
+      "url": "content/blog/lighting-desk-backup-a-step-by-step-guide-z0bf.html",
+      "image": "assets/images/products/ma-laptop.jpg"
+    },
+    {
+      "title": "Choosing the Right Digital Dimmer Pack for Your Lighting Needs",
+      "slug": "choosing-the-right-digital-dimmer-pack-for-your-lighting-needs-377n",
+      "date": "2026-11-28T22:13:22.433Z",
+      "datePretty": "November 28, 2026",
+      "category": "How-To",
+      "excerpt": "These devices allow for precise control over lighting levels, enabling the creation of complex and dynamic lighting scenes.",
+      "tags": [
+        "digital dimmer packs",
+        "12-channel dimmers",
+        "tungsten lighting"
+      ],
+      "url": "content/blog/choosing-the-right-digital-dimmer-pack-for-your-lighting-needs-377n.html",
+      "image": "assets/images/products/rg-ctm12a20s-h12.jpg"
+    },
+    {
+      "title": "Structuring a 90-Minute Live Set with Scene Stacks, Chases, and Cue Lists",
+      "slug": "structuring-a-90-minute-live-set-with-scene-stacks-chases-and-cue-list-pngd",
+      "date": "2026-11-28T22:12:27.702Z",
+      "datePretty": "November 28, 2026",
+      "category": "How-To",
+      "excerpt": "For a 90-minute live set, it is crucial to structure these elements carefully to ensure a smooth and engaging performance.",
+      "tags": [
+        "lighting control",
+        "live events",
+        "DMX controllers"
+      ],
+      "url": "content/blog/structuring-a-90-minute-live-set-with-scene-stacks-chases-and-cue-list-pngd.html",
+      "image": "assets/images/products/rg-ctd192s8f5-k.jpg"
+    },
+    {
+      "title": "Expanding Your Lighting Desk: A Step-by-Step Guide",
+      "slug": "expanding-your-lighting-desk-a-step-by-step-guide-o8fp",
+      "date": "2026-11-28T22:11:26.693Z",
+      "datePretty": "November 28, 2026",
+      "category": "How-To",
+      "excerpt": "The RG-CA8802PRO-A DMX Smart Splitter supports DMX 512 and true RS-485 rated systems",
+      "tags": [
+        "lighting consoles",
+        "console expansion",
+        "fader wings"
+      ],
+      "url": "content/blog/expanding-your-lighting-desk-a-step-by-step-guide-o8fp.html",
+      "image": "assets/images/products/rg-ca8802pro-a.jpg"
+    },
+    {
+      "title": "Choosing the Right Weatherproof Pixel Bar for Facade Installs",
+      "slug": "choosing-the-right-weatherproof-pixel-bar-for-facade-installs-0kp6",
+      "date": "2026-11-27T23:40:04.305Z",
+      "datePretty": "November 27, 2026",
+      "category": "Application",
+      "excerpt": "Weatherproof pixel bars are a popular choice for facade installs due to their durability and ability to withstand the elements.",
+      "tags": [
+        "Facade Installs",
+        "Weatherproof Lighting",
+        "Pixel Bars"
+      ],
+      "url": "content/blog/choosing-the-right-weatherproof-pixel-bar-for-facade-installs-0kp6.html",
+      "image": "assets/images/products/rg-el2861fl-3e249.jpg"
+    },
+    {
+      "title": "Understanding Console Fader Count vs Channel Count for 240-Channel Desks",
+      "slug": "understanding-console-fader-count-vs-channel-count-for-240-channel-des-d9b3",
+      "date": "2026-11-27T23:38:58.259Z",
+      "datePretty": "November 27, 2026",
+      "category": "How-To",
+      "excerpt": "A 240-channel desk can control 240 channels, with each channel controlling a single fixture or a group of fixtures.",
+      "tags": [
+        "lighting consoles",
+        "channel count",
+        "fader count"
+      ],
+      "url": "content/blog/understanding-console-fader-count-vs-channel-count-for-240-channel-des-d9b3.html",
+      "image": "assets/images/products/rg-ctd240s8l-k.jpg"
+    },
+    {
+      "title": "Laying Out a 12 by 4 Grid by Hand for Pixel Mapping Coordinate Systems",
+      "slug": "laying-out-a-12-by-4-grid-by-hand-for-pixel-mapping-coordinate-systems-vgtx",
+      "date": "2026-11-27T23:38:09.353Z",
+      "datePretty": "November 27, 2026",
+      "category": "How-To",
+      "excerpt": "The RG-TB120S28D-f60, with its 96PCS 5050 RGB 3in 1 LED, is a popular choice for such applications.",
+      "tags": [
+        "pixel mapping",
+        "coordinate systems",
+        "grid layout"
+      ],
+      "url": "content/blog/laying-out-a-12-by-4-grid-by-hand-for-pixel-mapping-coordinate-systems-vgtx.html",
+      "image": "assets/images/products/rg-tb120s28d-f60.jpg"
+    },
+    {
+      "title": "RGB versus RGBW Pixel Tubes: Colour Depth and White Point Trade-offs",
+      "slug": "rgb-versus-rgbw-pixel-tubes-colour-depth-and-white-point-trade-offs-9z6z",
+      "date": "2026-11-26T23:58:11.122Z",
+      "datePretty": "November 26, 2026",
+      "category": "Application",
+      "excerpt": "RGB and RGBW pixel tubes are two popular options for lighting applications, each with its own strengths and weaknesses.",
+      "tags": [
+        "pixel tubes",
+        "colour depth",
+        "white point"
+      ],
+      "url": "content/blog/rgb-versus-rgbw-pixel-tubes-colour-depth-and-white-point-trade-offs-9z6z.html",
+      "image": "assets/images/products/rg-tb200s24t-336.jpg"
+    },
+    {
+      "title": "LED Matrix Panels vs Pixel Tubes: Coverage per Square Meter",
+      "slug": "led-matrix-panels-vs-pixel-tubes-coverage-per-square-meter-5qht",
+      "date": "2026-11-26T23:57:18.513Z",
+      "datePretty": "November 26, 2026",
+      "category": "Application",
+      "excerpt": "LED matrix panels and pixel tubes are two popular options for stage lighting, but they have different designs and functions.",
+      "tags": [
+        "LED Lighting",
+        "Stage Lighting",
+        "Lighting Fixtures"
+      ],
+      "url": "content/blog/led-matrix-panels-vs-pixel-tubes-coverage-per-square-meter-5qht.html",
+      "image": "assets/images/products/dmx-control-pixel-led-lifting.jpg"
+    },
+    {
+      "title": "Pixel Fixture PWM and Refresh Rates for High-Speed Camera Shooting",
+      "slug": "pixel-fixture-pwm-and-refresh-rates-for-high-speed-camera-shooting-2a36",
+      "date": "2026-11-26T23:56:21.720Z",
+      "datePretty": "November 26, 2026",
+      "category": "How-To",
+      "excerpt": "The RGWS100A-36P3W has a 10KHz dimming refresh PWM strobe, making it suitable for high-speed camera shooting.",
+      "tags": [
+        "pixel fixtures",
+        "PWM",
+        "refresh rates",
+        "high-speed camera"
+      ],
+      "url": "content/blog/pixel-fixture-pwm-and-refresh-rates-for-high-speed-camera-shooting-2a36.html",
+      "image": "assets/images/products/rgws100a-36p3w.jpg"
+    },
+    {
+      "title": "Configuring Art-Net Universes for Pixel Tubes: A Step-by-Step Guide",
+      "slug": "configuring-art-net-universes-for-pixel-tubes-a-step-by-step-guide-pmpi",
+      "date": "2026-11-25T23:43:57.053Z",
+      "datePretty": "November 25, 2026",
+      "category": "How-To",
+      "excerpt": "Art-Net universes are a crucial aspect of configuring pixel tubes for large-scale lighting installations.",
+      "tags": [
+        "Art-Net",
+        "pixel tubes",
+        "lighting configuration"
+      ],
+      "url": "content/blog/configuring-art-net-universes-for-pixel-tubes-a-step-by-step-guide-pmpi.html",
+      "image": "assets/images/products/rg-tb100s20d-f60.jpg"
+    },
+    {
+      "title": "A Practical Guide to Pixel-Controlled LED Strips on Set",
+      "slug": "a-practical-guide-to-pixel-controlled-led-strips-on-set-05ok",
+      "date": "2026-11-25T23:42:58.830Z",
+      "datePretty": "November 25, 2026",
+      "category": "How-To",
+      "excerpt": "The DMX Control Pixel LED Lifting Tube has 0.5M lifting range",
+      "tags": [
+        "LED strips",
+        "diffusers",
+        "mounting",
+        "camera artefacts"
+      ],
+      "url": "content/blog/a-practical-guide-to-pixel-controlled-led-strips-on-set-05ok.html",
+      "image": "assets/images/products/dmx-control-pixel-led-lifting.jpg"
+    },
+    {
+      "title": "Building a Low-Resolution Video Wall for a Club with Retro Hexagonal Pixel Fixtures",
+      "slug": "building-a-low-resolution-video-wall-for-a-club-with-retro-hexagonal-p-477y",
+      "date": "2026-11-25T00:01:06.757Z",
+      "datePretty": "November 25, 2026",
+      "category": "Application",
+      "excerpt": "Retro hexagonal pixel fixtures are a popular choice for building low-resolution video walls in clubs due to their unique appearance and versatility.",
+      "tags": [
+        "club lighting",
+        "video walls",
+        "pixel fixtures"
+      ],
+      "url": "content/blog/building-a-low-resolution-video-wall-for-a-club-with-retro-hexagonal-p-477y.html",
+      "image": "assets/images/products/rgel004fl-3e60.jpg"
+    },
+    {
+      "title": "Pixel Bar Power Budgeting: A Step-by-Step Guide",
+      "slug": "pixel-bar-power-budgeting-a-step-by-step-guide-ulpw",
+      "date": "2026-11-24T23:59:29.140Z",
+      "datePretty": "November 24, 2026",
+      "category": "How-To",
+      "excerpt": "Pixel bar power budgeting is a critical aspect of designing and installing a reliable and efficient lighting system.",
+      "tags": [
+        "pixel bar",
+        "power budgeting",
+        "daisy-chain limits"
+      ],
+      "url": "content/blog/pixel-bar-power-budgeting-a-step-by-step-guide-ulpw.html",
+      "image": "assets/images/products/rg-tb100s20d-f60.jpg"
+    },
+    {
+      "title": "Calculating Pixel Tube Spacing and Pitch for a 6m Backdrop",
+      "slug": "calculating-pixel-tube-spacing-and-pitch-for-a-6m-backdrop-ar3u",
+      "date": "2026-11-24T02:29:08.544Z",
+      "datePretty": "November 24, 2026",
+      "category": "How-To",
+      "excerpt": "A 6m backdrop requires careful consideration of pixel tube spacing and pitch",
+      "tags": [
+        "pixel tubes",
+        "LED lighting",
+        "backdrop design"
+      ],
+      "url": "content/blog/calculating-pixel-tube-spacing-and-pitch-for-a-6m-backdrop-ar3u.html",
+      "image": "assets/images/products/rg-w39ib1-kf48a.jpg"
+    },
+    {
+      "title": "Truss Transport Planning for a 20m Span: A Step-by-Step Guide",
+      "slug": "truss-transport-planning-for-a-20m-span-a-step-by-step-guide-8zcj",
+      "date": "2026-11-24T02:28:05.130Z",
+      "datePretty": "November 24, 2026",
+      "category": "How-To",
+      "excerpt": "A 20m span requires careful truss transport planning with case counts and weights",
+      "tags": [
+        "truss transport",
+        "event planning",
+        "stage lighting"
+      ],
+      "url": "content/blog/truss-transport-planning-for-a-20m-span-a-step-by-step-guide-8zcj.html",
+      "image": "assets/images/products/hj-l1fmy202010t30-w.jpg"
+    },
+    {
+      "title": "A Buyer's Guide to Folding Truss and Portable Stands for Mobile DJs and Small Productions",
+      "slug": "a-buyers-guide-to-folding-truss-and-portable-stands-for-mobile-djs-and-nzt9",
+      "date": "2026-11-24T02:27:07.677Z",
+      "datePretty": "November 24, 2026",
+      "category": "How-To",
+      "excerpt": "When choosing a folding truss or portable stand, it is crucial to consider factors such as weight, dimensions, and price.",
+      "tags": [
+        "truss",
+        "portable stands",
+        "mobile DJs"
+      ],
+      "url": "content/blog/a-buyers-guide-to-folding-truss-and-portable-stands-for-mobile-djs-and-nzt9.html",
+      "image": "assets/images/products/hj-l1fmy202010t30-w.jpg"
+    },
+    {
+      "title": "Truss Span and Deflection: A Practical Guide for Technicians",
+      "slug": "truss-span-and-deflection-a-practical-guide-for-technicians-yk7s",
+      "date": "2026-11-22T21:09:30.744Z",
+      "datePretty": "November 22, 2026",
+      "category": "How-To",
+      "excerpt": "A 12 m box truss needs a centre pick at 6 m to ensure stability and safety.",
+      "tags": [
+        "truss span",
+        "deflection",
+        "centre pick"
+      ],
+      "url": "content/blog/truss-span-and-deflection-a-practical-guide-for-technicians-yk7s.html",
+      "image": "assets/images/products/ts-st122122wfm-m25.jpg"
+    },
+    {
+      "title": "Planning a Trade Show Booth Frame with Truss Corner Blocks and Junctions",
+      "slug": "planning-a-trade-show-booth-frame-with-truss-corner-blocks-and-junctio-v9jj",
+      "date": "2026-11-22T21:08:40.452Z",
+      "datePretty": "November 22, 2026",
+      "category": "How-To",
+      "excerpt": "The TO-L1M4Y303030T30-W1 corner block is used for rectangular shapes",
+      "tags": [
+        "truss corner blocks",
+        "trade show booth",
+        "junctions"
+      ],
+      "url": "content/blog/planning-a-trade-show-booth-frame-with-truss-corner-blocks-and-junctio-v9jj.html",
+      "image": "assets/images/products/to-l1m4y303030t30-w1.jpg"
+    },
+    {
+      "title": "Spigot, Bolt, and Conical Truss Connectors: A Comparison for Touring Frames",
+      "slug": "spigot-bolt-and-conical-truss-connectors-a-comparison-for-touring-fram-r73i",
+      "date": "2026-11-21T21:00:05.378Z",
+      "datePretty": "November 21, 2026",
+      "category": "Application",
+      "excerpt": "WT-L1F30d90C-W30 spigot 90° square truss with four face connector",
+      "tags": [
+        "truss connectors",
+        "touring frames",
+        "stage lighting"
+      ],
+      "url": "content/blog/spigot-bolt-and-conical-truss-connectors-a-comparison-for-touring-fram-r73i.html",
+      "image": "assets/images/products/wt-l1f30d90c-w30.jpg"
+    },
+    {
+      "title": "Understanding Truss Load Tables for Safe Rigging",
+      "slug": "understanding-truss-load-tables-for-safe-rigging-ekh1",
+      "date": "2026-11-21T20:59:07.085Z",
+      "datePretty": "November 21, 2026",
+      "category": "How-To",
+      "excerpt": "Truss load tables are a critical component of safe rigging, providing essential information about the weight capacity and configuration of trusses.",
+      "tags": [
+        "truss load tables",
+        "rigging safety",
+        "stage lighting"
+      ],
+      "url": "content/blog/understanding-truss-load-tables-for-safe-rigging-ekh1.html",
+      "image": "assets/images/products/xy-l1175y50x50t28-w.jpg"
+    },
+    {
+      "title": "Profile Spot Zoom Lens Ranges: 15 to 30 Degrees versus 25 to 50 Degrees",
+      "slug": "profile-spot-zoom-lens-ranges-15-to-30-degrees-versus-25-to-50-degrees-mbrl",
+      "date": "2026-11-20T22:19:39.310Z",
+      "datePretty": "November 20, 2026",
+      "category": "Application",
+      "excerpt": "Profile spot zoom lens ranges are a critical factor in stage lighting, as they determine the precision and control of the light beam.",
+      "tags": [
+        "stage lighting",
+        "profile spot",
+        "zoom lens"
+      ],
+      "url": "content/blog/profile-spot-zoom-lens-ranges-15-to-30-degrees-versus-25-to-50-degrees-mbrl.html",
+      "image": "assets/images/products/rg-ps300a17t50-w.jpg"
+    },
+    {
+      "title": "A Buyer's Guide to Outdoor LED Blinder Fixtures for Stadium Audience Lighting",
+      "slug": "a-buyers-guide-to-outdoor-led-blinder-fixtures-for-stadium-audience-li-2mkp",
+      "date": "2026-11-20T22:17:34.577Z",
+      "datePretty": "November 20, 2026",
+      "category": "Application",
+      "excerpt": "RG-TH4B400-W4 Outdoor led Blinder White OR WW CW 2 in 1 has 24500lux illumination",
+      "tags": [
+        "stadium lighting",
+        "outdoor LED",
+        "audience lighting"
+      ],
+      "url": "content/blog/a-buyers-guide-to-outdoor-led-blinder-fixtures-for-stadium-audience-li-2mkp.html",
+      "image": "assets/images/products/rg-th4b400-w4.jpg"
+    },
+    {
+      "title": "Lighting a Concert Climax with 1000 W RGB Strobe and Four-Lens Blinder Cues",
+      "slug": "lighting-a-concert-climax-with-1000-w-rgb-strobe-and-four-lens-blinder-zu9o",
+      "date": "2026-11-19T22:45:32.682Z",
+      "datePretty": "November 19, 2026",
+      "category": "Application",
+      "excerpt": "Concert lighting requires a combination of creativity and technical expertise to create an immersive experience for the audience.",
+      "tags": [
+        "Concert Lighting",
+        "Stage Lighting",
+        "RGB Strobe"
+      ],
+      "url": "content/blog/lighting-a-concert-climax-with-1000-w-rgb-strobe-and-four-lens-blinder-zu9o.html",
+      "image": "assets/images/products/rg-st1000b-s30f1000a.jpg"
+    },
+    {
+      "title": "Spark Flame Machine Positioning and Safe Distances on a Stage",
+      "slug": "spark-flame-machine-positioning-and-safe-distances-on-a-stage-th0z",
+      "date": "2026-11-19T22:44:29.156Z",
+      "datePretty": "November 19, 2026",
+      "category": "How-To",
+      "excerpt": "The RG-FR350H3-D3 has a height of 2-3.5 meters and should be positioned at a safe distance from flammable materials and the audience.",
+      "tags": [
+        "stage lighting",
+        "spark flame machines",
+        "safe distances"
+      ],
+      "url": "content/blog/spark-flame-machine-positioning-and-safe-distances-on-a-stage-th0z.html",
+      "image": "assets/images/products/rg-fr350h3-d3.jpg"
+    },
+    {
+      "title": "Snow Machine and Bubble Machine Combinations for a Winter Themed Party",
+      "slug": "snow-machine-and-bubble-machine-combinations-for-a-winter-themed-party-84ie",
+      "date": "2026-11-19T22:43:25.607Z",
+      "datePretty": "November 19, 2026",
+      "category": "Application",
+      "excerpt": "Snow machine and bubble machine combinations are essential for creating a winter wonderland atmosphere at a themed party.",
+      "tags": [
+        "Snow Machine",
+        "Bubble Machine",
+        "Winter Party"
+      ],
+      "url": "content/blog/snow-machine-and-bubble-machine-combinations-for-a-winter-themed-party-84ie.html",
+      "image": "assets/images/products/rg-sn2000c7.jpg"
+    },
+    {
+      "title": "LED Lifting Tube and Jellyfish Kinetic Fixtures: DMX Channel Counts per Tube",
+      "slug": "led-lifting-tube-and-jellyfish-kinetic-fixtures-dmx-channel-counts-per-zojk",
+      "date": "2026-11-18T22:41:45.861Z",
+      "datePretty": "November 18, 2026",
+      "category": "How-To",
+      "excerpt": "The DMX Control Pixel LED Lifting Tube has 10CH, and the EP-LFBA020L-DhWA has 10CH.",
+      "tags": [
+        "DMX",
+        "kinetic fixtures",
+        "LED lifting tube"
+      ],
+      "url": "content/blog/led-lifting-tube-and-jellyfish-kinetic-fixtures-dmx-channel-counts-per-zojk.html",
+      "image": "assets/images/products/dmx-led-lifting-jellyfish-light.jpg"
+    },
+    {
+      "title": "DMX Channel Mode Changes on LED Moving Heads: 16-Channel vs 24-Channel",
+      "slug": "dmx-channel-mode-changes-on-led-moving-heads-16-channel-vs-24-channel-9n40",
+      "date": "2026-11-18T22:40:47.914Z",
+      "datePretty": "November 18, 2026",
+      "category": "How-To",
+      "excerpt": "DMX channel mode changes on LED moving heads can be a crucial aspect of lighting design, especially when working with complex setups.",
+      "tags": [
+        "DMX",
+        "LED Moving Heads",
+        "Channel Mode"
+      ],
+      "url": "content/blog/dmx-channel-mode-changes-on-led-moving-heads-16-channel-vs-24-channel-9n40.html",
+      "image": "assets/images/products/rg-ml360wd-ktxe36ah16.jpg"
+    },
+    {
+      "title": "Replacing Halogen PAR Cans with RGBW LED Pars in a Club",
+      "slug": "replacing-halogen-par-cans-with-rgbw-led-pars-in-a-club-0psc",
+      "date": "2026-11-18T22:39:35.275Z",
+      "datePretty": "November 18, 2026",
+      "category": "How-To",
+      "excerpt": "When selecting RGBW LED pars, consider factors such as LED configuration, voltage, and price.",
+      "tags": [
+        "LED Pars",
+        "Club Lighting",
+        "Halogen Replacement"
+      ],
+      "url": "content/blog/replacing-halogen-par-cans-with-rgbw-led-pars-in-a-club-0psc.html",
+      "image": "assets/images/products/rg-p47ob10-kf18.jpg"
+    },
     {
       "title": "A Step-by-Step Guide to DMX Patching Moving Heads and Pixel Bars on One Console",
       "slug": "a-step-by-step-guide-to-dmx-patching-moving-heads-and-pixel-bars-on-on-rw2z",

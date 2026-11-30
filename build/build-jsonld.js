@@ -358,6 +358,17 @@ function main() {
    *  the entity graph. Catalogue order below mirrors the owner-supplied sequence
    *  used by the products sidebar and the Products nav dropdown — keep in step. */
   const CAT_ORDER = ['pixel', 'floor', 'kinetic', 'moving', 'par', 'profile', 'theatre', 'laser', 'gobo', 'controller', 'effect', 'truss'];
+  // Range pages are the crawlable, self-canonical landing pages for each
+  // catalogue family. Point entity edges here instead of at /products?cat=X,
+  // whose canonical is /products. Keep in step with build-seo.py RANGE_PAGES.
+  const RANGE_PAGES = {
+    pixel: '/pixel-effect-lighting', floor: '/led-dance-floor',
+    kinetic: '/kinetic-lighting', moving: '/moving-heads',
+    par: '/led-par-uplights', profile: '/led-profile-spot',
+    theatre: '/theatre-lighting', laser: '/laser-lights',
+    gobo: '/led-gobo-projector', controller: '/dmx-controllers',
+    effect: '/stage-effect-machines', truss: '/aluminium-truss',
+  };
   const orderedCats = Object.entries(catalogCats).sort((a, b) => {
     const ia = CAT_ORDER.indexOf(a[0]);
     const ib = CAT_ORDER.indexOf(b[0]);
@@ -369,7 +380,7 @@ function main() {
     .map(([key, c]) => ({
       '@type': 'Thing',
       name: c.label,
-      url: SITE + '/products?cat=' + encodeURIComponent(key),
+      url: SITE + (RANGE_PAGES[key] || ('/products?cat=' + encodeURIComponent(key))),
     }));
 
   const address = toAddress(settings.address);
@@ -449,7 +460,7 @@ function main() {
       itemListElement: orderedCats.map(([key]) => ({
         '@type': 'OfferCatalog',
         name: (catalogCats[key] && catalogCats[key].label) || key,
-        url: SITE + '/products?cat=' + encodeURIComponent(key),
+        url: SITE + (RANGE_PAGES[key] || ('/products?cat=' + encodeURIComponent(key))),
       })),
     },
     knowsLanguage: ['en', 'zh'],

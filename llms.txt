@@ -13,7 +13,7 @@
 - Location: No. 21, Lingdong Road, Xiuquan Street, Huadu District, Guangzhou, China
 - Manufacturing since 2010; own factory ~10,000 m2 with 300 engineers, assemblers and QC staff
 - In-house SMT line and aging test before packing
-- Compliance documents: CE EMC/LVD certificates for listed models (see /certificates); 
+- Compliance documents: CE test reports (EMC and LVD) for listed models (see /certificates); 
   SGS-conducted onsite supplier assessment (Alibaba Gold Plus 498917075_P+T, 
   valid to 21 Oct 2027); destination-market documentation on request
 - Stage truss: 128 SKUs — square, triangle, ladder, circle and custom truss, stage platforms and accessories; see /products?cat=truss
@@ -34,6 +34,7 @@
 - Mobile / WhatsApp / WeChat: +86 134 3026 2182
 
 ## Catalogue — 632 models in 12 ranges
+
 ### Pixel & Effects — 81 models (Pixel Bar · Pixel Matrix · Effect Light)
 - Category page: https://www.rigebalighting.com/products?cat=pixel
 - Range page (specs, FAQs, model table): https://www.rigebalighting.com/pixel-effect-lighting
@@ -175,6 +176,11 @@ Written by the RiGeBa engineering and export team. Each link is a standalone
 page carrying the full answer, plus the tables and figures behind it.
 
 <!-- ARTICLES:BEGIN -->
+- [Diagnosing Random Fixture Flicker: A Step-by-Step Guide to DMX Termination and Cable Topology](https://www.rigebalighting.com/content/blog/diagnosing-random-fixture-flicker-a-step-by-step-guide-to-dmx-terminat-c943): The EP-LFBA067L-DhWf 3KG DMX winch/lifting football light has 18CH/67CH control modes
+- [Lighting Desk Backup: A Step-by-Step Guide](https://www.rigebalighting.com/content/blog/lighting-desk-backup-a-step-by-step-guide-z0bf): The MA LAPTOP model can be used for lighting desk backup, with a wide voltage range of AC110V-264V and a power consumption of 90W.
+- [Choosing the Right Digital Dimmer Pack for Your Lighting Needs](https://www.rigebalighting.com/content/blog/choosing-the-right-digital-dimmer-pack-for-your-lighting-needs-377n): These devices allow for precise control over lighting levels, enabling the creation of complex and dynamic lighting scenes.
+- [Structuring a 90-Minute Live Set with Scene Stacks, Chases, and Cue Lists](https://www.rigebalighting.com/content/blog/structuring-a-90-minute-live-set-with-scene-stacks-chases-and-cue-list-pngd): For a 90-minute live set, it is crucial to structure these elements carefully to ensure a smooth and engaging performance.
+- [Expanding Your Lighting Desk: A Step-by-Step Guide](https://www.rigebalighting.com/content/blog/expanding-your-lighting-desk-a-step-by-step-guide-o8fp): The RG-CA8802PRO-A DMX Smart Splitter supports DMX 512 and true RS-485 rated systems
 - [Choosing the Right Weatherproof Pixel Bar for Facade Installs](https://www.rigebalighting.com/content/blog/choosing-the-right-weatherproof-pixel-bar-for-facade-installs-0kp6): Weatherproof pixel bars are a popular choice for facade installs due to their durability and ability to withstand the elements.
 - [Understanding Console Fader Count vs Channel Count for 240-Channel Desks](https://www.rigebalighting.com/content/blog/understanding-console-fader-count-vs-channel-count-for-240-channel-des-d9b3): A 240-channel desk can control 240 channels, with each channel controlling a single fixture or a group of fixtures.
 - [Laying Out a 12 by 4 Grid by Hand for Pixel Mapping Coordinate Systems](https://www.rigebalighting.com/content/blog/laying-out-a-12-by-4-grid-by-hand-for-pixel-mapping-coordinate-systems-vgtx): The RG-TB120S28D-f60, with its 96PCS 5050 RGB 3in 1 LED, is a popular choice for such applications.
@@ -302,7 +308,6 @@ page carrying the full answer, plus the tables and figures behind it.
 - [How to Choose IP65 Outdoor Stage Lights for Festivals and Seaside Venues](https://www.rigebalighting.com/content/blog/ip65-outdoor-stage-lights-buyer-guide): Festivals and coastal venues fail fixtures two different ways. What to specify for each, with real outdoor models and prices.
 - [How to Set Up DMX Lighting for a Small Venue (Step-by-Step)](https://www.rigebalighting.com/content/blog/how-to-set-up-dmx-lighting): Channel math, addressing and controller choice for a small bar rig — with real EXW prices for 192-, 408- and 1024-channel DMX controllers.
 <!-- ARTICLES:END -->
-
 ## Key pages
 - Home: https://www.rigebalighting.com/
 - All 632 models: https://www.rigebalighting.com/products
@@ -319,7 +324,7 @@ page carrying the full answer, plus the tables and figures behind it.
 - Stage Effect Machines: https://www.rigebalighting.com/stage-effect-machines
 - Aluminum Truss and Stage: https://www.rigebalighting.com/aluminium-truss
 - LED dance floor manufacturer (who builds it, patents, factory): https://www.rigebalighting.com/led-dance-floor-manufacturer
-- Kinetic pixel lighting systems (winch and pixel on one control): https://www.rigebalighting.com/kinetic-pixel-lighting
+- Kinetic pixel lighting systems (winch + pixel on one control): https://www.rigebalighting.com/kinetic-pixel-lighting
 - 3D infinity mirror dance floors (how the optical stack works): https://www.rigebalighting.com/3d-infinity-mirror-dance-floor
 - Club lighting solutions (floor, air and structure in one package): https://www.rigebalighting.com/club-lighting-solutions
 - Stage lighting manufacturer (entity page): https://www.rigebalighting.com/stage-lighting-manufacturer
