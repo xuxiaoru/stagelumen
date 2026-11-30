@@ -73,6 +73,26 @@ const ENTITY_PAGES = {
   'club-lighting-solutions.html': { crumb: 'Club Lighting Solutions' },
 };
 
+/**
+ * W11 2026-11-30: the ten /de/ and /es/ pages had FAQPage only and no page
+ * node tying them to the single English-language Organization/WebSite entity.
+ * A lightweight WebPage per localized page is enough: `isPartOf` + `about`
+ * reference the existing @ids, so no second Organization is created.
+ * `url` must match the page's self-canonical pretty URL, not /de/index.html.
+ */
+const LANG_PAGES = {
+  'de/index.html': { lang: 'de', url: '/de/', name: 'RiGeBa Lighting - Buehnenlicht-Hersteller' },
+  'de/products.html': { lang: 'de', url: '/de/products', name: 'Alle Buehnenbeleuchtungs-Produkte' },
+  'de/about.html': { lang: 'de', url: '/de/about', name: 'Ueber uns' },
+  'de/contact.html': { lang: 'de', url: '/de/contact', name: 'Kontakt' },
+  'de/rfq.html': { lang: 'de', url: '/de/rfq', name: 'Anfrage stellen' },
+  'es/index.html': { lang: 'es', url: '/es/', name: 'RiGeBa Lighting - Fabricante de iluminacion escenica' },
+  'es/products.html': { lang: 'es', url: '/es/products', name: 'Todos los productos de iluminacion escenica' },
+  'es/about.html': { lang: 'es', url: '/es/about', name: 'Sobre nosotros' },
+  'es/contact.html': { lang: 'es', url: '/es/contact', name: 'Contacto' },
+  'es/rfq.html': { lang: 'es', url: '/es/rfq', name: 'Solicitar presupuesto' },
+};
+
 /** Factory footage used on the homepage and factory page. */
 const VIDEOS = {
   'index.html': {
@@ -278,7 +298,12 @@ function collectHtml(dir, acc = []) {
   return acc;
 }
 
-const pageUrl = (rel) => (rel === 'index.html' ? SITE + '/' : SITE + '/' + rel.replace(/\.html$/, ''));
+const pageUrl = (rel) => {
+  const r = String(rel).replace(/\\/g, '/');
+  const lang = LANG_PAGES[r];
+  if (lang) return SITE + lang.url;
+  return r === 'index.html' ? SITE + '/' : SITE + '/' + r.replace(/\.html$/, '');
+};
 
 /** Drop previously injected blocks so re-runs are idempotent. */
 function strip(src) {
@@ -433,10 +458,10 @@ function main() {
     },
     image: SITE + '/assets/images/brand/og-image.jpg',
     description:
-      'RiGeBa Lighting is the source factory for LED dance floors and kinetic pixel lighting in Guangzhou, China: ' +
-      'interactive and 3D infinity-mirror dance floors, DMX winch-lifted kinetic balls, LED pixel matrix and 3D pixel ' +
-      'column lights, moving heads, wall washers, lasers and the aluminium truss that carries them. Factory-direct ' +
-      'supply with OEM / ODM service.',
+      'RiGeBa Lighting is a factory-direct stage lighting and equipment manufacturer in Guangzhou, China: moving ' +
+      'heads, LED PAR and profile spots, pixel and effect fixtures, lasers, DMX controllers, kinetic lifting systems, ' +
+      'LED dance floors and the aluminium truss that carries them. 632 models with OEM / ODM supply for rental ' +
+      'houses, distributors and venues.',
     ...(settings.founded ? { foundingDate: String(settings.founded).replace(/\D/g, '').slice(0, 4) } : {}),
     ...(address ? { address } : {}),
     ...(settings.email ? { email: settings.email } : {}),
@@ -490,7 +515,9 @@ function main() {
 
   let files = 0;
   for (const file of collectHtml(ROOT)) {
-    const rel = path.relative(ROOT, file);
+    // Always forward slashes: on Windows path.relative() emits backslashes,
+    // which leaked into de/es JSON-LD as "https://.../de\\index".
+    const rel = path.relative(ROOT, file).replace(/\\/g, '/');
     if (SKIP_FILES.has(rel)) continue;
     const src = fs.readFileSync(file, 'utf8');
     const blocks = [];
@@ -705,6 +732,23 @@ function main() {
       });
     }
 
+    const langPage = LANG_PAGES[rel];
+    if (langPage) {
+      blocks.push({
+        id: 'webpage',
+        data: {
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          '@id': pageUrl(rel) + '#webpage',
+          url: pageUrl(rel),
+          name: langPage.name,
+          inLanguage: langPage.lang,
+          isPartOf: { '@id': SITE + '/#website' },
+          about: { '@id': orgId },
+        },
+      });
+    }
+
     const faq = extractFaq(src);
     if (faq.length) {
       blocks.push({
@@ -714,6 +758,7 @@ function main() {
           '@type': 'FAQPage',
           '@id': pageUrl(rel) + '#faq',
           url: pageUrl(rel),
+          ...(langPage ? { isPartOf: { '@id': pageUrl(rel) + '#webpage' } } : {}),
           mainEntity: faq,
         },
       });

@@ -397,6 +397,21 @@ export function normalizeExcerpt(excerpt, body, title) {
   return fallback;
 }
 
+/**
+ * Category landing pages that are self-canonical and crawlable (W11 2026-11-30).
+ * /products?cat=X is NOT used: its canonical is /products, so a link there
+ * hands the range page no authority. Keep in step with RANGE_PAGES in
+ * build/build-jsonld.js and RANGE_PAGES in build/build-seo.py.
+ */
+export const RANGE_PAGES = {
+  pixel: '/pixel-effect-lighting', floor: '/led-dance-floor',
+  kinetic: '/kinetic-lighting', moving: '/moving-heads',
+  par: '/led-par-uplights', profile: '/led-profile-spot',
+  theatre: '/theatre-lighting', laser: '/laser-lights',
+  gobo: '/led-gobo-projector', controller: '/dmx-controllers',
+  effect: '/stage-effect-machines', truss: '/aluminium-truss',
+};
+
 const GEO_STRUCTURE = [
   'GEO STRUCTURE — the article MUST contain all six elements, in this order:',
   '',
@@ -419,7 +434,10 @@ const GEO_STRUCTURE = [
     'a missing column is better than an invented one.',
   '5. AT LEAST TWO internal links to real product pages, written as ' +
     '[model name](/products/<category>/<id>) where <category> and <id> come from FACTS. ' +
-    'Two different models in two different sections — not two links to the same page.',
+    'Two different models in two different sections — not two links to the same page. ' +
+    'ALSO add ONE internal link to the range page that best matches the products in FACTS: ' +
+    '[range name](/<range-url>), copying the URL verbatim from the RANGE PAGES block in FACTS. ' +
+    'Never invent a range URL and never use /products?cat=X.',
   '   ANTI-REPETITION: every "## " heading must be a genuinely different question. Never ' +
     'reuse one wording pattern per product. "What are the key considerations when choosing a X?" ' +
     'and "How do I determine the right size and configuration for my X?" repeated for six products ' +
@@ -530,7 +548,7 @@ export async function expandDraft(env, request, opts) {
   const kind = KIND_BRIEF[opts && opts.kind] ? opts.kind : 'buyer-guide';
   const lang = /[\u4e00-\u9fff]/.test(topic) ? 'zh' : 'en';
   const result = await search(request, topic, { topK: 6 });
-  const facts = renderFacts(result, { images: true });
+  const facts = renderFacts(result, { images: true, ranges: RANGE_PAGES });
   const allowedImages = factImages(result);
 
   const body = raw.slice(fm.end).trim();
@@ -1188,6 +1206,28 @@ function factCheck(body, facts, products, image, allowedImages, opts) {
       msg: 'Only ' + distinctProducts.size + ' distinct internal product link(s); at least 2 different product pages are required.',
     });
   }
+  // W11 2026-11-30: the range pages were built for GEO but the article gate
+  // only pointed at product pages. Ask for one range link in the prompt and
+  // warn here (not an error yet, so a model that forgets does not stop the
+  // nightly publish). A wrong range URL is called out separately.
+  const rangePaths = new Set(Object.values(RANGE_PAGES));
+  const allOneSegmentLinks = (src.match(/\]\(\/[a-z0-9-]+\)/gi) || [])
+    .map((x) => x.replace(/^\]\(\/|\)$/g, '').toLowerCase());
+  const goodRangeLinks = allOneSegmentLinks.filter((p) => rangePaths.has('/' + p));
+  if (!goodRangeLinks.length) {
+    problems.push({
+      level: 'warn',
+      msg: 'No internal link to a category range page; copy one URL from the RANGE PAGES block into the article.',
+    });
+  }
+  for (const p of allOneSegmentLinks) {
+    if (!rangePaths.has('/' + p) && /-(lighting|lights|floor|spot|uplights|projector|controllers|machines|truss)$/.test(p)) {
+      problems.push({
+        level: 'warn',
+        msg: 'Range link /' + p + ' is not one of the twelve real range pages; check the RANGE PAGES block.',
+      });
+    }
+  }
   // The same failure as above, caught before it is written: a heading template
   // applied once per product is the clearest possible sign of machine output.
   const headings = (src.match(/^##\s+(.+)$/gim) || []).map((h) => h.replace(/^##\s+/i, ''));
@@ -1268,7 +1308,7 @@ export async function draft(env, request, opts) {
   if (!topic) return { ok: false, error: 'topic is required' };
 
   const result = await search(request, topic, { topK: 6 });
-  const facts = renderFacts(result, { images: true });
+  const facts = renderFacts(result, { images: true, ranges: RANGE_PAGES });
   const allowedImages = factImages(result);
 
   const prompt = buildPrompt(kind, topic, facts, words, lang, allowedImages, recentImages);

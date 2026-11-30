@@ -303,6 +303,18 @@ export function renderFacts(result, opts) {
   for (const e of result.entries) {
     lines.push(`Q: ${e.q}\nA: ${e.a}`);
   }
+  // Content-factory only: the article prompt asks for one range-page link,
+  // so the model must see the real URLs instead of assembling them from a
+  // pattern. Chat (`sales.js`) does not pass `opts.ranges` and sees nothing.
+  if (opts && opts.ranges && result.products.length) {
+    const cats = [...new Set(result.products.map((p) => p.category).filter(Boolean))];
+    const linesForCats = cats
+      .filter((c) => opts.ranges[c])
+      .map((c) => `${c}: ${opts.ranges[c]}`);
+    if (linesForCats.length) {
+      lines.push('RANGE PAGES (link the matching one once in the article):\n' + linesForCats.join('\n'));
+    }
+  }
   for (const p of result.products) {
     // The path is printed because the prompt asks for
     // "[model](/products/<category>/<id>) where category and id come from FACTS".
