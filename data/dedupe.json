@@ -269,6 +269,11 @@
       "slug": "wireless-dmx-latency-dropouts-and-when-to-run-cable-anyway-2718",
       "keep": "wireless-dmx-latency-dropouts-and-when-to-run-cable-anyway-c2r7",
       "title": "Wireless DMX: Latency, Dropouts, and When to Run Cable Anyway"
+    },
+    {
+      "slug": "rgbw-vs-rgba-vs-rgbal-understanding-the-impact-of-extra-emitters-4brf",
+      "keep": "rgbw-vs-rgba-vs-rgbal-what-the-extra-emitter-actually-buys-you-h1ck",
+      "title": "RGBW vs RGBA vs RGBAL: What the Extra Emitter Actually Buys You"
     }
   ]
 }

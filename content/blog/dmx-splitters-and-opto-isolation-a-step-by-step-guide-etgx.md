@@ -1,10 +1,10 @@
 ---
-title: "DMX Splitters and Opto-Isolation: A Step-by-Step Guide"
+title: "DMX Splitters & Opto-Isolation: 1-in/4-out vs 1-in/8-out"
 slug: "dmx-splitters-and-opto-isolation-a-step-by-step-guide-etgx"
 date: "2026-10-12T22:34:54.269Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
-excerpt: "DMX splitters are available in different configurations, including 1-in, 4-out and 1-in, 8-out."
+excerpt: "Choose between 1-in/4-out and 1-in/8-out DMX splitters, wire them correctly, and use opto-isolation to stop ground loops and signal dropouts on long runs."
 image: "assets/images/products/rg-ca8402c.jpg"
 imageAlt: "DMX splitter"
 tags:
@@ -19,10 +19,10 @@ faq:
   - "What is the maximum distance for a DMX cable run?::The maximum distance for a DMX cable run is typically 300 meters (1000 feet), but this can vary depending on the specific DMX device and cable used."
 ---
 
-DMX splitters and opto-isolation are essential components in lighting systems, particularly when dealing with large-scale installations that require multiple cable runs. For technicians and lighting designers, understanding how to use DMX splitters and opto-isolation is crucial for ensuring reliable signal transmission and preventing electrical noise and interference.
+One DMX universe becomes four or eight cable runs when you put a splitter at the right point in the chain. Use a 1-in/4-out unit for a single stage leg or a small truss; move to 1-in/8-out when several fixtures sit on separate drops. Opto-isolation is the part that protects the desk: it breaks ground loops between power zones and stops a fault on one run from taking down the others. Terminate the line at 120 ohm, keep the splitter close to the load, and label each output before the audience arrives.
 
 ## The short answer
-When one universe needs four cable runs, use 4 DMX splitters, such as the RG-CA8402C, to ensure reliable signal transmission and opto-isolation, with a price of $72 per unit.
+One 1-in/4-out splitter such as the RG-CA8402C ($72) gives four isolated outputs from a single universe; choose a 1-in/8-out unit when you need eight. Terminate the line at 120 ohm, keep the splitter close to the load, and label every output.
 
 ## What is DMX opto-isolation?
 DMX opto-isolation is a method of isolating DMX signals to prevent electrical noise and interference. It uses optical isolators to separate the input and output signals, ensuring reliable transmission. This is particularly important in large-scale lighting installations where multiple devices are connected to the same DMX universe.

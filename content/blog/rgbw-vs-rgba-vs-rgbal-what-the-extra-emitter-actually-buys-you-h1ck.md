@@ -1,10 +1,10 @@
 ---
-title: "RGBW vs RGBA vs RGBAL: What the Extra Emitter Actually Buys You"
+title: "RGBW vs RGBA vs RGBAL: Which Emitter Mix Is Worth the Extra Cost?"
 slug: "rgbw-vs-rgba-vs-rgbal-what-the-extra-emitter-actually-buys-you-h1ck"
 date: "2026-10-09T20:12:42.171Z"
 author: "RiGeBa Lighting Team"
 category: "Application"
-excerpt: "The RG-PS180A19-RGBW also uses the DMX control protocol, which provides a high level of control and flexibility."
+excerpt: "RGBW, RGBA and RGBAL add different emitters to RGB. Compare real catalogue prices, beam angles and IP ratings before you specify an emitter mix."
 image: "assets/images/products/300az-rgbal.jpg"
 imageAlt: "300AZ-RGBAL fixture"
 tags:
@@ -19,7 +19,7 @@ faq:
   - "Are there any other factors to consider when choosing between RGBW, RGBA, and RGBAL?::Yes, there are other factors to consider, such as the beam angle, zoom range, and control protocol. Make sure to consider all the factors that are important for your specific application and choose the fixture that best meets your needs."
 ---
 
-RGBW, RGBA, and RGBAL are three common types of color changing LED fixtures used in stage lighting. Each type has its own strengths and weaknesses, and the choice between them depends on the specific requirements of the application. 
+The fourth emitter in an LED fixture is not just a marketing label. RGBW adds white for neutral washes, RGBA adds amber for warmer tones, and RGBAL adds a fifth channel for a wider palette - if your console and the job actually use it. In our catalogue the 300AZ-RGBAL is $930 with a 15 to 30 degree zoom, while the RG-PS180A19-RGBW is $231 with 19 to 50 degrees. Specify the emitter mix from the look you need, not from the number of letters on the datasheet.
 
 ## The short answer
 The 300AZ-RGBAL costs $930 and has a beam angle of 15° to 30°, while the RG-PS180A19-RGBW costs $231 and has a beam angle of 19° to 50°.

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T14:07:07.118Z",
+  "generated": "2026-11-30T16:31:17.549Z",
   "count": 184,
   "posts": [
     {
@@ -1690,7 +1690,9 @@
         "color mixing"
       ],
       "url": "content/blog/rgbw-vs-rgba-vs-rgbal-understanding-the-impact-of-extra-emitters-4brf.html",
-      "image": "assets/images/products/300az-rgbal.jpg"
+      "image": "assets/images/products/300az-rgbal.jpg",
+      "noindex": true,
+      "canonicalTo": "rgbw-vs-rgba-vs-rgbal-what-the-extra-emitter-actually-buys-you-h1ck"
     },
     {
       "title": "LED Wall Washers for Facades and Ballrooms: A Practical Guide",
@@ -2032,12 +2034,12 @@
       "image": "assets/images/products/rg-ctcwildr-rs.jpg"
     },
     {
-      "title": "DMX Splitters and Opto-Isolation: A Step-by-Step Guide",
+      "title": "DMX Splitters & Opto-Isolation: 1-in/4-out vs 1-in/8-out",
       "slug": "dmx-splitters-and-opto-isolation-a-step-by-step-guide-etgx",
       "date": "2026-10-12T22:34:54.269Z",
       "datePretty": "October 12, 2026",
       "category": "How-To",
-      "excerpt": "DMX splitters are available in different configurations, including 1-in, 4-out and 1-in, 8-out.",
+      "excerpt": "Choose between 1-in/4-out and 1-in/8-out DMX splitters, wire them correctly, and use opto-isolation to stop ground loops and signal dropouts on long runs.",
       "tags": [
         "DMX",
         "splitters",
@@ -2063,12 +2065,12 @@
       "image": "assets/images/products/rg-vdf44s2976-kv0.jpg"
     },
     {
-      "title": "Kinetic Winches and Lifting Balls: A Comprehensive Guide",
+      "title": "Kinetic Winches & Lifting Balls: 5 kg Load, 6/10 DMX Channels",
       "slug": "kinetic-winches-and-lifting-balls-a-comprehensive-guide-w6jv",
       "date": "2026-10-12T22:32:50.149Z",
       "datePretty": "October 12, 2026",
       "category": "How-To",
-      "excerpt": "The 5KG DMX Control winch/lifting machine, for example, has a load limit of 5KG and a control mode of 6/10 CH.",
+      "excerpt": "A 5 kg DMX winch lifts on 0-2 m of cable across 6/10 channels. Check working load, secondary line and travel before you hang anything over an audience.",
       "tags": [
         "kinetic winches",
         "lifting balls",
@@ -2185,12 +2187,12 @@
       "image": "assets/images/products/rg-pj60le4r1y1-bk.jpg"
     },
     {
-      "title": "RGBW vs RGBA vs RGBAL: What the Extra Emitter Actually Buys You",
+      "title": "RGBW vs RGBA vs RGBAL: Which Emitter Mix Is Worth the Extra Cost?",
       "slug": "rgbw-vs-rgba-vs-rgbal-what-the-extra-emitter-actually-buys-you-h1ck",
       "date": "2026-10-09T20:12:42.171Z",
       "datePretty": "October 9, 2026",
       "category": "Application",
-      "excerpt": "The RG-PS180A19-RGBW also uses the DMX control protocol, which provides a high level of control and flexibility.",
+      "excerpt": "RGBW, RGBA and RGBAL add different emitters to RGB. Compare real catalogue prices, beam angles and IP ratings before you specify an emitter mix.",
       "tags": [
         "stage lighting",
         "LED fixtures",
@@ -2368,12 +2370,12 @@
       "image": "assets/images/products/rg-th8b600s.jpg"
     },
     {
-      "title": "A Step-by-Step Guide to Pixel Mapping a Wall of LED Fixtures Without a Media Server",
+      "title": "Pixel Mapping a Fixture Wall Without a Media Server (DMX Setup)",
       "slug": "a-step-by-step-guide-to-pixel-mapping-a-wall-of-led-fixtures-without-a-z4td",
       "date": "2026-10-06T13:52:34.427Z",
       "datePretty": "October 6, 2026",
       "category": "How-To",
-      "excerpt": "The two catalogue pages that carry the configurations in these tables are RG-PDS28S10IA-V25 and DMX Control Pixel LED Lifting.",
+      "excerpt": "Map a wall of LED fixtures from a console and a DMX controller. Use this addressing plan, fixture order and test pattern before show day.",
       "tags": [
         "pixel mapping",
         "LED fixtures",
@@ -2640,12 +2642,12 @@
       "image": "assets/images/products/rg-m420bn-kh24.jpg"
     },
     {
-      "title": "Pan/Tilt Speed and Accuracy in Moving Heads: Why It Matters for Broadcast and Capture",
+      "title": "Pan/Tilt Speed vs Repeatability in Moving Heads: What Cameras See",
       "slug": "pantilt-speed-and-accuracy-in-moving-heads-why-it-matters-for-broadcas-z5qa",
       "date": "2026-09-22T19:01:29.199Z",
       "datePretty": "September 22, 2026",
       "category": "How-To",
-      "excerpt": "A camera sees a fixture differently than a room does. What pan/tilt speed, repeatability and PWM frequency mean on screen.",
+      "excerpt": "For broadcast, settle time, repeatability and PWM matter more than headline pan speed. Test these before you buy moving heads for camera work.",
       "tags": [
         "Moving Head",
         "Broadcast",
@@ -2752,12 +2754,12 @@
       "image": "assets/images/products/rg-ca8402a.jpg"
     },
     {
-      "title": "Practical Uses of Gobo and Prism Effects in Moving Heads",
+      "title": "Gobo vs Prism in Moving Heads: When to Use Each",
       "slug": "practical-uses-of-gobo-and-prism-effects-in-moving-heads-8wan",
       "date": "2026-09-15T19:08:26.406Z",
       "datePretty": "September 15, 2026",
       "category": "How-To",
-      "excerpt": "Gobos put a pattern where you point; prisms split one beam into several. Which jobs each one actually solves, and what they cost.",
+      "excerpt": "Gobos put a pattern on a surface; prisms split a beam to fill air. Buy the effect that matches the job and avoid fixtures whose effects you never run.",
       "tags": [
         "Moving Head",
         "Gobo",

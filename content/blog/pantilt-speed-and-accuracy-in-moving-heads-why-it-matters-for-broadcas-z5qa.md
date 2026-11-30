@@ -1,12 +1,12 @@
 ---
-title: "Pan/Tilt Speed and Accuracy in Moving Heads: Why It Matters for Broadcast and Capture"
+title: "Pan/Tilt Speed vs Repeatability in Moving Heads: What Cameras See"
 slug: "pantilt-speed-and-accuracy-in-moving-heads-why-it-matters-for-broadcas-z5qa"
 date: "2026-09-22T19:01:29.199Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 image: "assets/images/products/rg-ml500rs-knnw1h20.jpg"
 imageAlt: "500W LED CMY 3-in-1 BSW moving head light"
-excerpt: "A camera sees a fixture differently than a room does. What pan/tilt speed, repeatability and PWM frequency mean on screen."
+excerpt: "For broadcast, settle time, repeatability and PWM matter more than headline pan speed. Test these before you buy moving heads for camera work."
 tags:
   - Moving Head
   - Broadcast
@@ -20,7 +20,7 @@ faq:
   - "What noise level is acceptable for a broadcast fixture?::Ask for the figure at one metre. A fixture that is inaudible in a club is clearly audible on a location interview, and a directional microphone hears what the room does not. Low-noise or silent fan modes exist on some units and are worth asking for by name."
 ---
 
-A room and a camera disagree about what makes a moving head good. Live, speed reads as energy and nobody notices a fixture settling a degree past its mark. On capture, the settling is the shot, and a slow pan that steps is visible in every frame.
+A room and a camera disagree about what makes a moving head good. Live, speed reads as energy and nobody notices a fixture settling a degree past its mark. On capture, that settling is the shot: a slow pan that steps is visible in every frame. If your fixtures will be filmed, test repeatability, settle time and PWM dimming before you compare headline pan figures. Ask the supplier for noise at one metre and a camera-safe dimming curve, not just degrees per second.
 
 ## The short answer
 

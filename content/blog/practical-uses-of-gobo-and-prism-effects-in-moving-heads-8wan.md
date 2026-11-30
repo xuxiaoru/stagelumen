@@ -1,12 +1,12 @@
 ---
-title: "Practical Uses of Gobo and Prism Effects in Moving Heads"
+title: "Gobo vs Prism in Moving Heads: When to Use Each"
 slug: "practical-uses-of-gobo-and-prism-effects-in-moving-heads-8wan"
 date: "2026-09-15T19:08:26.406Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 image: "assets/images/products/rg-gb750l4c0-bk.jpg"
 imageAlt: "700W IP65 outdoor rotating gobo projector"
-excerpt: "Gobos put a pattern where you point; prisms split one beam into several. Which jobs each one actually solves, and what they cost."
+excerpt: "Gobos put a pattern on a surface; prisms split a beam to fill air. Buy the effect that matches the job and avoid fixtures whose effects you never run."
 tags:
   - Moving Head
   - Gobo
@@ -20,7 +20,7 @@ faq:
   - "What is a prism actually good for?::Filling space. A three-facet or eight-facet prism turns one beam into a cluster that sweeps the audience, which is how a handful of fixtures makes a large room feel busy. It is an aerial effect and needs haze and height to read."
 ---
 
-Gobos and prisms are the two effects that turn a moving head from a coloured light into something that draws on the room. They are also the two most often bought speculatively and then never used, because nobody worked out what job they were meant to do.
+A gobo puts a shape in the beam - a pattern, a logo, a break-up that makes a flat wash look like light through trees. A prism multiplies that beam into a cluster that fills the air. They are also the two effects most often bought speculatively and then never used, because nobody worked out what job they were meant to do. Buy gobos when you need an image or texture on a surface; buy prisms when you need volume in the room. If the pattern sits in one place for months, use a dedicated projector: it is brighter per dollar and takes your own artwork.
 
 ## The short answer
 

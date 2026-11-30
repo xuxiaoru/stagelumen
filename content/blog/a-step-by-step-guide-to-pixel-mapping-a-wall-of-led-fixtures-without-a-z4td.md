@@ -1,10 +1,10 @@
 ---
-title: "A Step-by-Step Guide to Pixel Mapping a Wall of LED Fixtures Without a Media Server"
+title: "Pixel Mapping a Fixture Wall Without a Media Server (DMX Setup)"
 slug: "a-step-by-step-guide-to-pixel-mapping-a-wall-of-led-fixtures-without-a-z4td"
 date: "2026-10-06T13:52:34.427Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
-excerpt: "The two catalogue pages that carry the configurations in these tables are RG-PDS28S10IA-V25 and DMX Control Pixel LED Lifting."
+excerpt: "Map a wall of LED fixtures from a console and a DMX controller. Use this addressing plan, fixture order and test pattern before show day."
 image: "assets/images/products/24pcs-1-5w-rgb-outdoor-led.jpg"
 imageAlt: "24pcs 1.5W RGB Outdoor LED bar"
 tags:
@@ -19,7 +19,7 @@ faq:
   - "Can I use a DMX controller for pixel mapping?::Yes, you can use a DMX controller like the DMX Control Pixel LED Lifting for pixel mapping. However, you will need to ensure that your LED fixtures are DMX compatible."
 ---
 
-Pixel mapping a wall of LED fixtures without a media server can be a challenging task, but it is possible with the right equipment and knowledge. This guide is intended for technicians who want to learn how to pixel map a wall of LED fixtures without a media server.
+You do not need a media server to pixel map a fixture wall. You need a controller that can hold enough addresses, a consistent fixture order, and a test pattern you can trust. Start by numbering fixtures in the physical order the audience sees, assign one universe per row, and send a three-colour ramp before you build cues. Our RG-CTCLEDPEIN-1 handles up to 40 LEDs from a single controller, which is enough for a small backdrop but not a full video wall - size the controller from the pixel count, not the fixture count.
 
 ## The short answer
 You can pixel map a wall of LED fixtures without a media server using a controller like the RG-CTCLEDPEIN-1, which can control up to 40 LEDs, and costs USD 135.

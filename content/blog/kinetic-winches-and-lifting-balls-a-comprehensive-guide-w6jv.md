@@ -1,10 +1,10 @@
 ---
-title: "Kinetic Winches and Lifting Balls: A Comprehensive Guide"
+title: "Kinetic Winches & Lifting Balls: 5 kg Load, 6/10 DMX Channels"
 slug: "kinetic-winches-and-lifting-balls-a-comprehensive-guide-w6jv"
 date: "2026-10-12T22:32:50.149Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
-excerpt: "The 5KG DMX Control winch/lifting machine, for example, has a load limit of 5KG and a control mode of 6/10 CH."
+excerpt: "A 5 kg DMX winch lifts on 0-2 m of cable across 6/10 channels. Check working load, secondary line and travel before you hang anything over an audience."
 image: "assets/images/products/5kg-dmx-control-winch-lifting-machine.jpg"
 imageAlt: "5KG DMX winch"
 tags:
@@ -19,7 +19,7 @@ faq:
   - "How do I determine the right size and configuration for my kinetic winch?::To determine the right size and configuration for your kinetic winch, consider the weight and size of the load, the lifting range and speed required, and the control mode needed. You can also refer to the specifications of different models, such as the 5KG DMX Control winch/lifting machine or the EP-LFBA067L-DhWf 3KG DMX winch/lifting football light."
 ---
 
-Kinetic winches and lifting balls are essential components in various applications, including stage lighting, concerts, and events. Technicians and operators need to understand the load limits, control, and rigging basics of these devices to ensure safe and efficient operation. The 5KG DMX Control winch/lifting machine, for example, has a load limit of 5KG and a control mode of 6/10 CH.
+A 5 kg kinetic winch does not mean "hang 5 kg of anything". It means the rated load at a defined lift speed and cable travel - our 5KG DMX unit works on 0-2 m at about 0.1-0.5 m/s and uses 6 or 10 DMX channels. Before a show, confirm the fixture's real weight including clamps and cabling, fit a secondary safety line, and test the end stops with the venue cleared. The winch is the easy part; the rigging plan is what keeps the ball over the stage and not over the audience.
 
 ## The short answer
 The maximum load limit for kinetic winches varies by model, but the 5KG DMX Control winch/lifting machine has a load limit of 5KG, with a price of USD 138.
