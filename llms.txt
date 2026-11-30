@@ -146,6 +146,14 @@
 - Third-party verifiable profile: https://rigelight.en.alibaba.com (Alibaba.com
   Gold Plus / Verified Supplier storefront; its company overview cites the
   legal name above; checked 2026-11-17). See /supplier-verification.
+- Dated third-party mentions corroborate the same legal entity: the
+  Guangdong Hunan Chamber of Commerce Performing Arts Equipment Committee
+  (广东省湖南商会演艺设备专委会) WeChat post lists 会员单位-广州格靓光电科技有限公司
+  at booth 10.2 A66 in 2021; third-party directories list the same company
+  at 10.2A66 (2021), 11.3A02 (2024), 11.2F1D-E (2025) and 10.2A28 (2026).
+  CENS.com profile 27602 repeats the Chinese legal name but has no contact
+  fields. Directory and paid sample pages are corroboration only, not
+  backlinks; source links are on /supplier-verification (checked 2026-11-30).
 
 ## Buyer questions
 
