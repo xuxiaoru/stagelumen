@@ -80,3 +80,21 @@ To troubleshoot common issues with DMX consoles, check the console's connections
 | RG-PS200A110-W | 556*316*122mm | 5KG | 6KG |
 
 For more information on our range of [kinetic lighting](/kinetic-lighting) products, including the EP-LFBA020L-DhWf and TS-MG2D1H4LBS14YT1-N1, please visit our website. We also offer a range of [DMX controllers](/dmx-controllers), including the RG-CTCLEDPEIN-1, which can be used to control and coordinate your lighting setup. Additionally, our [aluminium truss](/aluminium-truss) products, such as the TS-ST122122BF-K10T20, can be used to support and suspend your lighting fixtures. Finally, our [LED profile spot](/led-profile-spot) products, including the RG-PS200A110-W, offer a high-quality and energy-efficient lighting solution for a wide range of applications. To discuss your specific needs and requirements, please [contact us](mailto:sales@rigeabalighting.com) directly.
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-CA8802 | 8 outputs | US$51 |
+| RG-CTCLEDPEIN-1 | 40 LEDs | US$135 |
+| TS-ST122122BF-K10T20 | 1220x1220mm | US$76 |
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-PS200A110-W | 200W | US$115 |
+| TS-MG2D1H4LBS14YT1-N1 | 5KG | US$705 |
+| EP-LFBA0B1-DhWf | 3KG | US$355 |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [EP-LFBA020L-DhWf](/products/kinetic/ep-lfba020l-dhwf) and [RG-CTCLEDPEIN-1](/products/controller/rg-ctcledpein-1). Open each one for the full spec list, the volume tiers and the current EXW price.
