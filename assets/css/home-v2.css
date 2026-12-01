@@ -149,17 +149,12 @@
 .hv2-cat:hover .hv2-shot img { transform: scale(1.06); }
 .hv2-cat.is-lead .hv2-shot { flex: 1; aspect-ratio: auto; }
 .hv2-cat.is-lead .hv2-shot img { padding: 40px; }
-/* Kinetic 分类卡：用短视频代替静图。视频是满幅深色实拍，不能用静图的
-   contain + multiply（会在浅色底板上发黑），改为 cover 铺满并给循环动效。 */
-
-/* 动态创建的 <video> 是与 <img> 并列的流元素，若不脱离文档流会叠出 200% 高度，
-   被 overflow:hidden 裁成底部一条 —— 必须绝对定位覆盖图片 */
+/* 产品家族 12 卡：全长视频静音自动播放，不再显示静图封面。
+   视频是满幅深色实拍，用 cover 铺满；绝对定位确保只占一格高度。 */
+.hv2-shot.is-video { background: #111; }
 .hv2-cat-video { position: absolute; inset: 0; display: block; width: 100%; height: 100%;
-  object-fit: cover; opacity: 0; transition: opacity .25s ease, transform .55s ease; }
+  object-fit: cover; transform: translateZ(0); transition: transform .55s ease; }
 .hv2-cat:hover .hv2-shot .hv2-cat-video { transform: scale(1.06); }
-@media (prefers-reduced-motion: reduce) {
-  .hv2-cat-video { display: none; } /* 退回 .hv2-shot 上的封面背景图 */
-}
 .hv2-cat-count {
   position: absolute; top: 12px; right: 12px; z-index: 2; padding: 4px 10px; border-radius: 100px;
   background: rgba(10, 10, 10, .82); color: #fff; font-size: .72rem; font-weight: 600;
@@ -168,10 +163,6 @@
 .hv2-cat-body h3 { font-size: 1.06rem; letter-spacing: -.3px; }
 .hv2-cat.is-lead .hv2-cat-body h3 { font-size: 1.5rem; }
 .hv2-cat.is-lead .hv2-cat-body { flex: 0 0 auto; padding-bottom: 28px; }
-/* hover 视频：默认不挂 <video>，桌面 hover 时由脚本创建；静图始终作为兜底 */
-.hv2-shot.is-video > img { transition: opacity .25s ease; }
-.hv2-shot.is-playing > img { opacity: 0; }
-.hv2-shot.is-playing .hv2-cat-video { opacity: 1; }
 /* 主卡是 2x2，正文若跟着拉伸会在描述与 CTA 之间留出大片空白；
    让图片吃掉多余高度，文字区按内容收缩 */
 .hv2-cat-body p { color: var(--text-3); font-size: .86rem; line-height: 1.6; }
