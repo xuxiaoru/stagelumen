@@ -4,7 +4,7 @@
 > 3D infinity-mirror and interactive dance floors, DMX kinetic winch balls, moving heads,
 > pixel and effect fixtures, outdoor IP65 units, LED PAR, lasers, DMX control, and square,
 > triangle, ladder and custom aluminum truss; 128 truss and stage SKUs.
-> 632 models in catalogue, factory-direct EXW pricing, OEM / ODM for rental houses,
+> 618 models in catalogue, factory-direct EXW pricing, OEM / ODM for rental houses,
 > distributors, integrators and venues.
 
 ## Company facts
@@ -33,9 +33,9 @@
 - E-mail: sales20@rigelighting.com
 - Mobile / WhatsApp / WeChat: +86 134 3026 2182
 
-## Catalogue — 632 models in 12 ranges
+## Catalogue — 618 models in 12 ranges
 
-### Pixel & Effects — 81 models (Pixel Bar · Pixel Matrix · Effect Light)
+### Pixel & Effects — 68 models (Pixel Bar · Pixel Matrix · Effect Light)
 - Category page: https://www.rigebalighting.com/products?cat=pixel
 - Range page (specs, FAQs, model table): https://www.rigebalighting.com/pixel-effect-lighting
 - RG-TB120S28D-8 — IP65 Outdoor 360 degree ve — https://www.rigebalighting.com/products/pixel/rg-tb120s28d-8
@@ -123,7 +123,7 @@
 - RG-FR750H5-D8 — New high quality moving he — https://www.rigebalighting.com/products/effect/rg-fr750h5-d8
 - RG-BM1200C500H-K — hang foam machine — https://www.rigebalighting.com/products/effect/rg-bm1200c500h-k
 
-### Aluminum Truss and Stage — 128 models (Square · Triangle · Ladder · Circle truss, truss accessories, stage platform & stairs)
+### Aluminum Truss and Stage — 127 models (Square · Triangle · Ladder · Circle truss, truss accessories, stage platform & stairs)
 - Category page: https://www.rigebalighting.com/products?cat=truss
 - Range page (specs, FAQs, model table): https://www.rigebalighting.com/aluminium-truss
 - YJ-L1FMY303030T30-W2S — bolt truss — https://www.rigebalighting.com/products/truss/yj-l1fmy303030t30-w2s
@@ -317,7 +317,7 @@ page carrying the full answer, plus the tables and figures behind it.
 <!-- ARTICLES:END -->
 ## Key pages
 - Home: https://www.rigebalighting.com/
-- All 632 models: https://www.rigebalighting.com/products
+- All 618 models: https://www.rigebalighting.com/products
 - Pixel & Effects: https://www.rigebalighting.com/pixel-effect-lighting
 - LED Dance Floor Light: https://www.rigebalighting.com/led-dance-floor
 - LED Kinetic Winch & Lighting Ball: https://www.rigebalighting.com/kinetic-lighting

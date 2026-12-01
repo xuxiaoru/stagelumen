@@ -16,3 +16,19 @@
 /odm         /oem-odm    301
 /resources   /support    301
 /blog        /news       301
+
+# 2026-12-01 retired products -> category pages
+/products/pixel/rg-el001fl-3e8a  /pixel-effect-lighting  301
+/products/pixel/rg-el00db-10e2a  /pixel-effect-lighting  301
+/products/pixel/rg-el00df-15f128d0  /pixel-effect-lighting  301
+/products/pixel/rg-el00sh-0q252g42  /pixel-effect-lighting  301
+/products/pixel/rg-el00mf-0r126g280b63  /pixel-effect-lighting  301
+/products/pixel/rg-el00fh-0g24q144  /pixel-effect-lighting  301
+/products/pixel/rg-el00mg-9f3a  /pixel-effect-lighting  301
+/products/pixel/rg-el00mg-3c5a  /pixel-effect-lighting  301
+/products/pixel/rg-el01mg-3c5a  /pixel-effect-lighting  301
+/products/pixel/rg-el02mg-3c5a  /pixel-effect-lighting  301
+/products/pixel/rg-el03mg-3f5a  /pixel-effect-lighting  301
+/products/pixel/rg-el00mg-4f9a  /pixel-effect-lighting  301
+/products/pixel/rg-el00mg-1g6a  /pixel-effect-lighting  301
+/products/truss/wt-l1r30b45b180-w3  /aluminium-truss  301
