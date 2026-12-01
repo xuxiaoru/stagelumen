@@ -65,3 +65,31 @@ RiGeBa Lighting offers a range of moving heads, including IP65 and IP20 models. 
 | 380W Indoor Beam Light Indoor | 380W | US$740 | - |
 
 You can visit the [moving heads](/moving-heads) page to view more products and specifications. If you have any further questions or need assistance, you can contact RiGeBa Lighting's customer service. To get a quote for your specific needs, please provide us with your requirements and we will be happy to assist you.
+
+## What factors contribute to the weight of moving heads?
+
+The weight of moving heads is influenced by the type and number of LEDs used, the size and material of the housing, and the presence of additional features such as motors, optics, and control systems. For instance, the RG-ML420WC-KCH93 and RG-ML760WC-KCH99 models feature 7 LEDs and 19 LEDs respectively, which contributes to their weight. Additionally, the use of high-quality materials and robust construction can also increase the weight of moving heads. In contrast, the New 295W 10R beam moving head has a more compact design and fewer LEDs, resulting in a lower weight. Understanding these factors is crucial when selecting moving heads for a specific application, as it can impact the overall weight and portability of the equipment.
+
+## How do I ensure the longevity of my moving head?
+
+To ensure the longevity of your moving head, regular maintenance and inspection are essential. This includes checking for loose connections, cleaning the optics and lenses, and ensuring proper ventilation to prevent overheating. Additionally, following the manufacturer's guidelines for usage and handling can help prevent damage to the moving head. It is also recommended to store the moving head in a dry and secure location when not in use. By following these best practices, you can extend the lifespan of your moving head and minimize the risk of premature failure.
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-ML420WC-KCH93 | 7leds*60w | US$590 |
+| RG-ML760WC-KCH99 | 19leds 40w zoom | US$560 |
+| RG-M420BN-KH24 | 420W | US$757 |
+| New 295W 10R beam moving | 10R beam | US$332 |
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-ML420WC-KCH93 | 7leds*60w | US$572 |
+| RG-ML760WC-KCH99 | 19leds 40w zoom | US$530 |
+| RG-M420BN-KH24 | 420W | US$746 |
+| New 295W 10R beam moving | 10R beam | US$332 |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [New 295W 10R beam moving head](/products/moving/new-295w-10r-beam-moving) and [6W Moving head full color laser](/products/laser/6w-moving-head-full-color). Open each one for the full spec list, the volume tiers and the current EXW price.
