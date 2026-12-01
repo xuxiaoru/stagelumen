@@ -460,7 +460,7 @@ function main() {
     description:
       'RiGeBa Lighting is a factory-direct stage lighting and equipment manufacturer in Guangzhou, China: moving ' +
       'heads, LED PAR and profile spots, pixel and effect fixtures, lasers, DMX controllers, kinetic lifting systems, ' +
-      'LED dance floors and the aluminium truss that carries them. 632 models with OEM / ODM supply for rental ' +
+      'LED dance floors and the aluminium truss that carries them. 812 models with OEM / ODM supply for rental ' +
       'houses, distributors and venues.',
     ...(settings.founded ? { foundingDate: String(settings.founded).replace(/\D/g, '').slice(0, 4) } : {}),
     ...(address ? { address } : {}),

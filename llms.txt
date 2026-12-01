@@ -4,7 +4,7 @@
 > 3D infinity-mirror and interactive dance floors, DMX kinetic winch balls, moving heads,
 > pixel and effect fixtures, outdoor IP65 units, LED PAR, lasers, DMX control, and square,
 > triangle, ladder and custom aluminum truss; 128 truss and stage SKUs.
-> 618 models in catalogue, factory-direct EXW pricing, OEM / ODM for rental houses,
+> 812 models in catalogue, factory-direct EXW pricing, OEM / ODM for rental houses,
 > distributors, integrators and venues.
 
 ## Company facts
@@ -33,7 +33,7 @@
 - E-mail: sales20@rigelighting.com
 - Mobile / WhatsApp / WeChat: +86 134 3026 2182
 
-## Catalogue — 618 models in 12 ranges
+## Catalogue — 812 models in 17 ranges
 
 ### Pixel & Effects — 68 models (Pixel Bar · Pixel Matrix · Effect Light)
 - Category page: https://www.rigebalighting.com/products?cat=pixel
@@ -130,6 +130,41 @@
 - YJ-L1FMY303030T30-W2O — bolt truss — https://www.rigebalighting.com/products/truss/yj-l1fmy303030t30-w2o
 - YJ-L1FMY303030T30-W2H — bolt truss — https://www.rigebalighting.com/products/truss/yj-l1fmy303030t30-w2h
 - HJ-L1FCY6010010T50-W — 600x1000mm Pipe diameter: — https://www.rigebalighting.com/products/truss/hj-l1fcy6010010t50-w
+
+### Wireless Battery LED Light — 17 models (Battery uplights · Wireless DMX · Battery wall washers)
+- Category page: https://www.rigebalighting.com/products?cat=wireless-battery
+- Rechargeable flight case and — Rechargeable flight case a — https://www.rigebalighting.com/products/wireless-battery/rechargeable-flight-case-and-charger
+- RG-W18IA20-Ke18 — 18leds 20w RGBWAUV 6in1 ou — https://www.rigebalighting.com/products/wireless-battery/rg-w18ia20-ke18
+- RG-W25IA20-Ke9 — 9leds 18W 6in1 outdoor IP6 — https://www.rigebalighting.com/products/wireless-battery/rg-w25ia20-ke9
+- RG-P38IB18N-Kg12A — outdoor IP65 12pcx18W RGBW — https://www.rigebalighting.com/products/wireless-battery/rg-p38ib18n-kg12a
+
+### Follow Spot Light — 122 models (Manual follow spot · LED follow spot · Search lights)
+- Category page: https://www.rigebalighting.com/products?cat=follow-spot
+- RG-888 — Moving Head Automatic Foll — https://www.rigebalighting.com/products/follow-spot/rg-888
+- RG-666 — Spotlight control system — https://www.rigebalighting.com/products/follow-spot/rg-666
+- RG-4X4KW — 四头探照灯 — https://www.rigebalighting.com/products/follow-spot/rg-4x4kw
+- RG-618-6KW — RG -618-6KW Moving head co — https://www.rigebalighting.com/products/follow-spot/rg-618-6kw
+
+### LED DJ Booth & DJ Table — 7 models (LED DJ booth · DJ tables · Round rotating DJ stages)
+- Category page: https://www.rigebalighting.com/products?cat=dj-booth
+- TS-MDHR2500X500 — Round diameter 2.5M Rotate — https://www.rigebalighting.com/products/dj-booth/ts-mdhr2500x500
+- TS-TDF200Ad10I05Ga-K — Round diameter 2M Rotate a — https://www.rigebalighting.com/products/dj-booth/ts-tdf200ad10i05ga-k
+- TS-TDF180Ad67I05Ga-K — Round diameter 1.5M Rotate — https://www.rigebalighting.com/products/dj-booth/ts-tdf180ad67i05ga-k
+- RG-PDS98S114IB-V1A — LED Digital DJ Facade — https://www.rigebalighting.com/products/dj-booth/rg-pds98s114ib-v1a
+
+### Light Hook & Clamp — 29 models (Light hooks · Load-bearing clamps · Rigging accessories)
+- Category page: https://www.rigebalighting.com/products?cat=hook-clamp
+- JT-L1F50C-W3 Stage double hook — JT-L1F50C-W3 Stage double — https://www.rigebalighting.com/products/hook-clamp/jt-l1f50c-w3-stage-double-hook-eagle
+- RG-LHS90FA-200K — Integrated, load-bearing 2 — https://www.rigebalighting.com/products/hook-clamp/rg-lhs90fa-200k
+- TS-LHD52FB-500 — Swivel connector — https://www.rigebalighting.com/products/hook-clamp/ts-lhd52fb-500
+- RG-LHS92FA-200W — Integrated, load-bearing 2 — https://www.rigebalighting.com/products/hook-clamp/rg-lhs92fa-200w
+
+### Truss Lift — 19 models (Manual truss lifts · Outdoor lifts · Gantry and special lifts)
+- Category page: https://www.rigebalighting.com/products?cat=truss-lift
+- TS-TL6000W250F — Truss Lift — https://www.rigebalighting.com/products/truss-lift/ts-tl6000w250f
+- RG-051 — (TS-TL7000W260F100) — https://www.rigebalighting.com/products/truss-lift/rg-051
+- RG-062 — (TS-TL5800W210F100) — https://www.rigebalighting.com/products/truss-lift/rg-062
+- RG-064 — Truss Lift — https://www.rigebalighting.com/products/truss-lift/rg-064
 
 ## Entity disambiguation
 - "RiGeBa Lighting" (also written RiGeBa) is the trading brand of
@@ -317,7 +352,7 @@ page carrying the full answer, plus the tables and figures behind it.
 <!-- ARTICLES:END -->
 ## Key pages
 - Home: https://www.rigebalighting.com/
-- All 618 models: https://www.rigebalighting.com/products
+- All 812 models: https://www.rigebalighting.com/products
 - Pixel & Effects: https://www.rigebalighting.com/pixel-effect-lighting
 - LED Dance Floor Light: https://www.rigebalighting.com/led-dance-floor
 - LED Kinetic Winch & Lighting Ball: https://www.rigebalighting.com/kinetic-lighting
@@ -330,6 +365,11 @@ page carrying the full answer, plus the tables and figures behind it.
 - Controllers: https://www.rigebalighting.com/dmx-controllers
 - Stage Effect Machines: https://www.rigebalighting.com/stage-effect-machines
 - Aluminum Truss and Stage: https://www.rigebalighting.com/aluminium-truss
+- Wireless Battery LED Light: https://www.rigebalighting.com/products?cat=wireless-battery
+- Follow Spot Light: https://www.rigebalighting.com/products?cat=follow-spot
+- LED DJ Booth & DJ Table: https://www.rigebalighting.com/products?cat=dj-booth
+- Light Hook & Clamp: https://www.rigebalighting.com/products?cat=hook-clamp
+- Truss Lift: https://www.rigebalighting.com/products?cat=truss-lift
 - LED dance floor manufacturer (who builds it, patents, factory): https://www.rigebalighting.com/led-dance-floor-manufacturer
 - Kinetic pixel lighting systems (winch + pixel on one control): https://www.rigebalighting.com/kinetic-pixel-lighting
 - 3D infinity mirror dance floors (how the optical stack works): https://www.rigebalighting.com/3d-infinity-mirror-dance-floor

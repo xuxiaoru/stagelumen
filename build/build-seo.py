@@ -68,7 +68,8 @@ STATIC_PAGES = [
 ]
 
 CATS = ["pixel", "floor", "kinetic", "moving", "par", "profile",
-        "theatre", "laser", "gobo", "controller", "effect", "truss"]
+        "theatre", "laser", "gobo", "controller", "effect", "truss",
+        "wireless-battery", "follow-spot", "dj-booth", "hook-clamp", "truss-lift"]
 
 # Catalogue range -> its own landing page. Used by llms.txt so an answer engine
 # is pointed at the page with the spec tables rather than at a filtered query.

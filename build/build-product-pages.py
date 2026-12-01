@@ -39,6 +39,9 @@ TITLE_CAT = {
     "profile": "LED Profile Spot", "effect": "Stage Effect Machine",
     "kinetic": "Kinetic LED Winch", "gobo": "Gobo Projector",
     "truss": "Stage Truss", "floor": "LED Dance Floor",
+    "wireless-battery": "Wireless Battery LED Light", "follow-spot": "Follow Spot Light",
+    "dj-booth": "LED DJ Booth", "hook-clamp": "Light Hook & Clamp",
+    "truss-lift": "Truss Lift",
 }
 
 # 面包屑第 3 级：分类 -> 分类落地页（短标签 + pretty URL）。
@@ -125,6 +128,9 @@ def build_page(tpl, p):
         "kinetic": "LED Kinetic Winch & Lighting Ball",
         "gobo": "LED Gobo & Logo Projector Light",
         "truss": "Aluminum Truss and Stage", "floor": "LED Dance Floor Light",
+        "wireless-battery": "Wireless Battery LED Light", "follow-spot": "Follow Spot Light",
+        "dj-booth": "LED DJ Booth & DJ Table", "hook-clamp": "Light Hook & Clamp",
+        "truss-lift": "Truss Lift",
     }
     url = page_url(p)
     # 未知分类退化为 /products，绝不生成 404 链接
