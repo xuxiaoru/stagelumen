@@ -168,26 +168,34 @@
 .hv2-cat-body p { color: var(--text-3); font-size: .86rem; line-height: 1.6; }
 .hv2-cat-body .hv2-more { margin-top: auto; padding-top: 12px; color: var(--primary); font-size: .84rem; font-weight: 600; }
 .hv2-cat:hover .hv2-more { letter-spacing: .02em; }
-/* 17 families in a 4-col grid leave 3 empty cells next to the last card;
-   the CTA tile fills them so the row is not half blank. */
+/* 16 regular cards = 4 full rows. The last two cards share row 5 as
+   two 2-col horizontal tiles, so no tall, half-empty panel remains. */
+.hv2-cat.is-wide { grid-column: span 2; flex-direction: row; }
+.hv2-cat.is-wide .hv2-shot { flex: 0 0 46%; width: 46%; aspect-ratio: auto; }
+.hv2-cat.is-wide .hv2-cat-body { justify-content: center; padding: 18px 22px; }
+.hv2-cat.is-wide .hv2-more { margin-top: 10px; padding-top: 0; }
 .hv2-cat.is-cta {
-  grid-column: 2 / -1; border-style: dashed; justify-content: center;
+  grid-column: span 2; border-style: dashed; justify-content: center;
   background: linear-gradient(120deg, rgba(255, 107, 0, .15) 0%, rgba(0, 212, 255, .07) 55%, rgba(255, 255, 255, .02) 100%);
 }
 .hv2-cat.is-cta:hover { border-style: solid; }
 .hv2-cta-tile {
-  padding: 20px 24px; display: grid; grid-template-columns: auto 1fr auto;
-  align-items: center; gap: 8px 18px;
+  padding: 18px 24px; display: grid; grid-template-columns: 1fr;
+  align-items: start; gap: 6px;
 }
-.hv2-cta-tile h3 { grid-column: 1; }
-.hv2-cta-tile p { grid-column: 2; margin: 0; }
-.hv2-cta-tile .hv2-more { grid-column: 3; padding-top: 0; white-space: nowrap; }
-.hv2-cta-tile h3 { font-size: 1.05rem; letter-spacing: -.3px; margin-bottom: 6px; }
-.hv2-cta-tile p { color: var(--text-2); font-size: .82rem; line-height: 1.6; max-width: 320px; }
-.hv2-cta-tile .hv2-more { display: inline-block; margin-top: 12px; font-size: .8rem; }
+.hv2-cta-tile h3, .hv2-cta-tile p, .hv2-cta-tile .hv2-more { grid-column: 1; }
+.hv2-cta-tile p { margin: 0; }
+.hv2-cta-tile h3 { font-size: 1.15rem; letter-spacing: -.3px; }
+.hv2-cta-tile p { color: var(--text-2); font-size: .85rem; line-height: 1.6; }
+.hv2-cta-tile .hv2-more { display: inline-block; font-size: .84rem; }
+.hv2-cta-link {
+  display: inline-block; justify-self: start; margin-top: 6px;
+  padding: 9px 16px; border: 1px solid var(--border); border-radius: 10px;
+  color: var(--text); font-size: .84rem; font-weight: 600; transition: var(--transition);
+}
+.hv2-cta-link:hover { border-color: var(--primary); color: var(--primary); }
 
 /* ============================== 3. FAMILIES: VIEW-ALL LINK */
-.hv2-fam-more { text-align: center; margin-top: 20px; }
 #families { padding-bottom: 40px; }
 #families + .hv2-sec { padding-top: 48px; }
 
@@ -285,8 +293,6 @@
   .hv2-sec { padding: 68px 0; }
   .hv2-cats { grid-template-columns: repeat(2, 1fr); }
   .hv2-cat.is-cta { grid-column: 1 / -1; }
-  .hv2-cta-tile { grid-template-columns: 1fr; }
-  .hv2-cta-tile h3, .hv2-cta-tile p, .hv2-cta-tile .hv2-more { grid-column: 1; }
   .hv2-cat.is-lead { grid-column: span 2; grid-row: auto; }
   .hv2-cat.is-lead .hv2-shot { aspect-ratio: 16/10; }
   .hv2-cat.is-lead .hv2-shot img { padding: 24px; }
@@ -306,4 +312,6 @@
   .hv2-proofs { gap: 8px; margin-top: 14px; }
   .hv2-proofs li { padding: 7px 12px; font-size: .74rem; }
   .hv2-contact { padding: 26px 20px; }
+  .hv2-cat.is-wide { flex-direction: column; }
+  .hv2-cat.is-wide .hv2-shot { flex: none; width: 100%; aspect-ratio: 4/3; }
 }
