@@ -1529,6 +1529,24 @@ footer {
   background: rgba(255,255,255,0.06);
 }
 
+/* Products 下拉：17 个一级分类排成双列，一屏全可见，不再被视口截断。
+   :has() 只命中 Products 下拉；Solutions / Support / About 保持原样。 */
+.nav-dropdown:has(> a[href="products.html"]) .dropdown-menu { left: -20px; }
+.nav-dropdown:has(> a[href="products.html"]) .dropdown-inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(190px, 1fr));
+  column-gap: 2px;
+  width: 468px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 0;
+}
+.nav-dropdown:has(> a[href="products.html"]) .dropdown-inner a {
+  padding: 9px 18px;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  white-space: normal;
+}
+
 /* ========== APPLICATION TAGS ========== */
 .application-tags {
   display: flex;
@@ -2504,36 +2522,36 @@ footer {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 18px 6px 18px 16px;
+  padding: 12px 6px 12px 12px;
 }
 .cat-sidebar h3 {
-  font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.2px;
-  color: var(--text-3); margin: 4px 6px 14px; font-weight: 700;
+  font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1.1px;
+  color: var(--text-3); margin: 2px 6px 8px; font-weight: 700;
 }
 .cat-list { list-style: none; }
-.cat-list > li { margin-bottom: 2px; }
+.cat-list > li { margin-bottom: 0; }
 .cat-a {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 9px 10px; border-radius: 6px;
-  color: var(--text-2); font-size: 0.9rem; font-weight: 500;
+  padding: 5px 9px; border-radius: 6px;
+  color: var(--text-2); font-size: 0.84rem; line-height: 1.3; font-weight: 500;
   transition: var(--transition); cursor: pointer;
   background: none; border: none; text-align: left; width: 100%;
   font-family: inherit;
 }
 .cat-a:hover { background: rgba(255, 107, 0, 0.08); color: var(--text); }
 .cat-a.active { background: var(--primary); color: #fff; }
-.cat-a .ct { font-size: 0.7rem; opacity: 0.7; }
+.cat-a .ct { font-size: 0.66rem; opacity: 0.7; }
 .cat-toggle {
   background: none; border: none; color: var(--text-3); cursor: pointer;
   font-size: 0.7rem; padding: 0 4px; transition: transform 0.2s;
 }
 .cat-list > li.open .cat-toggle { transform: rotate(90deg); color: var(--primary); }
 .cat-list > li.open > .cat-a { color: var(--text); }
-.sub-list { list-style: none; padding: 4px 0 8px 16px; display: none; }
+.sub-list { list-style: none; padding: 2px 0 4px 14px; display: none; }
 .cat-list > li.open .sub-list { display: block; }
 .sub-a {
-  display: block; padding: 6px 10px; border-radius: 4px;
-  color: var(--text-2); font-size: 0.84rem; cursor: pointer;
+  display: block; padding: 4px 9px; border-radius: 4px;
+  color: var(--text-2); font-size: 0.8rem; line-height: 1.3; cursor: pointer;
   background: none; border: none; text-align: left; width: 100%;
   font-family: inherit;
 }
@@ -2621,6 +2639,18 @@ footer {
   .nav-dropdown .dropdown-inner a {
     padding: 8px 0 8px 12px;
     border-bottom: none;
+    font-size: 0.95rem;
+  }
+  /* 移动端 Products 下拉回到单列，避免 468px 双列撑破窄屏 */
+  .nav-dropdown:has(> a[href="products.html"]) .dropdown-inner {
+    display: block;
+    width: auto;
+    max-width: none;
+    grid-template-columns: none;
+    padding: 0;
+  }
+  .nav-dropdown:has(> a[href="products.html"]) .dropdown-inner a {
+    padding: 8px 0 8px 12px;
     font-size: 0.95rem;
   }
   .sol-block-head { grid-template-columns: 1fr; }
