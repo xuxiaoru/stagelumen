@@ -809,4 +809,14 @@ function main() {
   return 0;
 }
 
-process.exit(main());
+// This now runs inside the Pages build command, so a crash here would take the
+// whole deploy down over structured data. Never exit non-zero: the committed
+// HTML is already correct, and a stale schema beats no site.
+let code = 0;
+try {
+  code = main();
+} catch (e) {
+  console.error('[jsonld] failed, serving the committed HTML as-is: ' + (e && e.message ? e.message : e));
+  code = 0;
+}
+process.exit(code);
