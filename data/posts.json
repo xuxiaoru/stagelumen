@@ -1,7 +1,178 @@
 {
-  "generated": "2026-11-30T16:31:17.549Z",
-  "count": 184,
+  "generated": "2026-12-02T15:58:21.390Z",
+  "count": 195,
   "posts": [
+    {
+      "title": "LED Dance Floor Cost: What Drives the Price per Square Metre",
+      "slug": "led-dance-floor-cost-price-per-square-metre",
+      "date": "2026-12-02T16:25:00.000Z",
+      "datePretty": "December 2, 2026",
+      "category": "Buyer's Guide",
+      "excerpt": "Panel size, pixel pitch, LED count and controller cost: a square-metre budget for an LED dance floor, with real catalogue prices.",
+      "tags": [
+        "LED Dance Floor",
+        "Pricing",
+        "Buying Guide",
+        "Rental"
+      ],
+      "url": "content/blog/led-dance-floor-cost-price-per-square-metre.html",
+      "image": "assets/images/products/rg-ddf56s125-v4.jpg"
+    },
+    {
+      "title": "LED Profile Spotlight: Specifications and Applications",
+      "slug": "led-profile-spotlight-specifications-and-applications",
+      "date": "2026-12-02T16:20:00.000Z",
+      "datePretty": "December 2, 2026",
+      "category": "Technical Guide",
+      "excerpt": "Beam angle, CRI, zoom range and gobo options: how to specify an LED profile spotlight for theatre, studio and corporate work.",
+      "tags": [
+        "Profile Spotlight",
+        "Theatre Lighting",
+        "CRI",
+        "Gobo"
+      ],
+      "url": "content/blog/led-profile-spotlight-specifications-and-applications.html",
+      "image": "assets/images/products/rg-ps300a17t50-w.jpg"
+    },
+    {
+      "title": "Professional LED Pixel Bar Buying Guide",
+      "slug": "professional-led-pixel-bar-buying-guide",
+      "date": "2026-12-02T16:15:00.000Z",
+      "datePretty": "December 2, 2026",
+      "category": "Buyer's Guide",
+      "excerpt": "Pixel density, IP rating, power and data budgeting, control protocols and mounting: how to specify an LED pixel bar that works on site.",
+      "tags": [
+        "Pixel Bar",
+        "LED Tube",
+        "DMX",
+        "Art-Net"
+      ],
+      "url": "content/blog/professional-led-pixel-bar-buying-guide.html",
+      "image": "assets/images/products/rg-tb120s28d-f60.jpg"
+    },
+    {
+      "title": "Kinetic Lighting Systems: Technology, Safety and Buying Checklist",
+      "slug": "kinetic-lighting-systems-technology-safety-buying-checklist",
+      "date": "2026-12-02T16:10:00.000Z",
+      "datePretty": "December 2, 2026",
+      "category": "Buyer's Guide",
+      "excerpt": "How DMX winches, lifting balls and kinetic rings work, what load and speed to specify, and the safety checks before you buy.",
+      "tags": [
+        "Kinetic Lighting",
+        "DMX Winch",
+        "Rigging",
+        "Safety"
+      ],
+      "url": "content/blog/kinetic-lighting-systems-technology-safety-buying-checklist.html",
+      "image": "assets/images/products/5kg-dmx-control-winch-lifting-machine.jpg"
+    },
+    {
+      "title": "What Certifications Do Stage Lighting Products Need?",
+      "slug": "what-certifications-do-stage-lighting-products-need",
+      "date": "2026-12-02T16:05:00.000Z",
+      "datePretty": "December 2, 2026",
+      "category": "Technical Guide",
+      "excerpt": "CE EMC and LVD, RoHS, UKCA, UL/ETL and FCC: what each document covers, what it does not, and what to ask a supplier for.",
+      "tags": [
+        "Certifications",
+        "CE",
+        "RoHS",
+        "Compliance"
+      ],
+      "url": "content/blog/what-certifications-do-stage-lighting-products-need.html",
+      "image": "assets/images/products/rg-m200bn-kph16.jpg"
+    },
+    {
+      "title": "How to Compare Stage Lighting Suppliers in China: Factory, Certificates and MOQ",
+      "slug": "how-to-compare-stage-lighting-suppliers-in-china",
+      "date": "2026-12-02T16:00:00.000Z",
+      "datePretty": "December 2, 2026",
+      "category": "Buyer's Guide",
+      "excerpt": "A practical comparison sheet for Chinese stage lighting suppliers: factory evidence, model-level certificates, MOQ and EXW price.",
+      "tags": [
+        "Sourcing",
+        "Supplier Verification",
+        "Certificates",
+        "MOQ"
+      ],
+      "url": "content/blog/how-to-compare-stage-lighting-suppliers-in-china.html",
+      "image": "assets/images/factory/assembly.jpg"
+    },
+    {
+      "title": "Avoiding Cable Wrap with Moving Heads: A Technician's Guide",
+      "slug": "avoiding-cable-wrap-with-moving-heads-a-technicians-guide-rad6",
+      "date": "2026-12-02T13:12:54.548Z",
+      "datePretty": "December 2, 2026",
+      "category": "How-To",
+      "excerpt": "The 6W Moving head full color laser has a pan range of 540 degrees",
+      "tags": [
+        "moving heads",
+        "cable management",
+        "stage lighting"
+      ],
+      "url": "content/blog/avoiding-cable-wrap-with-moving-heads-a-technicians-guide-rad6.html",
+      "image": "assets/images/products/6w-moving-head-full-color.jpg"
+    },
+    {
+      "title": "19x40 W versus 7x60 W LED Engines in Outdoor Moving Washes",
+      "slug": "19x40-w-versus-7x60-w-led-engines-in-outdoor-moving-washes-g9dt",
+      "date": "2026-12-02T13:11:48.335Z",
+      "datePretty": "December 2, 2026",
+      "category": "Application",
+      "excerpt": "RiGeBa Lighting offers 19x40 W and 7x60 W LED engines in outdoor moving washes",
+      "tags": [
+        "outdoor lighting",
+        "LED engines",
+        "moving washes"
+      ],
+      "url": "content/blog/19x40-w-versus-7x60-w-led-engines-in-outdoor-moving-washes-g9dt.html",
+      "image": "assets/images/products/rg-ml760wc-kch99.jpg"
+    },
+    {
+      "title": "IP65 Moving Heads vs Indoor Heads: Weight and Price Comparison",
+      "slug": "ip65-moving-heads-vs-indoor-heads-weight-and-price-comparison-uicw",
+      "date": "2026-12-01T06:00:03.329Z",
+      "datePretty": "December 1, 2026",
+      "category": "Application",
+      "excerpt": "IP65 moving heads and indoor heads are two types of stage lighting fixtures that differ in their rating and suitability for outdoor or indoor use.",
+      "tags": [
+        "stage lighting",
+        "moving heads",
+        "IP65 rating"
+      ],
+      "url": "content/blog/ip65-moving-heads-vs-indoor-heads-weight-and-price-comparison-uicw.html",
+      "image": "assets/images/products/rg-ml760wc-kch99.jpg"
+    },
+    {
+      "title": "Calculating Beam Diameter at a 12m Throw: A Step-by-Step Guide",
+      "slug": "calculating-beam-diameter-at-a-12m-throw-a-step-by-step-guide-pheu",
+      "date": "2026-12-01T05:59:07.826Z",
+      "datePretty": "December 1, 2026",
+      "category": "How-To",
+      "excerpt": "To calculate the beam diameter at a 12m throw, use the formula: beam diameter = (throw distance x beam angle) / 2.",
+      "tags": [
+        "stage lighting",
+        "beam diameter",
+        "zoom range"
+      ],
+      "url": "content/blog/calculating-beam-diameter-at-a-12m-throw-a-step-by-step-guide-pheu.html",
+      "image": "assets/images/products/rg-w25tb10-ke120a.jpg"
+    },
+    {
+      "title": "Simple LED Controllers vs DMX Consoles for One-Room Installs",
+      "slug": "simple-led-controllers-vs-dmx-consoles-for-one-room-installs-ino8",
+      "date": "2026-12-01T05:57:59.167Z",
+      "datePretty": "December 1, 2026",
+      "category": "Application",
+      "excerpt": "Simple LED controllers and DMX consoles are two different approaches to controlling lighting in a one-room install.",
+      "tags": [
+        "LED Controllers",
+        "DMX Consoles",
+        "Lighting Installation"
+      ],
+      "url": "content/blog/simple-led-controllers-vs-dmx-consoles-for-one-room-installs-ino8.html",
+      "image": "assets/images/products/ep-lfba020l-dhwf.jpg"
+    },
     {
       "title": "Diagnosing Random Fixture Flicker: A Step-by-Step Guide to DMX Termination and Cable Topology",
       "slug": "diagnosing-random-fixture-flicker-a-step-by-step-guide-to-dmx-terminat-c943",
