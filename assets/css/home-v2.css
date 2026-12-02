@@ -168,25 +168,28 @@
 .hv2-cat-body p { color: var(--text-3); font-size: .86rem; line-height: 1.6; }
 .hv2-cat-body .hv2-more { margin-top: auto; padding-top: 12px; color: var(--primary); font-size: .84rem; font-weight: 600; }
 .hv2-cat:hover .hv2-more { letter-spacing: .02em; }
-/* Filler tile: 1 lead (2x2) + 6 singles + this (2x1) = exactly 3 rows of 4 */
+/* 17 families in a 4-col grid leave 3 empty cells next to the last card;
+   the CTA tile fills them so the row is not half blank. */
 .hv2-cat.is-cta {
-  grid-column: 1 / -1; border-style: dashed;
+  grid-column: 2 / -1; border-style: dashed; justify-content: center;
   background: linear-gradient(120deg, rgba(255, 107, 0, .15) 0%, rgba(0, 212, 255, .07) 55%, rgba(255, 255, 255, .02) 100%);
 }
 .hv2-cat.is-cta:hover { border-style: solid; }
 .hv2-cta-tile {
-  padding: 26px 32px; display: grid; grid-template-columns: auto 1fr auto;
-  align-items: center; gap: 8px 28px;
+  padding: 20px 24px; display: grid; grid-template-columns: auto 1fr auto;
+  align-items: center; gap: 8px 18px;
 }
 .hv2-cta-tile h3 { grid-column: 1; }
 .hv2-cta-tile p { grid-column: 2; margin: 0; }
 .hv2-cta-tile .hv2-more { grid-column: 3; padding-top: 0; white-space: nowrap; }
-.hv2-cta-tile h3 { font-size: 1.25rem; letter-spacing: -.4px; margin-bottom: 10px; }
-.hv2-cta-tile p { color: var(--text-2); font-size: .9rem; line-height: 1.68; max-width: 400px; }
-.hv2-cta-tile .hv2-more { display: inline-block; margin-top: 16px; }
+.hv2-cta-tile h3 { font-size: 1.05rem; letter-spacing: -.3px; margin-bottom: 6px; }
+.hv2-cta-tile p { color: var(--text-2); font-size: .82rem; line-height: 1.6; max-width: 320px; }
+.hv2-cta-tile .hv2-more { display: inline-block; margin-top: 12px; font-size: .8rem; }
 
 /* ============================== 3. FAMILIES: VIEW-ALL LINK */
-.hv2-fam-more { text-align: center; margin-top: 46px; }
+.hv2-fam-more { text-align: center; margin-top: 20px; }
+#families { padding-bottom: 40px; }
+#families + .hv2-sec { padding-top: 48px; }
 
 /* ================================================== 4. FACTORY / PROOF */
 .hv2-proof { display: grid; grid-template-columns: .95fr 1.05fr; gap: 56px; align-items: start; }
@@ -281,6 +284,7 @@
 @media (max-width: 900px) {
   .hv2-sec { padding: 68px 0; }
   .hv2-cats { grid-template-columns: repeat(2, 1fr); }
+  .hv2-cat.is-cta { grid-column: 1 / -1; }
   .hv2-cta-tile { grid-template-columns: 1fr; }
   .hv2-cta-tile h3, .hv2-cta-tile p, .hv2-cta-tile .hv2-more { grid-column: 1; }
   .hv2-cat.is-lead { grid-column: span 2; grid-row: auto; }
