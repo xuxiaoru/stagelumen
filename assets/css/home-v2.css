@@ -168,27 +168,24 @@
 .hv2-cat-body p { color: var(--text-3); font-size: .86rem; line-height: 1.6; }
 .hv2-cat-body .hv2-more { margin-top: auto; padding-top: 12px; color: var(--primary); font-size: .84rem; font-weight: 600; }
 .hv2-cat:hover .hv2-more { letter-spacing: .02em; }
-/* 17 families in a 4-col grid: Truss Lift stays a normal card in row 5
-   col 1; the CTA fills the other three cells and spreads its content over
-   the full card height so it reads as a panel, not an empty box. */
+/* 17 video cards + 1 CTA: the CTA is a single grid cell, same size as a
+   video card, with its link pushed to the bottom of the tile. */
 .hv2-cat.is-cta {
-  grid-column: 2 / -1; border-style: dashed;
+  border-style: dashed;
   background: linear-gradient(120deg, rgba(255, 107, 0, .15) 0%, rgba(0, 212, 255, .07) 55%, rgba(255, 255, 255, .02) 100%);
 }
 .hv2-cat.is-cta:hover { border-style: solid; }
 .hv2-cta-tile {
-  flex: 1; padding: 24px 28px; box-sizing: border-box;
-  display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr;
-  align-content: start; gap: 10px 24px;
+  flex: 1; padding: 20px 22px 22px; box-sizing: border-box;
+  display: flex; flex-direction: column; gap: 10px;
 }
-.hv2-cta-tile h3 { grid-column: 1; grid-row: 1; font-size: 1.2rem; letter-spacing: -.3px; }
+.hv2-cta-tile h3 { font-size: 1.02rem; letter-spacing: -.3px; }
 .hv2-cta-tile p {
-  grid-column: 1; grid-row: 2; align-self: start; margin: 0; max-width: 430px;
-  color: var(--text-2); font-size: .88rem; line-height: 1.62;
+  margin: 0; color: var(--text-3); font-size: .86rem; line-height: 1.6;
 }
 .hv2-cta-tile .hv2-more {
-  grid-column: 2; grid-row: 1 / 3; align-self: center; justify-self: end;
-  display: inline-block; font-size: .86rem; white-space: nowrap;
+  margin-top: auto; padding-top: 12px; color: var(--primary);
+  font-size: .84rem; font-weight: 600;
 }
 
 /* ============================== 3. FAMILIES: VIEW-ALL LINK */
@@ -289,7 +286,7 @@
 @media (max-width: 900px) {
   .hv2-sec { padding: 68px 0; }
   .hv2-cats { grid-template-columns: repeat(2, 1fr); }
-  .hv2-cat.is-cta { grid-column: 1 / -1; }
+  .hv2-cat.is-cta { grid-column: auto; }
   .hv2-cat.is-lead { grid-column: span 2; grid-row: auto; }
   .hv2-cat.is-lead .hv2-shot { aspect-ratio: 16/10; }
   .hv2-cat.is-lead .hv2-shot img { padding: 24px; }
