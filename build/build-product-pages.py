@@ -46,7 +46,7 @@ TITLE_CAT = {
 
 # 面包屑第 3 级：分类 -> 分类落地页（短标签 + pretty URL）。
 # 产品页不再直接挂在 /products 总表下，而是走各自的商业分类页，
-# 让 632 个详情页的权重汇聚到 12 个 range page，而不是一个泛目录。
+# 让 812 个详情页的权重汇聚到 17 个 range page，而不是一个泛目录。
 CAT_RANGE = {
     "floor": ("LED Dance Floors", "led-dance-floor"),
     "kinetic": ("Kinetic Lighting", "kinetic-lighting"),

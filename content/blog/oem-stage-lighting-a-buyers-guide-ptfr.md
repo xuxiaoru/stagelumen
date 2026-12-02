@@ -14,7 +14,7 @@ tags:
   - Sourcing
 faq:
   - "What is the difference between OEM and ODM?::OEM means the manufacturer builds an existing product and puts your brand on it. ODM means the manufacturer designs the product and you sell it under your name. OEM is faster and cheaper because the tooling, the certification and the firmware already exist."
-  - "What MOQ should I expect on OEM stage lighting?::Across our 632 SKUs the median minimum order quantity is 30 pieces, with a range from 6 to 512 depending on the category. Fixtures with custom mouldings sit at the high end; standard catalogue items with a printed logo sit at the low end."
+  - "What MOQ should I expect on OEM stage lighting?::Across our 812 SKUs the median minimum order quantity is 30 pieces, with a range from 6 to 512 depending on the category. Fixtures with custom mouldings sit at the high end; standard catalogue items with a printed logo sit at the low end."
   - "Does OEM change the certification?::Usually it does not. If the destination market requires a conformity file, check which documents exist for that exact model — we publish the CE EMC/LVD reports we can show, with certificate numbers and covered models, on /certificates. Changing the electrical design is what triggers re-certification, not changing the logo."
   - "Can I OEM a single container of mixed models?::Yes, and this is the most common first order. The MOQ applies per model, so a container might carry three models at 30 pieces each rather than one model at 90."
   - "How long does an OEM order take?::Longer than a catalogue order, because the brand elements — silkscreen, manual, carton print, label artwork — have to be produced and approved before the run starts. Budget for artwork approval as a separate step with its own timeline."
@@ -63,7 +63,7 @@ MOQ is set per model, and it varies by how much of the product is custom.
 | Kinetic | 19 | — | — |
 | Truss | 128 | — | — |
 
-Across all 632 SKUs the median MOQ is 30 pieces. The categories with no MOQ — truss and kinetic winches — are sold by the piece or by the project, because they are made to length rather than to a production run.
+Across all 812 SKUs the median MOQ is 30 pieces. The categories with no MOQ — truss and kinetic winches — are sold by the piece or by the project, because they are made to length rather than to a production run.
 
 ## Does volume pricing stack with OEM?
 

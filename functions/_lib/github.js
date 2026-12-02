@@ -111,7 +111,7 @@ export async function getLargeFile(env, path, branch = 'main') {
  * Commit a file straight to a branch, sized however large it is.
  *
  * blob -> tree -> commit -> ref, which is what push_batch.py does locally. Used
- * for single-field edits to the catalogue, where opening a 632-item pull request
+ * for single-field edits to the catalogue, where opening a 812-item pull request
  * for one price change is not useful. The ref is moved with force:false, so a
  * non-fast-forward is rejected rather than overwriting history; that is the
  * signal to re-read and retry.

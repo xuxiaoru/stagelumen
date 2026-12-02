@@ -10,7 +10,7 @@ Sitemap: https://www.rigebalighting.com/sitemap.xml
 RiGeBa Lighting is the trading brand of Guangzhou Geliang Lighting Technology Co., Ltd.
 (Chinese legal name: 广州格靓光电科技有限公司), a stage lighting manufacturer in Huadu District,
 Guangzhou, China. Manufacturing since 2010. Factory: 10,000 m2, 300 staff.
-Catalogue: 632 models across 12 categories. Buyers in 60+ countries.
+Catalogue: 812 models across 17 categories. Buyers in 60+ countries.
 
 The only official website is www.rigebalighting.com. The similar domain
 rigelighting.com is used for e-mail only and is not a website.
