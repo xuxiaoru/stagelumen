@@ -66,3 +66,21 @@ To compare the different models of beam moving heads with LED strips, you can us
 To choose the right beam moving head with LED strips for your festival rig, you need to consider the power consumption, beam angle, and features of the light. You can also compare the different models using the table above. For more information on the different models of beam moving heads with LED strips, you can visit the [moving heads](/moving-heads) page or the [laser lights](/laser-lights) page. You can also view the product pages for the [New 295W 10R beam moving head light](/products/moving/new-295w-10r-beam-moving) and the [6W Moving head full color laser light with led circle](/products/laser/6w-moving-head-full-color). 
 
 Next, contact us to discuss your festival rig lighting needs and to get a quote for the beam moving heads with LED strips that best fit your requirements.
+
+## How do beam moving heads with LED strips handle different lighting scenarios?
+
+Beam moving heads with LED strips are designed to be versatile and can handle a wide range of lighting scenarios. They can be adjusted to different beam angles, colors, and intensities, making them suitable for various applications. For example, the RG-ML500BL-KCRe12AH194 can be adjusted to different beam angles, while the 6W Moving head full color laser light with led circle can produce a range of colors and effects. When choosing a beam moving head with LED strips for a festival rig, it is essential to consider the specific lighting requirements and ensure that the chosen model can meet them.
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-M300BH-KYH16M | 300W 16CH Beam moving head light strip auxiliary lighting | US$205 |
+
+| Model | Configuration | EXW |
+|---|---|---|
+| New 295W 10R beam moving head | 295W 10R beam moving head light | US$332 |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [RG-M300BH-KYH16M](/products/moving/rg-m300bh-kyh16m) and [New 295W 10R beam moving head](/products/moving/new-295w-10r-beam-moving). Open each one for the full spec list, the volume tiers and the current EXW price.
