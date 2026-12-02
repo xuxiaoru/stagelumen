@@ -136,38 +136,6 @@ const CERTIFICATES = [
 ];
 
 /**
- * Take N products spread across the categories, round by round.
- *
- * The catalogue is grouped by category, so the first N entries are all moving
- * heads and a laser page's ItemList would claim the catalogue is about moving
- * heads. One per category first, then a second pass, until the quota is met.
- */
-function spreadByCategory(list, quota) {
-  const byCat = new Map();
-  for (const p of list) {
-    const c = p.category || 'other';
-    if (!byCat.has(c)) byCat.set(c, []);
-    byCat.get(c).push(p);
-  }
-  const out = [];
-  for (let round = 0; out.length < quota; round++) {
-    let added = false;
-    for (const [, items] of byCat) {
-      if (items.length > round) {
-        out.push(items[round]);
-        added = true;
-        if (out.length >= quota) break;
-      }
-    }
-    if (!added) break;
-  }
-  return out;
-}
-
-/** How many entries an ItemList publishes. Partial by design; see the note above. */
-const ITEM_LIST_LIMIT = { products: 24, posts: 30 };
-
-/**
  * Read the two generated JSON indexes, once, and only if a page needs them.
  * A missing or unreadable file must not break the build, so both return [].
  */
@@ -436,32 +404,44 @@ function main() {
   const sameAs = canonicalSameAs(rawSameAs);
 
   const employees = toCount(settings.teamSize);
+  // Catalogue size is read from data/products.json every run, never typed by
+  // hand: the SPA, the sitemap and this entity must never disagree about how
+  // many models exist.
+  const productCount = siteData().products.length;
+  const logoImage = {
+    '@type': 'ImageObject',
+    url: SITE + '/assets/images/brand/logo-rigeba.png',
+    width: 182,
+    height: 170,
+  };
 
   const organization = {
     '@context': 'https://schema.org',
-    // Manufacturer is a schema.org Organisation subtype: it tells the parser this
-    // is a producer, not a shop, agency or directory.
-    '@type': ['Organization', 'Manufacturer'],
+    // NOTE: schema.org has no "Manufacturer" type (/Manufacturer returns 404).
+    // Being a manufacturer is expressed by Product.manufacturer plus the same
+    // Organization carrying the Brand — not by inventing an @type. An unknown
+    // type is a validator warning and adds nothing a parser can act on.
+    '@type': 'Organization',
     '@id': orgId,
     name: brand,
     legalName: settings.companyLegalName || brand,
     ...(settings.companyLegalNameCn ? { alternateName: settings.companyLegalNameCn } : {}),
     url: SITE + '/',
+    // One canonical Brand node lives at /#brand; every product page points at
+    // that @id instead of restating an anonymous Brand in 812 documents.
+    brand: { '@id': SITE + '/#brand' },
     ...(settings.tagline ? { slogan: settings.tagline } : {}),
     // Google and Bing use `logo` as the brand mark in knowledge panels and
     // entity cards; `image` is the generic fallback. Both must be absolute.
-    logo: {
-      '@type': 'ImageObject',
-      url: SITE + '/assets/images/brand/logo-rigeba.png',
-      width: 182,
-      height: 170,
-    },
+    logo: logoImage,
     image: SITE + '/assets/images/brand/og-image.jpg',
     description:
       'RiGeBa Lighting is a factory-direct stage lighting and equipment manufacturer in Guangzhou, China: moving ' +
       'heads, LED PAR and profile spots, pixel and effect fixtures, lasers, DMX controllers, kinetic lifting systems, ' +
-      'LED dance floors and the aluminium truss that carries them. 812 models with OEM / ODM supply for rental ' +
-      'houses, distributors and venues.',
+      'LED dance floors and the aluminium truss that carries them.' +
+      (productCount
+        ? ' ' + productCount + ' models with OEM / ODM supply for rental houses, distributors and venues.'
+        : ''),
     ...(settings.founded ? { foundingDate: String(settings.founded).replace(/\D/g, '').slice(0, 4) } : {}),
     ...(address ? { address } : {}),
     ...(settings.email ? { email: settings.email } : {}),
@@ -513,6 +493,26 @@ function main() {
     inLanguage: 'en',
   };
 
+  // The brand as its own node. Without it every product page had to restate
+  // {"@type":"Brand","name":"RiGeBa Lighting"} inline, which creates 812
+  // unattributed Brand nodes instead of one entity with a logo and a URL.
+  const brandNode = {
+    '@context': 'https://schema.org',
+    '@type': 'Brand',
+    '@id': SITE + '/#brand',
+    name: brand,
+    url: SITE + '/',
+    logo: logoImage,
+    ...(settings.tagline ? { slogan: settings.tagline } : {}),
+    ...(settings.companyLegalName
+      ? {
+          description:
+            brand + ' is the house brand of ' + settings.companyLegalName + ', a stage lighting manufacturer ' +
+            'in Huadu District, Guangzhou, China.',
+        }
+      : {}),
+  };
+
   let files = 0;
   for (const file of collectHtml(ROOT)) {
     // Always forward slashes: on Windows path.relative() emits backslashes,
@@ -523,6 +523,7 @@ function main() {
     const blocks = [];
 
     if (rel === 'index.html') {
+      blocks.push({ id: 'brand', data: brandNode });
       blocks.push({ id: 'organization', data: organization });
       blocks.push({ id: 'website', data: website });
     }
@@ -550,10 +551,23 @@ function main() {
 
     const extra = ENTITY_PAGES[rel];
     if (extra && extra.manufacturer) {
-      // Same object as the homepage, re-anchored to this page: the page that
-      // targets "stage lighting manufacturer" should be the page that defines
-      // the manufacturer, not a page that merely mentions it.
-      blocks.push({ id: 'manufacturer', data: { ...organization, '@id': pageUrl(rel), mainEntityOfPage: { '@id': orgId } } });
+      // This page is ABOUT the manufacturer; it must not clone the Organization
+      // under a second @id. Two RiGeBa nodes with the same name, logo and
+      // sameAs split the entity instead of strengthening it, so the page is a
+      // WebPage that points at the one canonical /#organization.
+      blocks.push({
+        id: 'webpage',
+        data: {
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          '@id': pageUrl(rel) + '#webpage',
+          url: pageUrl(rel),
+          name: pageTitle(src),
+          isPartOf: { '@id': SITE + '/#website' },
+          about: { '@id': orgId },
+          inLanguage: 'en',
+        },
+      });
     }
     if (extra && extra.crumb) {
       blocks.push({
@@ -570,30 +584,37 @@ function main() {
     }
 
     if (extra && extra.kind === 'collection') {
-      const items = spreadByCategory(siteData().products, ITEM_LIST_LIMIT.products);
-      const list = {
-        '@type': 'ItemList',
-        numberOfItems: items.length,
-        itemListElement: items.map((p, i) => ({
+      // /products is the catalogue INDEX, so its ItemList is the 17 ranges, not
+      // a 24-item sample of individual SKUs. The old version published
+      // numberOfItems: 24 on a page whose own copy says "812 SKUs" — a direct
+      // contradiction that an answer engine resolves in the wrong direction.
+      const ranges = orderedCats
+        .filter(([, c]) => c && c.label)
+        .map(([key, c], i) => ({
           '@type': 'ListItem',
           position: i + 1,
-          name: p.model || p.name || p.id,
-          url: SITE + '/products/' + p.category + '/' + p.id,
-        })),
-      };
-      blocks.push({
-        id: 'collection',
-        data: {
-          '@context': 'https://schema.org',
-          '@type': 'CollectionPage',
-          '@id': pageUrl(rel) + '#collection',
-          url: pageUrl(rel),
-          name: pageTitle(src) || 'All Stage Lighting Products',
-          isPartOf: { '@id': SITE + '/#website' },
-          mainEntity: list,
-        },
-      });
-      blocks.push({ id: 'itemlist', data: { '@context': 'https://schema.org', ...list, '@id': pageUrl(rel) + '#itemlist' } });
+          name: c.label,
+          url: SITE + (RANGE_PAGES[key] || '/products?cat=' + encodeURIComponent(key)),
+        }));
+      if (ranges.length) {
+        blocks.push({
+          id: 'collection',
+          data: {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            '@id': pageUrl(rel) + '#collection',
+            url: pageUrl(rel),
+            name: pageTitle(src) || 'All Stage Lighting Products',
+            isPartOf: { '@id': SITE + '/#website' },
+            about: { '@id': orgId },
+            mainEntity: {
+              '@type': 'ItemList',
+              numberOfItems: ranges.length,
+              itemListElement: ranges,
+            },
+          },
+        });
+      }
     }
 
     if (extra && extra.kind === 'category') {
@@ -655,32 +676,38 @@ function main() {
           mainEntity: list,
         },
       });
-      blocks.push({ id: 'itemlist', data: { '@context': 'https://schema.org', ...list, '@id': pageUrl(rel) + '#itemlist' } });
     }
 
     if (extra && extra.kind === 'blogIndex') {
-      const items = siteData().posts.slice(0, ITEM_LIST_LIMIT.posts);
-      blocks.push({
-        id: 'collection',
-        data: {
-          '@context': 'https://schema.org',
-          '@type': 'CollectionPage',
-          '@id': pageUrl(rel) + '#collection',
-          url: pageUrl(rel),
-          name: pageTitle(src) || 'News',
-          isPartOf: { '@id': SITE + '/#website' },
-          mainEntity: {
-            '@type': 'ItemList',
-            numberOfItems: items.length,
-            itemListElement: items.map((p, i) => ({
-              '@type': 'ListItem',
-              position: i + 1,
-              name: p.title,
-              url: SITE + '/content/blog/' + p.slug,
-            })),
+      // The index page lists every published post, so the ItemList does too.
+      // A 30-item slice under a page that links 195 articles reads as "this
+      // publication has 30 articles" to a crawler.
+      const items = siteData().posts;
+      // If posts.json is unreadable the list would be empty; publishing
+      // numberOfItems: 0 is worse than publishing no list at all.
+      if (items.length) {
+        blocks.push({
+          id: 'collection',
+          data: {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            '@id': pageUrl(rel) + '#collection',
+            url: pageUrl(rel),
+            name: pageTitle(src) || 'News',
+            isPartOf: { '@id': SITE + '/#website' },
+            mainEntity: {
+              '@type': 'ItemList',
+              numberOfItems: items.length,
+              itemListElement: items.map((p, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                name: p.title,
+                url: SITE + '/content/blog/' + p.slug,
+              })),
+            },
           },
-        },
-      });
+        });
+      }
     }
 
     if (extra && extra.kind === 'contact') {

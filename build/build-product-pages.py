@@ -152,7 +152,19 @@ def build_page(tpl, p):
         "@type": "Product",
         "@id": url + "#product",
         "name": name,
-        "brand": {"@type": "Brand", "name": "RiGeBa Lighting"},
+        # Entity links, not restated literals: /#brand and /#organization are
+        # defined once on the homepage. The name stays inline because an answer
+        # engine that reads ONE product page never resolves a foreign @id.
+        "brand": {"@type": "Brand", "@id": SITE + "/#brand", "name": BRAND},
+        "manufacturer": {"@type": "Organization", "@id": SITE + "/#organization", "name": BRAND},
+        # The catalogue hierarchy: this model belongs to the range page that
+        # lists it. Falls back to /products for ranges with no landing page.
+        "isPartOf": {
+            "@type": "CollectionPage",
+            "@id": range_url + "#collection",
+            "name": range_label,
+            "url": range_url,
+        },
         "url": url,
         "description": re.sub(r"\s+", " ", re.sub(r"<[^>]*>", " ", p.get("longDesc") or p.get("shortDesc") or name)).strip()[:500],
     }
@@ -171,6 +183,7 @@ def build_page(tpl, p):
             "priceCurrency": p.get("currency") or "USD",
             "itemCondition": "https://schema.org/NewCondition",
             "availability": "https://schema.org/InStock",
+            "seller": {"@id": SITE + "/#organization", "name": BRAND},
         }
     r, n = float(p.get("rating") or 0), int(p.get("reviews") or 0)
     if r > 0 and n > 0:

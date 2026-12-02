@@ -374,7 +374,9 @@ function articleJsonLd(p) {
     isAccessibleForFree: true,
     datePublished: p.date,
     dateModified: p.dateModified || p.date,
-    author: { '@type': 'Organization', name: 'RiGeBa Lighting', url: SITE + '/' },
+    // @id keeps this the SAME author node as the homepage Organization instead
+    // of an anonymous fourth "RiGeBa Lighting" the graph cannot merge.
+    author: { '@type': 'Organization', '@id': SITE + '/#organization', name: 'RiGeBa Lighting', url: SITE + '/' },
     publisher: { '@id': SITE + '/#organization' },
     isPartOf: { '@id': SITE + '/#website' },
     articleSection: p.category,

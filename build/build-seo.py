@@ -313,7 +313,8 @@ def main():
           "  older counts — about 30 on Alibaba, 36 on Made-in-China and 13 insured staff in a",
           "  Chinese corporate directory; those are not the current company-wide headcount.",
           "- Catalogue disambiguation: older cached snapshots cite 632 models across 12 categories;",
-          "  the current catalogue is 812 models across 17 categories. See /products.",
+          "  the current catalogue is %d models across %d categories. See /products."
+          % (len(products), len([c for c in cats.values() if c])),
           "- The only official website is %s. The similar domain rigelighting.com is used" % SITE,
           "  for e-mail only and is not a website.",
           "- Certificates issued before November 2026 carry the historic spelling",

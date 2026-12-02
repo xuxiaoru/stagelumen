@@ -408,14 +408,22 @@ always overwritten, because the CMS only ever edits the Markdown.
 Pages → Settings → Builds & deployments → Build command:
 
 ```
-node build/inject-settings.js && node build/build-blog.js
+node build/inject-settings.js && node build/build-blog.js && node build/build-jsonld.js
 ```
 
-Output directory stays empty — both scripts edit files in place.
+Output directory stays empty — all three scripts edit files in place.
+
+`build-jsonld.js` runs **last** on purpose: it reads `data/products.json` and the
+`data/posts.json` that `build-blog.js` has just written, so every deploy rebuilds
+the Organization/WebSite/Brand nodes, the 17-range catalogue list on `/products`,
+the full post index on `/news` and every FAQPage from current data. That is what
+keeps the structured data from drifting behind the catalogue: no model count,
+category count or article count is typed by hand anywhere in the generator.
 
 Nothing breaks if this is not configured: the generated files are committed to
 the repo, so the site is correct either way. The build command only makes *new*
-posts appear automatically after a PR merge.
+posts appear automatically after a PR merge, and re-syncs the JSON-LD whenever
+the catalogue changes.
 
 ### Publishing a post end to end
 
