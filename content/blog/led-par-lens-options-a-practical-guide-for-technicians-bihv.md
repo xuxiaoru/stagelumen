@@ -82,3 +82,17 @@ The benefits of using LED PARs for stage lighting include energy efficiency, cos
 For more information about LED PARs and stage lighting, you can visit our website and check out our range of [LED PARs](/led-par-uplights) and [LED profiles](/led-profile-spot). You can also contact our sales team to discuss your specific needs and requirements.
 
 Next, review the specifications of the RG-W25TB8-Ke72 and the Mini LED Par 36 New to determine which one is best suited for your 6m wash application.
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| Mini LED Par 36 New | 4LEDS*8W | US$32 |
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-PDS28S10IA-V25 | 6pcs 5050 RGB | US$75 |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [Mini LED Par 36 New](/products/par/mini-led-par-36-new) and [RG-PDS28S10IA-V25](/products/pixel/rg-pds28s10ia-v25). Open each one for the full spec list, the volume tiers and the current EXW price.
