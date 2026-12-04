@@ -60,3 +60,19 @@ To choose the right outdoor city colour flood fixture for your application, you 
 | RG-W25TB8-Ke72 | 72*8W RGBW 4in1 | $319 | over 50 pcs | 50 |
 
 For more information on our range of LED par uplights, visit our [LED par uplights](/led-par-uplights) page. You can also view the specifications of our [RG-W25TB10-Ke96A](/products/par/rg-w25tb10-ke96a) and [RG-W25TB8-Ke72](/products/par/rg-w25tb8-ke72) models, which are suitable for outdoor city colour floods. To get started with your outdoor city colour flood project, contact us to discuss your specific requirements and we will provide you with a customized solution.
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-CA8802 | 8 outputs | US$51 |
+| RG-CA8402MINI | 4 outputs | US$51 |
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-W12IB10-Ke6A | 24leds 10w RGBW 4in1 | US$125 |
+| RG-W12IUV10-Ke6A | 24leds 10w UV led city color light | US$135 |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [24pcs 1.5W RGB Outdoor LED bar](/products/par/24pcs-1-5w-rgb-outdoor-led) and [RG-W12IB10-Ke6A](/products/par/rg-w12ib10-ke6a). Open each one for the full spec list, the volume tiers and the current EXW price.
