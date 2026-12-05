@@ -1,7 +1,24 @@
 {
-  "generated": "2026-12-02T15:58:21.390Z",
-  "count": 195,
+  "generated": "2026-12-05T14:26:57.439Z",
+  "count": 196,
   "posts": [
+    {
+      "title": "Pixel & Effect Lighting: How to Build a Video Layer That Reads as a Show",
+      "slug": "pixel-and-effect-lighting-how-to-build-a-video-layer",
+      "date": "2026-12-05T14:30:00.000Z",
+      "datePretty": "December 5, 2026",
+      "category": "Buyer's Guide",
+      "excerpt": "Pixel bars, matrix panels and effect lights: how each layer works, what to specify, and how to combine them so a room reads as a show instead of a wall of LEDs.",
+      "tags": [
+        "Pixel Lighting",
+        "LED Matrix",
+        "Effect Light",
+        "DMX",
+        "Art-Net"
+      ],
+      "url": "content/blog/pixel-and-effect-lighting-how-to-build-a-video-layer.html",
+      "image": "assets/images/products/rg-pds56s125ia-v0.jpg"
+    },
     {
       "title": "LED Dance Floor Cost: What Drives the Price per Square Metre",
       "slug": "led-dance-floor-cost-price-per-square-metre",
