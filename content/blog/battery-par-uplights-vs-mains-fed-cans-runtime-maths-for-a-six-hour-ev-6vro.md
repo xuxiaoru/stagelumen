@@ -77,3 +77,25 @@ To ensure the safety of your event lighting, you need to choose high-quality lig
 | RG-W18IA20-Ke18 | $308 | 18pcs*20w RGBWAUV(6in1) |
 
 To learn more about our range of battery PAR uplights and mains-fed cans, visit our [stage effect machines](/stage-effect-machines) page. You can also contact us to discuss your specific event lighting needs and determine the best configuration for your event. We can help you choose the right lights and ensure that your event is a success.
+
+## What are the implications of battery runtime on event logistics?
+
+When planning an event, one of the most critical factors to consider is the runtime of the lighting equipment. Battery PAR uplights, in particular, require careful consideration of their runtime to ensure that they can meet the demands of the event. A six-hour event, for example, would require a battery PAR uplight with a runtime of at least six hours to avoid interruptions. However, this is not always the case, and the actual runtime of the equipment may vary depending on several factors, including the type of battery, the capacity of the battery, and the usage patterns of the event. In this article, we will explore the implications of battery runtime on event logistics and provide guidance on how to choose the right battery PAR uplight for your event.
+
+## How do battery runtime calculations take into account the power consumption of the equipment?
+
+Calculating the runtime of battery PAR uplights requires taking into account the power consumption of the equipment. The power consumption of a battery PAR uplight is typically measured in watts (W), and it can vary depending on the type of light, the configuration of the light, and the usage patterns of the event. For example, the RG-EL00SH-0q14G50 Bee-eyed six-armed little King Kong laser effect light has a power consumption of 150W, while the RG-FR350H3-D3 NEW mini battery spark flame machine has a power consumption of 120W. To calculate the runtime of the equipment, we need to divide the capacity of the battery (measured in watt-hours, Wh) by the power consumption of the equipment. For example, if we have a battery PAR uplight with a capacity of 12Ah and a power consumption of 150W, we can calculate the runtime as follows: Runtime = Capacity / Power Consumption = 12Ah / 150W = 0.08 hours or 4.8 minutes. This means that the battery PAR uplight can run for 4.8 minutes before needing to be recharged or replaced. However, this is just a rough estimate, and the actual runtime of the equipment may vary depending on several factors, including the type of battery, the capacity of the battery, and the usage patterns of the event.
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-EL00SH-0q14G50 | 6-armed little King Kong laser effect light | US$68 |
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-FR350H3-D3 | mini battery spark flame machine | US$185 |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [RG-EL00SH-0q14G50](/products/pixel/rg-el00sh-0q14g50) and [RG-FR350H3-D3](/products/effect/rg-fr350h3-d3). Open each one for the full spec list, the volume tiers and the current EXW price.
