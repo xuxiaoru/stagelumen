@@ -1,7 +1,24 @@
 {
-  "generated": "2026-12-05T14:26:57.439Z",
-  "count": 196,
+  "generated": "2026-12-05T15:04:32.956Z",
+  "count": 197,
   "posts": [
+    {
+      "title": "LED Dance Floors: How to Choose Tiles for Clubs, Weddings and Broadcast Sets",
+      "slug": "led-dance-floors-how-to-choose-the-right-tiles",
+      "date": "2026-12-05T15:10:00.000Z",
+      "datePretty": "December 5, 2026",
+      "category": "Buyer's Guide",
+      "excerpt": "3D infinity, interactive and digital tiles: how to read tile size, load rating, control and IP rating so the floor fits the room instead of fighting it.",
+      "tags": [
+        "LED Dance Floor",
+        "Infinity Mirror",
+        "Interactive Floor",
+        "Wedding Lighting",
+        "Club Lighting"
+      ],
+      "url": "content/blog/led-dance-floors-how-to-choose-the-right-tiles.html",
+      "image": "assets/images/products/infinity-mirror-floor.jpg"
+    },
     {
       "title": "Pixel & Effect Lighting: How to Build a Video Layer That Reads as a Show",
       "slug": "pixel-and-effect-lighting-how-to-build-a-video-layer",
