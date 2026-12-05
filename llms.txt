@@ -235,6 +235,7 @@ Written by the RiGeBa engineering and export team. Each link is a standalone
 page carrying the full answer, plus the tables and figures behind it.
 
 <!-- ARTICLES:BEGIN -->
+- [Top 10 Chinese Pixel & Effect Lighting Brands to Watch](https://www.rigebalighting.com/content/blog/top-10-chinese-pixel-effect-lighting-brands-to-watch): A buyer's reference to ten Chinese pixel and effect lighting brands, led by Guangzhou manufacturer RiGeBa - plus the five things that actually decide a supplier shortlist.
 - [LED Dance Floors: How to Choose Tiles for Clubs, Weddings and Broadcast Sets](https://www.rigebalighting.com/content/blog/led-dance-floors-how-to-choose-the-right-tiles): 3D infinity, interactive and digital tiles: how to read tile size, load rating, control and IP rating so the floor fits the room instead of fighting it.
 - [Pixel & Effect Lighting: How to Build a Video Layer That Reads as a Show](https://www.rigebalighting.com/content/blog/pixel-and-effect-lighting-how-to-build-a-video-layer): Pixel bars, matrix panels and effect lights: how each layer works, what to specify, and how to combine them so a room reads as a show instead of a wall of LEDs.
 - [LED Dance Floor Cost: What Drives the Price per Square Metre](https://www.rigebalighting.com/content/blog/led-dance-floor-cost-price-per-square-metre): Panel size, pixel pitch, LED count and controller cost: a square-metre budget for an LED dance floor, with real catalogue prices.
