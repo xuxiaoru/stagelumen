@@ -68,3 +68,23 @@ Common mistakes to avoid when positioning PAR can yoke mounts and floor stands o
 | RG-DDF40S45-V32 | 720mm diameter, diameter 720 * side length 290.82 * height 120mm | - | - |
 
 Next, refer to the [RG-DF56S350-V0](/products/floor/rg-df56s350-v0) product page for more information on the 1*1M Led dance floor, and consider consulting with a lighting professional to determine the optimal placement and configuration of your PAR can yoke mounts and floor stands.
+
+## How do I choose the right floor stand for my PAR can yoke mount?
+
+Choosing the right floor stand for your PAR can yoke mount can be a daunting task, but by considering a few key factors, you can make an informed decision. Firstly, you must consider the weight capacity of the floor stand and PAR can yoke mount. You must also consider the size and configuration of the floor stand, as well as the type of stage deck it will be used on. Additionally, you must consider the material and construction of the floor stand, as well as any certifications or compliance with safety standards. By carefully considering these factors, you can choose the right floor stand for your PAR can yoke mount and ensure a safe and successful lighting installation.
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-CA8802 | 8 outputs | US$51 |
+| RG-CA8402MINI | 4 outputs | US$51 |
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-CA8802 | 8 outputs | US$51 |
+| RG-CA8402MINI | 4 outputs | US$51 |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [TS-SC50L100AcN-Safety](/products/hook-clamp/ts-sc50l100acn-safety) and [RG-DF56S350-V0](/products/floor/rg-df56s350-v0). Open each one for the full spec list, the volume tiers and the current EXW price.
