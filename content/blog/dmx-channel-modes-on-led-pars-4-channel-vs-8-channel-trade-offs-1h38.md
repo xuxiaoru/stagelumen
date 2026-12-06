@@ -67,3 +67,25 @@ When choosing a lighting console for your LED pars, consider the specific requir
 | Full moon scimitar led effect | Not specified | Not specified |
 
 Next, review the specifications of the different LED par models, such as the [RG-LED300](/products/follow-spot/rg-led300) and the [Mini LED Par 36 New](/products/par/mini-led-par-36-new), to determine which one best meets your lighting needs.
+
+## When choosing between 4-channel and 8-channel DMX modes, what factors should I consider?
+
+When selecting a DMX configuration for your LED pars, you need to weigh the trade-offs between channel count and overall system complexity. A 4-channel DMX mode offers a more straightforward setup, but it may limit the number of fixtures you can control simultaneously. On the other hand, an 8-channel DMX mode provides more flexibility, but it can increase the system's complexity and require more advanced setup and programming skills. The choice ultimately depends on your specific lighting needs and the capabilities of your lighting console and control system.
+
+## How do I determine the optimal DMX channel configuration for my LED par setup?
+
+To determine the optimal DMX channel configuration for your LED par setup, you should consider the number of fixtures you plan to control and the capabilities of your lighting console and control system. A general rule of thumb is to use 4-channel DMX mode for smaller setups with fewer than 20 fixtures, while 8-channel DMX mode is more suitable for larger setups with more than 20 fixtures. However, this is just a rough guideline, and the actual choice will depend on your specific requirements and the specific DMX protocol used by your fixtures and console.
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-CA8802 | 8 outputs | US$51 |
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-CA8402MINI | 4 outputs | US$32 |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [Mini LED Par 36 New](/products/par/mini-led-par-36-new) and [RG-LED300](/products/follow-spot/rg-led300). Open each one for the full spec list, the volume tiers and the current EXW price.
