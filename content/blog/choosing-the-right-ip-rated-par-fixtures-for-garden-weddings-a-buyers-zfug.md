@@ -66,3 +66,18 @@ To ensure safe and reliable operation of your PAR fixtures, regularly inspect th
 When installing PAR fixtures for garden weddings, consider factors such as cable management, fixture placement, and power requirements. Ensure that the fixtures are installed securely and safely, and that the cables are protected from the elements. Consider using fixtures with easy-to-use installation systems, such as the RG-GB200L0C4-BK, which has a compact design and easy-to-use cable connections.
 
 To get started with choosing the right IP-rated PAR fixtures for your garden wedding, visit the RiGeBa Lighting website and explore their range of fixtures. Contact their sales team for more information and to request a quote. With the right fixtures and proper installation, you can create a beautiful and memorable outdoor lighting setup for your special day.
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-CA8802 | 8 outputs | US$51 |
+| RG-CA8402MINI | 4 outputs | US$51 |
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-P58OB10-Kf18 | 18LEDS 18w high brightness outdoor waterproof led par light | US$75 |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [RG-PDS28S10IA-V25](/products/pixel/rg-pds28s10ia-v25) and [RG-PS200A20T50-W](/products/profile/rg-ps200a20t50-w). Open each one for the full spec list, the volume tiers and the current EXW price.
