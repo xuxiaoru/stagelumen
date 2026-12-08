@@ -65,3 +65,23 @@ Using a pixel effect light, such as the [6-eye 40W meteor effect light](/product
 To ensure that the smoke machine is used safely and effectively in the venue, start by reading the user manual and following the manufacturer's instructions. Then, test the smoke machine to ensure it is functioning properly and not producing too much fog. You can also work with the venue's staff to determine the best position for the smoke machine and ensure that the smoke detector is not triggered. By taking the necessary precautions and following the manufacturer's instructions, you can ensure a safe and enjoyable experience for the audience.
 
 Next, review the venue's safety protocols and emergency procedures to ensure you are prepared in case of an emergency.
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-F01500V25L | 5CH | US$110 |
+| RG-FO1500V20 | Dmx | US$64 |
+| RG-BM500C8 | Remote control | US$142 |
+| RG-BM1200C2 | DMX, LCD display | US$136 |
+| 6-eye 40W meteor effect light | DMX512/Master-slave/Synchronous | US$120 |
+| Full moon scimitar led effect | DMX512 signal/master-slave/self-propelled/sound control | US$85 |
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-BM500C8 | Smoke machine 500W bubble 300W | US$142 |
+| RG-BM1200C2 | 1500W | US$136 |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [RG-F01500V25L](/products/effect/rg-f01500v25l) and [RG-FO1500V20](/products/effect/rg-fo1500v20). Open each one for the full spec list, the volume tiers and the current EXW price.
