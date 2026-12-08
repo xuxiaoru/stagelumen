@@ -65,3 +65,17 @@ Yes, fog machines can be used in outdoor productions, but you need to consider t
 | RG-FR2400H8S-D | $795 | Spark Fog Machine |
 
 Next, review the product specifications and create a detailed cue sheet to ensure a smooth and safe execution of the cues.
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-FO3000V50DW-K | 3000W intelligent fog machine | US$150 |
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-F03000V30L | 3000W quick injection vertical stop gas column fogger machine | US$289 |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [Water Based Oil for Mist Fog](/products/effect/water-based-oil-for-mist) and [Water Based Oil for Mist Fog](/products/effect/water-based-oil-for-mist-2). Open each one for the full spec list, the volume tiers and the current EXW price.
