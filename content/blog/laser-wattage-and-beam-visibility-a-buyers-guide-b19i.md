@@ -76,3 +76,21 @@ To choose the right laser lighting system for your venue, you should consider th
 | 6W Moving head full color laser | Beam range X axis 540 degrees, Y axis 270 degrees | $375 | Not specified |
 
 To get started with choosing the right laser lighting system for your venue, contact us today to discuss your options and determine the best course of action for your specific needs and requirements.
+
+## How do the different types of laser lighting systems compare in terms of beam visibility and wattage?
+
+The different types of laser lighting systems, such as moving heads, laser hands, and beam lasers, vary in terms of beam visibility and wattage. Moving heads, for example, offer a high degree of beam visibility and can be adjusted to achieve a wide range of beam angles. Laser hands, on the other hand, offer a more focused beam and are often used for creating a specific effect. Beam lasers, such as the RG-LL120WF8D, offer a high degree of beam visibility and can be adjusted to achieve a wide range of beam angles. In terms of wattage, moving heads typically require a higher wattage than laser hands or beam lasers. By considering the specific needs of the application, buyers can choose a laser lighting system that provides the desired beam visibility and wattage.
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-LL120WF8D | 8Eyes Beam moving RED Laser | US$263 |
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-CA8802 | 8 outputs | US$51 |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [6W Moving head full color laser](/products/laser/6w-moving-head-full-color) and [Green laser handby](/products/laser/green-laser-handby). Open each one for the full spec list, the volume tiers and the current EXW price.
