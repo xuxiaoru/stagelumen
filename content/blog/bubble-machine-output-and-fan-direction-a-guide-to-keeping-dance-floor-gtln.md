@@ -68,3 +68,25 @@ When looking for a bubble machine, consider key features such as output, adjusta
 To learn more about our range of bubble machines and other stage effect machines, visit our [stage effect machines](/stage-effect-machines) page. You can also explore our individual product pages, such as the [RG-BM100C48](/products/effect/rg-bm100c48) and [RG-BM500C8](/products/effect/rg-bm500c8), to find the best fit for your specific needs.
 
 Next, review the specifications and features of the RG-BM100C48 and RG-BM500C8 to determine which model is best suited for your event.
+
+## What are the factors that influence bubble machine output?
+
+The output of a bubble machine is influenced by several factors, including the machine's power consumption, fan direction, and configuration. A bubble machine's power consumption is typically measured in watts, with higher wattage machines producing more bubbles. The fan direction of a bubble machine also plays a crucial role in determining its output, as it affects the distribution of bubbles across the dance floor. Additionally, the configuration of a bubble machine, such as the number of outputs, can also impact its output. Understanding these factors is essential for achieving the desired bubble machine output for a specific event.
+
+## How do I ensure that my bubble machine is producing the right amount of bubbles for my dance floor?
+
+To ensure that your bubble machine is producing the right amount of bubbles for your dance floor, it's essential to consider the size of the dance floor and the desired bubble density. A general rule of thumb is to use a bubble machine with a configuration that matches the size of the dance floor. For example, a small dance floor may require a bubble machine with 4-6 outputs, while a larger dance floor may require a machine with 8-12 outputs. Additionally, you should also consider the fan direction of the bubble machine, as it can affect the distribution of bubbles across the dance floor. By adjusting the fan direction and configuration of the bubble machine, you can achieve the desired bubble density and ensure that your dance floor remains dry.
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-BM100C48 | 300W | US$72 |
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-BM500C8 | 300W | US$142 |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [RG-FO6000V50P-W](/products/effect/rg-fo6000v50p-w) and [RG-FBJ3000-W](/products/effect/rg-fbj3000-w). Open each one for the full spec list, the volume tiers and the current EXW price.
