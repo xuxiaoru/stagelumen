@@ -67,3 +67,24 @@ The warranty and support available for LED effect fixtures depend on the manufac
 To troubleshoot common issues with LED effect fixtures, consider the power consumption, control protocol, and software updates. Check the manufacturer's instructions and contact their support team if you encounter any issues.
 
 Visit our website to browse our selection of LED effect fixtures and find the one that best suits your needs. Contact us to discuss your specific requirements and get a quote for your rental inventory.
+
+## How do I ensure that my LED effect fixtures are properly calibrated and maintained?
+
+To ensure that your LED effect fixtures are properly calibrated and maintained, it's essential to follow the manufacturer's instructions and guidelines. This may include regular cleaning and maintenance, as well as calibration checks to ensure that the fixtures are producing the desired effects. It's also a good idea to have a backup plan in place, such as spare parts or a redundant system, in case of equipment failure. By taking these steps, you can help ensure that your LED effect fixtures are running smoothly and producing the desired effects.
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-RM20M6-K | manual control | US$88 |
+| RG-FO800V250DP-K | 800W, C110-240 50/60Hz | US$776 |
+| RG-F020VM5-K | manual, 3 meters | US$72 |
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-FO250V15DP-K | 250W, DMX512, electric control | US$317 |
+| RG-FO250V10DP-K | 250W, DMX512/manual, 6m pipe | US$155 |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [RG-RM20M6-K](/products/effect/rg-rm20m6-k) and [RG-FO800V250DP-K](/products/effect/rg-fo800v250dp-k). Open each one for the full spec list, the volume tiers and the current EXW price.
