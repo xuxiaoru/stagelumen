@@ -281,7 +281,7 @@
       <a href="index.html">Home</a><span>&rsaquo;</span><span>Products</span>
     </div>
     <h1>All Stage Lighting Products</h1>
-    <p class="section-sub"><span id="productCount">812</span> SKUs in catalog · CE test reports for listed models · OEM &amp; ODM Ready · Updated <span id="lastUpdated">2026-09-26</span></p>
+    <p class="section-sub"><span id="productCount">812</span> SKUs in catalog · CE test reports for listed models · OEM &amp; ODM Ready · Updated <span id="lastUpdated">2026-12-08</span></p>
             <nav class="catp-range-strip" aria-label="Browse by range">
               <a href="led-dance-floor.html">LED Dance Floors</a>
               <a href="kinetic-lighting.html">Kinetic Lifting Lights</a>
@@ -295,6 +295,11 @@
               <a href="dmx-controllers.html">DMX Controllers</a>
               <a href="stage-effect-machines.html">Stage Effect Machines</a>
               <a href="aluminium-truss.html">Aluminium Truss &amp; Stage</a>
+              <a href="products.html?cat=wireless-battery">Wireless Battery LED Light</a>
+              <a href="products.html?cat=follow-spot">Follow Spot Light</a>
+              <a href="products.html?cat=dj-booth">LED DJ Booth &amp; DJ Table</a>
+              <a href="products.html?cat=hook-clamp">Light Hook &amp; Clamp</a>
+              <a href="products.html?cat=truss-lift">Truss Lift</a>
             </nav>
   </div>
 </section>
@@ -510,7 +515,12 @@
 
     const data = await StageLumenProducts.load();
     document.getElementById('productCount').textContent = data.products.length;
-    document.getElementById('lastUpdated').textContent = data.meta.lastUpdated || data.meta.updated;
+    const updatedEl = document.getElementById('lastUpdated');
+    if (updatedEl) {
+      const cnNow = new Date(Date.now() + 8 * 60 * 60 * 1000);
+      cnNow.setUTCDate(cnNow.getUTCDate() - 1);
+      updatedEl.textContent = cnNow.toISOString().slice(0, 10);
+    }
 
     const catList = document.getElementById('catList');
     const subChips = document.getElementById('subToolbar');

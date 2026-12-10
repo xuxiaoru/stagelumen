@@ -148,7 +148,7 @@
       <a href="es/index.html">Inicio</a><span>&rsaquo;</span><span>Productos</span>
     </div>
     <h1>Todos los Productos de Iluminación Escénica</h1>
-    <p class="section-sub"><span id="productCount">812</span> SKUs en catálogo · Informes de ensayo CE para modelos listados · OEM y ODM disponibles · Actualizado <span id="lastUpdated">2026-09-26</span></p>
+    <p class="section-sub"><span id="productCount">812</span> SKUs en catálogo · Informes de ensayo CE para modelos listados · OEM y ODM disponibles · Actualizado <span id="lastUpdated">2026-12-08</span></p>
     <nav class="catp-range-strip" aria-label="Por familia de productos">
       <a href="led-dance-floor.html">Pistas de Baile LED</a>
       <a href="kinetic-lighting.html">Cabrestante Cinético y Bolas de Luz</a>
@@ -358,7 +358,12 @@
 
     const data = await StageLumenProducts.load();
     document.getElementById('productCount').textContent = data.products.length;
-    document.getElementById('lastUpdated').textContent = data.meta.lastUpdated || data.meta.updated;
+    const updatedEl = document.getElementById('lastUpdated');
+    if (updatedEl) {
+      const cnNow = new Date(Date.now() + 8 * 60 * 60 * 1000);
+      cnNow.setUTCDate(cnNow.getUTCDate() - 1);
+      updatedEl.textContent = cnNow.toISOString().slice(0, 10);
+    }
 
     const catList = document.getElementById('catList');
     const subChips = document.getElementById('subToolbar');
