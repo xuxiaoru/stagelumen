@@ -75,7 +75,30 @@ async function renderProductGrid(targetId = 'productGrid', filter = 'all', sort 
     case 'price-desc': list.sort((a, b) => b.price - a.price); break;
     case 'newest':     list.sort((a, b) => (b.badge === 'new' ? 1 : 0) - (a.badge === 'new' ? 1 : 0)); break;
     case 'popular':    list.sort((a, b) => parseInt((b.sold || '0').replace(/[^0-9]/g, '')) - parseInt((a.sold || '0').replace(/[^0-9]/g, ''))); break;
-    default: /* featured — 保留原顺序 */
+    default:
+      /* featured — All Products 按侧栏大类 + 子类顺序；其它筛选保留原顺序 */
+      if (filter === 'all') {
+        const catList = document.getElementById('catList');
+        const cats = catList
+          ? Array.from(catList.querySelectorAll('.cat-a')).map(function (b) { return b.dataset.cat; })
+          : [];
+        const catOrder = new Map(cats.map(function (c, i) { return [c, i]; }));
+        const subOrders = {};
+        Object.keys(data.subcategories || {}).forEach(function (c) {
+          subOrders[c] = new Map((data.subcategories[c] || []).map(function (s, i) { return [s.id, i]; }));
+        });
+        const emptySubOrder = new Map();
+        const originalPos = new Map(list.map(function (p, i) { return [p, i]; }));
+        list.sort(function (a, b) {
+          const ca = catOrder.has(a.category) ? catOrder.get(a.category) : 999;
+          const cb = catOrder.has(b.category) ? catOrder.get(b.category) : 999;
+          if (ca !== cb) return ca - cb;
+          const sa = (subOrders[a.category] || emptySubOrder).get(a.sub);
+          const sb = (subOrders[b.category] || emptySubOrder).get(b.sub);
+          if (sa !== sb) return (sa === undefined ? 999 : sa) - (sb === undefined ? 999 : sb);
+          return originalPos.get(a) - originalPos.get(b);
+        });
+      }
   }
 
   grid.innerHTML = list.map(p => renderProductCard(p, data.categories)).join('') ||
