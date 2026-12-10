@@ -61,3 +61,17 @@ A moving head laser, such as the [6W Moving head full color laser](/products/las
 To maintain and troubleshoot your laser control system, you should regularly check and clean the laser device and its components, ensure that the system is properly configured and calibrated, and follow safety guidelines for laser operation. You should also keep a record of the system's maintenance and troubleshooting history to ensure that any issues are properly documented and addressed. For more information on laser control systems and their applications, visit our [laser lights](/laser-lights) page.
 
 Contact us to discuss your laser control needs and to determine the best solution for your graphics show.
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| EP-LFBA010B1-DhWf | 1pcs led circle ring need 3 pcs motors | US$65 |
+
+| Model | Configuration | EXW |
+|---|---|---|
+| EP-LFBA040B1-DhWf | 1pcs led circle ring need 3 pcs motors | US$446 |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [EP-LFBA010B1-DhWf](/products/kinetic/ep-lfba010b1-dhwf) and [EP-LFBA040B1-DhWf](/products/kinetic/ep-lfba040b1-dhwf). Open each one for the full spec list, the volume tiers and the current EXW price.
