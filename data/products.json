@@ -134,12 +134,12 @@
     ],
     "pixel": [
       {
-        "id": "pixel-bar",
-        "label": "Pixel Bar"
-      },
-      {
         "id": "pixel-matrix",
         "label": "Pixel Matrix"
+      },
+      {
+        "id": "pixel-bar",
+        "label": "Pixel Bar"
       },
       {
         "id": "effect-light",
