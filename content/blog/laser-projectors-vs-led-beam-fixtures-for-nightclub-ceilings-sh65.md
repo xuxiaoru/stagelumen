@@ -73,3 +73,26 @@ The safety considerations when using laser projectors and LED beam fixtures incl
 The environmental considerations when using laser projectors and LED beam fixtures include the energy consumption and heat generation of the fixtures, as well as the disposal of the fixtures at the end of their lifespan. Make sure to choose fixtures that are energy-efficient and environmentally friendly, and to dispose of them properly.
 
 To learn more about our range of laser projectors and LED beam fixtures, visit our [laser lights](/laser-lights) page. You can also contact us to discuss your specific needs and to determine the best option for your nightclub. We can provide you with a custom quote and help you to design a unique and dynamic lighting system that meets your needs and budget.
+
+## How do laser projectors and LED beam fixtures compare in terms of noise levels?
+
+Laser projectors and LED beam fixtures can produce different levels of noise, depending on the model and configuration. Laser projectors are often designed to be quieter than LED beam fixtures, as they use a laser diode to produce light, which is generally quieter than the high-intensity discharge (HID) lamps used in LED beam fixtures. However, some laser projectors can still produce noise, especially when operating at high brightness levels. LED beam fixtures, on the other hand, can produce more noise due to the high-intensity discharge lamps used to produce light. When choosing a laser projector or LED beam fixture, it's essential to consider the noise level and look for models that are designed to be quiet and have features such as noise-reducing filters.
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-CA8802 | 8 outputs | US$51 |
+| RG-CA8402MINI | 4 outputs | US$51 |
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-087-LED200new | 6 channels | US$560 |
+| RG-087-LED300new | 6 channels | US$595 |
+| RG-087-LED400 | 6 channels | US$635 |
+| RG-LED400 | 6 channels | US$1170 |
+| RG-LED600 | 6 channels | US$1370 |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [6W Moving head full color laser](/products/laser/6w-moving-head-full-color) and [RG-087-LED200new](/products/follow-spot/rg-087-led200new). Open each one for the full spec list, the volume tiers and the current EXW price.
