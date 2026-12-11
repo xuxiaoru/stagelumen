@@ -67,3 +67,25 @@ Zone mapping is an essential part of audience-scanning laser compliance, as it h
 To choose the right audience-scanning laser for your event or performance, consider factors such as the size of your venue, the number of people in the audience, and the type of event or performance. You should also consider the laser's wattage, beam angle, and control protocol, as well as any local regulations or guidelines for laser use. The [laser range](/laser-lights) offers a range of audience-scanning lasers that are suitable for different types of events and performances.
 
 Next, contact our sales team to discuss your audience-scanning laser needs and to get a quote for your chosen laser.
+
+## What are the implications of audience scanning on laser beam divergence?
+
+Audience scanning involves moving the laser beam across the audience, which can affect the beam divergence. A higher divergence can lead to a wider beam spread, making it more difficult to control the beam's intensity and direction. This can result in a less precise and more scattered beam, potentially affecting the overall visual effect. In contrast, a lower divergence can provide a more focused and concentrated beam, but may require more complex beam control systems. Understanding the implications of audience scanning on laser beam divergence is crucial for selecting the right laser system for a specific application.
+
+## How do different laser beam configurations impact audience scanning?
+
+The configuration of the laser beam can significantly impact the audience scanning process. For example, a moving head laser with a high beam angle can provide a wider beam spread, making it easier to scan the audience. On the other hand, a laser with a narrower beam angle may require more precise control to achieve the desired beam pattern. Additionally, the use of color-changing LEDs or laser modules can add complexity to the beam configuration, requiring more sophisticated control systems to manage the color changes and beam intensity. By understanding the different laser beam configurations and their impact on audience scanning, users can make informed decisions about their laser system selection.
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-CA8802 | 8 outputs | US$51 |
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-CA8402MINI | 4 outputs | US$51 |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [6W Moving head full color laser](/products/laser/6w-moving-head-full-color) and [Green laser handby](/products/laser/green-laser-handby). Open each one for the full spec list, the volume tiers and the current EXW price.
