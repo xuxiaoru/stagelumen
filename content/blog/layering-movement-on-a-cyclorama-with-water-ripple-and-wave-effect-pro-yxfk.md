@@ -60,3 +60,25 @@ Water ripple and wave effect projectors can be used in a variety of applications
 To learn more about water ripple and wave effect projectors, visit the [gobo](/led-gobo-projector) range page, which provides information on the different types of projectors available, as well as their features and specifications. You can also contact a sales representative or a lighting designer to discuss your specific needs and requirements.
 
 Next, review the specifications of the different water ripple and wave effect projectors available, and consider factors such as brightness, beam angle, and power consumption to determine which projector is best suited for your application.
+
+## What are the benefits of using a single water ripple and wave effect projector versus multiple projectors?
+
+Using a single water ripple and wave effect projector can simplify the setup process and reduce the overall cost. However, if you need to create a complex pattern or achieve a specific visual effect, multiple projectors may be necessary. The key is to strike a balance between simplicity and visual impact. For example, using multiple projectors can create a more dynamic and engaging display, but it may also increase the complexity of the setup and require more technical expertise. On the other hand, using a single projector can provide a more straightforward setup and easier maintenance, but it may limit the range of visual effects that can be achieved. Ultimately, the choice between a single projector and multiple projectors depends on the specific needs and goals of your event or production.
+
+## How do I determine the optimal angle and distance for my water ripple and wave effect projector?
+
+The optimal angle and distance for your water ripple and wave effect projector will depend on the specific application and the desired visual effect. As a general rule, a smaller angle and closer distance can create a more intimate and immersive display, while a larger angle and greater distance can create a more expansive and dramatic display. However, it's also important to consider the size and shape of the surface being projected onto, as well as any obstacles or limitations that may affect the projection. For example, if you're projecting onto a large wall or screen, you may need to use a larger angle and greater distance to achieve a clear and visible image. On the other hand, if you're projecting onto a small surface or into a dark environment, you may need to use a smaller angle and closer distance to avoid overexposure or loss of detail. By experimenting with different angles and distances and observing the results, you can determine the optimal settings for your specific application.
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-GB300L4C0-WK | 300W Outdoor IP65 Gobo & Water Ripple Projector | US$250 |
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-PJ30CW1-BK | 30W Outdoor 30W led Ripple water wave project light | US$45 |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [RG-GB300L4C0-WK](/products/gobo/rg-gb300l4c0-wk) and [RG-PJ30CW1-BK](/products/gobo/rg-pj30cw1-bk). Open each one for the full spec list, the volume tiers and the current EXW price.
