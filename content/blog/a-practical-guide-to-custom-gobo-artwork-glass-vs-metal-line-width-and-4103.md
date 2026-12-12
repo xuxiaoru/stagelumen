@@ -76,3 +76,29 @@ To test a custom gobo artwork design, use a projector to project the design onto
 Using a custom gobo artwork in a concert or live event production can add a unique and personalized touch to the design. It can also help to create a specific atmosphere or mood, and can be used to enhance the overall visual impact of the production. Visit our [gobo](/led-gobo-projector) range page to learn more about our custom gobo artwork options.
 
 Next, review the specifications of the [RG-GB200L4C0-BK](/products/gobo/rg-gb200l4c0-bk) model and consider how it can be used in your next production.
+
+## What factors influence the burn-through of a custom gobo artwork?
+
+When creating a custom gobo artwork, it's essential to consider the burn-through of the design. Burn-through occurs when the heat from the projector's lamp causes the gobo material to degrade, resulting in a loss of image quality. Factors that influence burn-through include the type of gobo material used, the density of the design, and the intensity of the projector's lamp. For example, using a metal gobo material with a high density design may lead to burn-through, while a glass gobo material with a lower density design may be more resistant to burn-through. Additionally, using a projector with a lower intensity lamp can also help reduce the risk of burn-through. By considering these factors, designers can create custom gobo artworks that are more resistant to burn-through and maintain their image quality over time.
+
+## How do I choose the right gobo size for my application?
+
+Choosing the right gobo size for your application is crucial to ensure that the image is projected correctly. A larger gobo size can produce a more detailed image, but it may also be more expensive and require more power to operate. On the other hand, a smaller gobo size can be more cost-effective and energy-efficient, but it may produce a less detailed image. For example, a 500x500mm gobo size is suitable for large-scale productions, while a 200x200mm gobo size is more suitable for smaller productions. It's essential to consider the size of the projection area, the distance between the projector and the screen, and the desired level of detail when choosing the right gobo size for your application.
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-CA8802 | 8 outputs | US$51 |
+| RG-CA8802 | 8 outputs | US$51 |
+| RG-CA8802 | 8 outputs | US$51 |
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-CA8402MINI | 4 outputs | US$51 |
+| RG-CA8402MINI | 4 outputs | US$51 |
+| RG-CA8402MINI | 4 outputs | US$51 |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [RG-PDS28S10IA-V25](/products/pixel/rg-pds28s10ia-v25) and [RG-PS200A110-W](/products/profile/rg-ps200a110-w). Open each one for the full spec list, the volume tiers and the current EXW price.
