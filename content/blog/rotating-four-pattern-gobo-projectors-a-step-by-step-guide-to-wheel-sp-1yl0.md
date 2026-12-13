@@ -60,3 +60,26 @@ Common issues that can occur with gobo projectors include lamp failure, misalign
 
 ## How do I ensure the safety and reliability of my gobo projector?
 To ensure the safety and reliability of your gobo projector, you should follow the manufacturer's instructions for use and maintenance, and ensure that the projector is properly installed and secured. You should also check the projector regularly for signs of wear and tear and perform routine maintenance tasks, such as cleaning the lens and checking the lamp life. By following these steps, you can help ensure the safe and reliable operation of your gobo projector and extend its lifespan. Next, review the specifications of the RG-PJ30LE4C4Y4-BK and the RG-GB750L4C0-BK to determine which model best meets your needs.
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-PJ30LE4C4Y4-BK | four-patterns Rotation | US$139 |
+| RG-GB750L4C0-BK | High power 700W | US$885 |
+| RG-PJ80LE8R1Y1-BK | 80W outdoor rotating | US$115 |
+| RG-PJ150LE8R1Y1-BK | 150W outdoor rotating | US$186 |
+| RG-GB500L4C0-BK | 500W outdoor rotating | US$593 |
+| RG-PJ600BL1S0N1-WK | 600W outdoor rotating | US$650 |
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-GB750L4C0-BK | Within 50M | Within 100M |
+| RG-PJ80LE8R1Y1-BK | Within 17M | Within 25M |
+| RG-PJ150LE8R1Y1-BK | Within 30M | within 45M |
+| RG-GB500L4C0-BK | Within 50M | Within 100M |
+| RG-PJ600BL1S0N1-WK | Within 50M | Within 100M |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [RG-PJ30LE4C4Y4-BK](/products/gobo/rg-pj30le4c4y4-bk) and [RG-GB750L4C0-BK](/products/gobo/rg-gb750l4c0-bk). Open each one for the full spec list, the volume tiers and the current EXW price.
