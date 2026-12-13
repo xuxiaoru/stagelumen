@@ -220,30 +220,32 @@
     });
   });
 
-  // Newsletter (mock)
+  // Newsletter: open a real email draft — no fake "subscribed" state.
   document.querySelectorAll('.newsletter').forEach((box) => {
     const btn = box.querySelector('button');
     const input = box.querySelector('input');
     if (!btn || !input) return;
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      if (!input.value) {
-        input.placeholder = 'Please enter your email';
+      const email = input.value.trim();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        input.placeholder = 'Enter a valid email';
         input.style.borderColor = '#ff6b00';
         setTimeout(() => {
-          input.placeholder = 'Get product updates…';
+          input.placeholder = box.dataset.placeholder || 'Get product updates…';
           input.style.borderColor = '';
-        }, 2000);
+        }, 2500);
         return;
       }
+      const subject = box.dataset.subject || 'Newsletter subscription';
+      const body = (box.dataset.body || 'Please add my email to the RiGeBa Lighting product updates list.')
+        + '\n\nEmail: ' + email;
+      window.location.href = 'mailto:sales20@rigelighting.com'
+        + '?subject=' + encodeURIComponent(subject)
+        + '&body=' + encodeURIComponent(body);
       const original = btn.textContent;
-      btn.textContent = '✓ Subscribed';
-      btn.style.background = '#10b981';
-      input.value = '';
-      setTimeout(() => {
-        btn.textContent = original;
-        btn.style.background = '';
-      }, 2500);
+      btn.textContent = box.dataset.sent || 'Email opened ✓';
+      setTimeout(() => { btn.textContent = original; }, 2500);
     });
   });
 
