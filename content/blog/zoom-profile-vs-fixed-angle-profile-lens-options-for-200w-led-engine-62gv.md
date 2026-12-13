@@ -188,3 +188,17 @@ The key considerations when choosing a profile lens and load-bearing light hook 
 
 ## What are the benefits of using a profile lens and load-bearing light hook with a 200W LED engine?
 The benefits of using a profile lens and load-bearing light hook with a 200W LED engine include the ability to adjust the beam angle and to provide a more stable and secure mounting system. This is particularly useful in applications where the lighting needs to be adjusted frequently, such as in theatre or
+
+## What the catalogue actually charges for these
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-PS200A20T50-W | 2IN1 COB Led Profile Spot Light | US$95 |
+
+| Model | Configuration | EXW |
+|---|---|---|
+| RG-PS200A19-W | 3 DMX channels; Master/Slave | US$223 |
+
+## Where to compare the models mentioned above
+
+The two catalogue pages that carry the configurations in these tables are [RG-PS200A20T50-W](/products/profile/rg-ps200a20t50-w) and [RG-PS200A19-W](/products/profile/rg-ps200a19-w). Open each one for the full spec list, the volume tiers and the current EXW price.
