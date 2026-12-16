@@ -37,6 +37,12 @@ th{color:var(--dim);font-weight:600}
 .empty{color:var(--dim);padding:20px;text-align:center}
 #tokReset{color:var(--dim);text-decoration:none;font-size:12px}
 #tokReset:hover{color:var(--brand)}
+.drillbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.drillbar input,.drillbar button,.trend select{background:#1c2536;border:1px solid var(--line);border-radius:7px;color:var(--txt);padding:6px 9px;font-size:12px}
+.drillbar button{cursor:pointer;border-color:var(--brand);color:var(--brand);font-weight:600}
+.drillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.drillgrid .panel{margin:0}
+.mini{font-size:12px;color:var(--dim)}
 </style>
 </head>
 <body>
@@ -68,7 +74,18 @@ th{color:var(--dim);font-weight:600}
 
     <div class="row" style="display:flex;gap:18px;flex-wrap:wrap">
       <div class="panel" style="flex:1;min-width:320px"><h2>Referrers</h2><table id="refs"></table></div>
-      <div class="panel" style="flex:1;min-width:320px"><h2>14-day trend (pageviews)</h2><div class="trend" id="trend"></div></div>
+      <div class="panel" style="flex:1;min-width:320px"><h2>14-day trend <select id="trendMode" title="Trend metric"><option value="daily">Pageviews</option><option value="daily_events">All events</option></select></h2><div class="trend" id="trend"></div><p class="note">Pageviews = page loads only. All events also includes product views and clicks.</p></div>
+    </div>
+
+    <div class="panel">
+      <h2>Day drill-down (UTC)</h2>
+      <p class="note">Use this when one bar spikes. It separates pageviews from other events and shows hour/path/referrer groups. D1 stores no IP or UA, so this shows the pattern, not the exact bot.</p>
+      <div class="drillbar">
+        <input type="date" id="drillDate" />
+        <button id="drillBtn" type="button">Load day</button>
+        <span class="mini" id="drillStatus"></span>
+      </div>
+      <div id="drill"></div>
     </div>
 
     <div class="panel">
@@ -142,7 +159,9 @@ function render(tr, st){
   table('refs', tr.referrers, [{k:'k',t:'Source'},{k:'v',t:'Visits'}]);
   table('hot', tr.hot_no_lead, [{k:'model',t:'Model'},{k:'views',t:'Views (no inquiry)'}]);
 
-  renderTrend(tr.daily);
+  window.__trendData = { daily: tr.daily || [], daily_events: tr.daily_events || [] };
+  var trendMode = document.getElementById('trendMode');
+  renderTrend(window.__trendData[trendMode.value] || [], trendMode.value);
 }
 
 function renderTrend(daily){
@@ -160,6 +179,49 @@ function renderTrend(daily){
     cols.push('<div class="col" title="'+esc(key)+': '+esc(v)+'"><div class="b" style="height:'+h+'px"></div><div class="d">'+esc(key.slice(5))+'</div></div>');
   }
   document.getElementById('trend').innerHTML = cols.join('');
+}
+
+function renderDrill(d){
+  var box = document.getElementById('drill');
+  var cards = [['All events', d.total_events], ['Pageviews', d.pageviews], ['Unique visitors', d.unique_visitors]];
+  var html = '<div class="cards" style="margin-top:4px">' + cards.map(function(c){
+    return '<div class="card"><div class="v">' + esc(c[1]) + '</div><div class="l">' + esc(c[0]) + '</div></div>';
+  }).join('') + '</div><div class="drillgrid">';
+
+  function block(title, rows, cols){
+    var head = '<tr>' + cols.map(function(c){ return '<th>' + esc(c.t) + '</th>'; }).join('') + '</tr>';
+    var body = (rows && rows.length) ? rows.map(function(r){
+      return '<tr>' + cols.map(function(c){ return '<td>' + esc(r[c.k]) + '</td>'; }).join('') + '</tr>';
+    }).join('') : '<tr><td colspan="' + cols.length + '" class="empty">No data</td></tr>';
+    return '<div class="panel"><h2>' + esc(title) + '</h2><table>' + head + body + '</table></div>';
+  }
+
+  var typeRows = (d.types || []).map(function(r){
+    return { k: String(r.type || '') + (r.name ? ' / ' + r.name : ''), v: r.v };
+  });
+  var hourRows = (d.hours || []).map(function(r){ return { k: r.h + ':00', v: r.v, uv: r.uv }; });
+
+  html += block('Events by type', typeRows, [{k:'k',t:'Type / name'},{k:'v',t:'Count'}]);
+  html += block('Hourly (UTC)', hourRows, [{k:'k',t:'Hour'},{k:'v',t:'Events'},{k:'uv',t:'Visitors'}]);
+  html += block('Top paths', d.paths || [], [{k:'k',t:'Path'},{k:'v',t:'Pageviews'}]);
+  html += block('Referrer groups', d.referrers || [], [{k:'k',t:'Source'},{k:'v',t:'Events'}]);
+  box.innerHTML = html + '</div>';
+}
+
+function loadDrill(){
+  var date = document.getElementById('drillDate').value;
+  var status = document.getElementById('drillStatus');
+  var box = document.getElementById('drill');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)){ status.textContent = 'Choose a date'; return; }
+  status.textContent = 'Loading…';
+  box.innerHTML = '';
+  api('/api/track?days=30&date=' + encodeURIComponent(date)).then(function(r){
+    if (r.error){ status.textContent = 'Error: ' + r.error; return; }
+    var d = r.day_detail;
+    status.textContent = d ? 'UTC ' + d.date : 'No detail returned';
+    if (!d){ box.innerHTML = '<p class="empty">No data for this day.</p>'; return; }
+    renderDrill(d);
+  }).catch(function(e){ status.textContent = 'Load error: ' + (e && e.message ? e.message : e); });
 }
 
 function msg(t){
@@ -198,6 +260,11 @@ function load(){
   });
 }
 
+document.getElementById('trendMode').addEventListener('change', function(){
+  var d = window.__trendData || {};
+  renderTrend(d[this.value] || [], this.value);
+});
+document.getElementById('drillBtn').addEventListener('click', loadDrill);
 document.getElementById('tokReset').addEventListener('click', function(e){
   e.preventDefault();
   setTok('');
@@ -205,6 +272,7 @@ document.getElementById('tokReset').addEventListener('click', function(e){
   if (askTok()) load();
 });
 window.addEventListener('DOMContentLoaded', function(){
+  document.getElementById('drillDate').value = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
   // /admin/analytics?token=... doubles as a one-click bookmark: the token is
   // stored locally and then stripped back out of the address bar.
   var q = new URLSearchParams(location.search).get('token');

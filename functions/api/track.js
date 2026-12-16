@@ -109,8 +109,18 @@ async function adminAggregates(context) {
   }
   await ensureSchema(env);
 
-  const days = Math.min(Math.max(parseInt(new URL(request.url).searchParams.get('days') || '30', 10) || 30, 1), 365);
+  const url = new URL(request.url);
+  const days = Math.min(Math.max(parseInt(url.searchParams.get('days') || '30', 10) || 30, 1), 365);
   const since = new Date(Date.now() - days * 86400000).toISOString().replace('T', ' ').slice(0, 19);
+
+  // Optional UTC day drill-down: /api/track?date=2026-12-14
+  const dateParam = String(url.searchParams.get('date') || '').trim();
+  const drillDate = /^\d{4}-\d{2}-\d{2}$/.test(dateParam)
+    && !Number.isNaN(Date.parse(dateParam + 'T00:00:00Z')) ? dateParam : '';
+  const dayStart = drillDate ? drillDate + ' 00:00:00' : '';
+  const dayEnd = drillDate
+    ? new Date(Date.parse(drillDate + 'T00:00:00Z') + 86400000).toISOString().slice(0, 10) + ' 00:00:00'
+    : '';
 
   // Cloudflare Pages 308-redirects every "/x.html" to "/x", so the pathname the
   // beacon sees is "/rfq" and never "/rfq.html". Matching the raw path found
@@ -121,7 +131,7 @@ async function adminAggregates(context) {
 
   const [
     totalEv, pageviews, uniques, productViews, rfqViews,
-    topPages, topProducts, referrers, daily,
+    topPages, topProducts, referrers, daily, dailyEvents,
   ] = await Promise.all([
     scalar(env, 'SELECT COUNT(*) AS c FROM analytics WHERE ts > ?', [since]),
     scalar(env, "SELECT COUNT(*) AS c FROM analytics WHERE type='pageview' AND ts > ?", [since]),
@@ -132,7 +142,11 @@ async function adminAggregates(context) {
     scalar(env, "SELECT COUNT(*) AS c FROM analytics WHERE type='pageview' AND (" + NP + " LIKE '%/rfq' OR " + NP + " LIKE '%/quote') AND ts > ?", [since]),
     all(env, "SELECT " + NP + " AS k, COUNT(*) AS v FROM analytics WHERE type='pageview' AND ts > ? GROUP BY k ORDER BY v DESC LIMIT 12", [since]),
     all(env, "SELECT model AS k, COUNT(*) AS v FROM analytics WHERE type='event' AND name='product_view' AND model<>'' AND ts > ? GROUP BY model ORDER BY v DESC LIMIT 12", [since]),
-    all(env, "SELECT ref AS k, COUNT(*) AS v FROM analytics WHERE ref<>'' AND ts > ? GROUP BY ref ORDER BY v DESC LIMIT 10", [since]),
+    all(env, "SELECT ref AS k, COUNT(*) AS v FROM analytics WHERE ref<>'' AND ts > ? "
+      + "AND LOWER(ref) NOT LIKE '%rigebalighting.com%' "
+      + "AND LOWER(ref) NOT LIKE '%stagelumen.pages.dev%' "
+      + "GROUP BY ref ORDER BY v DESC LIMIT 10", [since]),
+    all(env, "SELECT substr(ts,1,10) AS d, COUNT(*) AS v FROM analytics WHERE type='pageview' AND ts > ? GROUP BY d ORDER BY d", [since]),
     all(env, "SELECT substr(ts,1,10) AS d, COUNT(*) AS v FROM analytics WHERE ts > ? GROUP BY d ORDER BY d", [since]),
   ]);
 
@@ -146,6 +160,35 @@ async function adminAggregates(context) {
     .slice(0, 8)
     .map((r) => ({ model: r.k, views: r.v }));
 
+  // Day drill-down: separate pageviews from other events, split by hour/path/ref.
+  let dayDetail = null;
+  if (drillDate) {
+    const [
+      dayEvents, dayPageviews, dayUniques, dayTypes, dayHours, dayPaths, dayRefs,
+    ] = await Promise.all([
+      scalar(env, 'SELECT COUNT(*) AS c FROM analytics WHERE ts >= ? AND ts < ?', [dayStart, dayEnd]),
+      scalar(env, "SELECT COUNT(*) AS c FROM analytics WHERE type='pageview' AND ts >= ? AND ts < ?", [dayStart, dayEnd]),
+      scalar(env, "SELECT COUNT(DISTINCT CASE WHEN visitor<>'' THEN visitor END) AS c FROM analytics WHERE ts >= ? AND ts < ?", [dayStart, dayEnd]),
+      all(env, 'SELECT type, name, COUNT(*) AS v FROM analytics WHERE ts >= ? AND ts < ? GROUP BY type, name ORDER BY v DESC LIMIT 20', [dayStart, dayEnd]),
+      all(env, "SELECT substr(ts,12,2) AS h, COUNT(*) AS v, COUNT(DISTINCT CASE WHEN visitor<>'' THEN visitor END) AS uv FROM analytics WHERE ts >= ? AND ts < ? GROUP BY h ORDER BY h", [dayStart, dayEnd]),
+      all(env, "SELECT " + NP + " AS k, COUNT(*) AS v FROM analytics WHERE type='pageview' AND ts >= ? AND ts < ? GROUP BY k ORDER BY v DESC LIMIT 20", [dayStart, dayEnd]),
+      all(env, "SELECT CASE WHEN ref='' THEN '(none)' "
+        + "WHEN LOWER(ref) LIKE '%rigebalighting.com%' OR LOWER(ref) LIKE '%stagelumen.pages.dev%' THEN '(internal)' "
+        + "ELSE ref END AS k, COUNT(*) AS v FROM analytics "
+        + "WHERE ts >= ? AND ts < ? GROUP BY k ORDER BY v DESC LIMIT 20", [dayStart, dayEnd]),
+    ]);
+    dayDetail = {
+      date: drillDate,
+      total_events: dayEvents,
+      pageviews: dayPageviews,
+      unique_visitors: dayUniques,
+      types: dayTypes || [],
+      hours: dayHours || [],
+      paths: dayPaths || [],
+      referrers: dayRefs || [],
+    };
+  }
+
   return ok({
     days,
     total_events: totalEv,
@@ -158,6 +201,8 @@ async function adminAggregates(context) {
     top_products: topProducts || [],
     referrers: referrers || [],
     daily: daily || [],
+    daily_events: dailyEvents || [],
+    day_detail: dayDetail,
     hot_no_lead: hotNoLead,
   });
 }
