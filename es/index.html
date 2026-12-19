@@ -836,5 +836,28 @@
   })();
 </script>
 <script src="assets/js/track.js?v=4"></script>
+<script>
+// Keep family-card SKU counts in sync with the live catalogue (products.json).
+// Hard-coded numbers stay as a no-JS fallback and are replaced on load.
+(function () {
+  var cards = document.querySelectorAll('.hv2-cat-count');
+  if (!cards.length || !window.StageLumenProducts || !window.StageLumenProducts.load) return;
+  window.StageLumenProducts.load().then(function (data) {
+    var counts = {};
+    (data.products || []).forEach(function (p) {
+      if (p.category) counts[p.category] = (counts[p.category] || 0) + 1;
+    });
+    Array.prototype.forEach.call(cards, function (el) {
+      var a = el.closest ? el.closest('.hv2-cat') : null;
+      if (!a) return;
+      var m = (a.getAttribute('href') || '').match(/[?&]cat=([^&]+)/);
+      if (!m) return;
+      var cat = decodeURIComponent(m[1]);
+      if (counts[cat] == null) return;
+      el.textContent = counts[cat] + ' SKUs';
+    });
+  }).catch(function () { /* keep fallback numbers */ });
+})();
+</script>
 </body>
 </html>
