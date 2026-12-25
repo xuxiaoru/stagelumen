@@ -16,9 +16,8 @@
  * Entry points (all wired automatically by this file, on every page that
  * loads it):
  *   1. Floating launcher + "Chat with us" label, bottom right
- *   2. Top bar "Live Chat" item
- *   3. Header "Live Chat" button next to "Get a Quote" (desktop)
- *   4. Sticky mobile action bar: Chat / WhatsApp / Quote (<= 768px)
+ *   2. Header "Live Chat" button next to "Get a Quote" (desktop)
+ *   3. Sticky mobile action bar: Chat / WhatsApp / Quote (<= 768px)
  *   5. Any element with [data-chat-open], optionally with data-chat-prefill
  *      and data-chat-sku (used by product pages, RFQ, contact, finder)
  *   6. Public API: window.RiGeBaChat.open(prefill)
@@ -147,9 +146,6 @@
       '.sl-entry svg{display:block;flex:none}',
       '.sl-entry-led{width:7px;height:7px;border-radius:50%;background:#9aa4b2;display:inline-block;flex:none}',
       '.sl-entry-led.live{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.22)}',
-      '.sl-entry-top{padding:0 0 0 14px;margin-left:14px;border-left:1px solid rgba(255,255,255,.16);',
-      'font-size:12px;color:#ff9b4a;font-weight:600}',
-      '.sl-entry-top:hover{color:#ffb877}',
       '.sl-entry-header{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);',
       'color:#fff;border-radius:6px;padding:9px 13px;font-size:13px;font-weight:600}',
       '.sl-entry-header:hover{background:rgba(255,255,255,.12);border-color:#ff6b00}',
@@ -165,7 +161,7 @@
       '  .sl-asst{right:12px;bottom:74px}',
       '  .sl-asst-label{display:none!important}',
       '  .sl-asst-panel{bottom:130px!important;right:8px}',
-      '  .sl-entry-header,.sl-entry-top{display:none!important}',
+      '  .sl-entry-header{display:none!important}',
       '  body{padding-bottom:56px}}',
       '/* launcher */',
       '.sl-asst{position:fixed;right:18px;bottom:18px;z-index:9998;font-family:inherit;display:flex;',
@@ -426,23 +422,22 @@
 
   /** Auto-inject entry points shared by every page. */
   function installEntries() {
-    // 1) Top bar: append "Live Chat" next to Email / WhatsApp
-    var topbar = document.querySelector('.topbar-inner');
-    if (topbar && !topbar.querySelector('.sl-entry-top')) {
-      var topBtn = el('button', 'sl-entry sl-entry-top');
-      topBtn.type = 'button';
-      topBtn.innerHTML = SVG_CHAT;
-      topBtn.appendChild(el('span', 'sl-entry-led'));
-      topBtn.appendChild(el('span', null, T.chat));
-      topbar.appendChild(topBtn);
-      entryLeds.push(topBtn.querySelector('.sl-entry-led'));
-    }
+    // Single delegated handler for every [data-chat-open] trigger, including
+    // the ones injected below — none of them should ever be a dead button.
+    document.addEventListener('click', function (e) {
+      var trigger = e.target && e.target.closest ? e.target.closest('[data-chat-open]') : null;
+      if (!trigger) return;
+      e.preventDefault();
+      openChat(trigger.getAttribute('data-chat-prefill') || '');
+    }, false);
 
-    // 2) Header: "Live Chat" button next to "Get a Quote"
+    // 1) Header: "Live Chat" button next to "Get a Quote" (top bar stays a
+    //    clean 3-column contact strip: Mobile / E-mail / WhatsApp).
     var headerRight = document.querySelector('.header-right');
     if (headerRight && !headerRight.querySelector('.sl-entry-header')) {
       var headerBtn = el('button', 'sl-entry sl-entry-header');
       headerBtn.type = 'button';
+      headerBtn.setAttribute('data-chat-open', '');
       headerBtn.innerHTML = SVG_CHAT;
       headerBtn.appendChild(el('span', 'sl-entry-led'));
       headerBtn.appendChild(el('span', null, T.chat));
@@ -452,7 +447,7 @@
       entryLeds.push(headerBtn.querySelector('.sl-entry-led'));
     }
 
-    // 3) Mobile sticky bar: Chat / WhatsApp / Quote
+    // 2) Mobile sticky bar: Chat / WhatsApp / Quote
     if (!document.querySelector('.sl-mobar')) {
       var waHref = DEFAULT_WA;
       var waA = document.querySelector('[data-set="whatsapp"]');
@@ -464,6 +459,7 @@
       var bar = el('div', 'sl-mobar on');
       var bChat = el('button', 'sl-mobar-chat');
       bChat.type = 'button';
+      bChat.setAttribute('data-chat-open', '');
       bChat.innerHTML = SVG_CHAT + '<span>' + T.chat + '</span>';
       var bWa = el('a', 'sl-mobar-wa');
       bWa.href = waHref;
@@ -478,14 +474,6 @@
       bar.appendChild(bQuote);
       document.body.appendChild(bar);
     }
-
-    // 4) Explicit [data-chat-open] elements on high-intent pages
-    document.addEventListener('click', function (e) {
-      var trigger = e.target && e.target.closest ? e.target.closest('[data-chat-open]') : null;
-      if (!trigger) return;
-      e.preventDefault();
-      openChat(trigger.getAttribute('data-chat-prefill') || '');
-    }, false);
   }
 
   function build() {
