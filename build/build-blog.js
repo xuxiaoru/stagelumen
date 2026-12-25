@@ -121,6 +121,15 @@ function cssVersion() {
     return '';
   }
 }
+function assistantVersion() {
+  try {
+    const idx = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    const m = idx.match(/assistant\.js\?v=(\d+)/);
+    return m ? '?v=' + m[1] : '';
+  } catch (e) {
+    return '';
+  }
+}
 
 /** Card thumbnails cycle through the palette the design already uses. */
 const GRADIENTS = [
@@ -629,6 +638,7 @@ ${p.tags.length ? '      <div class="blog-tags">' + p.tags.map((t) => '<span>' +
 <script src="../../assets/js/cookie-consent.js"></script>
 <script src="../../assets/js/main.js"></script>
 <script src="../../assets/js/track.js${trackVersion()}"></script>
+<script src="../../assets/js/assistant.js${assistantVersion()}"></script>
 </body>
 </html>
 `;

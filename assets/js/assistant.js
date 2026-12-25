@@ -1,5 +1,5 @@
 /**
- * RiGeBa Lighting live chat + sales assistant widget.
+ * RiGeBa Lighting live chat + sales assistant widget (v14).
  *
  * Human-first: on opening, the widget asks /api/live-chat whether a sales
  * agent has an active heartbeat in the console.
@@ -12,19 +12,72 @@
  * Both modes share one transcript: messages are always rendered from the
  * server's rowid sequence so a reload never loses the visitor's own lines
  * and nothing is duplicated.
+ *
+ * Entry points (all wired automatically by this file, on every page that
+ * loads it):
+ *   1. Floating launcher + "Chat with us" label, bottom right
+ *   2. Top bar "Live Chat" item
+ *   3. Header "Live Chat" button next to "Get a Quote" (desktop)
+ *   4. Sticky mobile action bar: Chat / WhatsApp / Quote (<= 768px)
+ *   5. Any element with [data-chat-open], optionally with data-chat-prefill
+ *      and data-chat-sku (used by product pages, RFQ, contact, finder)
+ *   6. Public API: window.RiGeBaChat.open(prefill)
  */
 (function () {
   'use strict';
 
   var LIVE_ENDPOINT = '/api/live-chat';
   var SALES_EMAIL = 'sales20@rigelighting.com';
+  var DEFAULT_WA = 'https://wa.me/8613430262182';
   var SESSION_KEY = 'sl_chat_session';
   var EXPAND_KEY = 'sl_chat_expanded';
   var SESSION_MAX_MS = 24 * 60 * 60 * 1000;
   var POLL_MS = 3000;
 
+  var LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+  var T = ({
+    en: {
+      chat: 'Live Chat', label: 'Chat with us', quote: 'Get a Quote',
+      whatsapp: 'WhatsApp', head: 'RiGeBa Lighting',
+      live: 'Live · {who} is online', offline: 'Offline · AI assistant · 24h email reply',
+      onlinePlaceholder: 'Chat with our sales team…',
+      offlinePlaceholder: 'Ask about MOQ, lead time, specs…',
+      nowOnline: 'Our sales team is now online — your messages go straight to them.',
+      nowOffline: 'Our sales team is offline for now. The AI assistant will help, or email ' + SALES_EMAIL + '.'
+    },
+    de: {
+      chat: 'Live-Chat', label: 'Jetzt chatten', quote: 'Angebot anfordern',
+      whatsapp: 'WhatsApp', head: 'RiGeBa Lighting',
+      live: 'Online · {who} ist erreichbar', offline: 'Offline · KI-Assistent · Antwort per E-Mail in 24 h',
+      onlinePlaceholder: 'Nachricht an unser Vertriebsteam…',
+      offlinePlaceholder: 'Fragen zu MOQ, Lieferzeit, Datenblatt…',
+      nowOnline: 'Unser Vertriebsteam ist jetzt online — Ihre Nachrichten gehen direkt dorthin.',
+      nowOffline: 'Unser Vertriebsteam ist derzeit offline. Der KI-Assistent hilft, oder schreiben Sie an ' + SALES_EMAIL + '.'
+    },
+    es: {
+      chat: 'Chat en vivo', label: 'Chatear con ventas', quote: 'Solicitar presupuesto',
+      whatsapp: 'WhatsApp', head: 'RiGeBa Lighting',
+      live: 'En línea · {who} está disponible', offline: 'Desconectado · Asistente IA · respuesta por correo en 24 h',
+      onlinePlaceholder: 'Escriba a nuestro equipo de ventas…',
+      offlinePlaceholder: 'Pregunte por MOQ, plazo o especificaciones…',
+      nowOnline: 'Nuestro equipo de ventas está en línea — sus mensajes llegan directamente.',
+      nowOffline: 'Nuestro equipo está desconectado. El asistente IA puede ayudar, o escriba a ' + SALES_EMAIL + '.'
+    }
+  })[LANG] || ({
+    chat: 'Live Chat', label: 'Chat with us', quote: 'Get a Quote',
+    whatsapp: 'WhatsApp', head: 'RiGeBa Lighting',
+    live: 'Live · {who} is online', offline: 'Offline · AI assistant · 24h email reply',
+    onlinePlaceholder: 'Chat with our sales team…',
+    offlinePlaceholder: 'Ask about MOQ, lead time, specs…',
+    nowOnline: 'Our sales team is now online — your messages go straight to them.',
+    nowOffline: 'Our sales team is offline for now. The AI assistant will help, or email ' + SALES_EMAIL + '.'
+  });
+
+  var SVG_CHAT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+  var SVG_CLOSE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
   var SVG_EXPAND = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
   var SVG_COLLAPSE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
+  var SVG_WA = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.2-1.6-.8-.7.7c-1-.5-1.8-1.3-2.3-2.3l.7-.7-.8-1.6z"/></svg>';
 
   var QUICK = [
     'What is your MOQ?',
@@ -47,6 +100,7 @@
   var unread = 0;
   var originalTitle = '';
   var els = {};
+  var entryLeds = [];
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -87,11 +141,44 @@
   function css() {
     var s = document.createElement('style');
     s.textContent = [
-      '.sl-asst{position:fixed;right:18px;bottom:18px;z-index:9998;font-family:inherit}',
+      '/* live chat entries */',
+      '.sl-entry{display:inline-flex;align-items:center;gap:6px;border:0;background:none;cursor:pointer;',
+      'font:inherit;color:inherit;text-decoration:none;white-space:nowrap}',
+      '.sl-entry svg{display:block;flex:none}',
+      '.sl-entry-led{width:7px;height:7px;border-radius:50%;background:#9aa4b2;display:inline-block;flex:none}',
+      '.sl-entry-led.live{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.22)}',
+      '.sl-entry-top{padding:0 0 0 14px;margin-left:14px;border-left:1px solid rgba(255,255,255,.16);',
+      'font-size:12px;color:#ff9b4a;font-weight:600}',
+      '.sl-entry-top:hover{color:#ffb877}',
+      '.sl-entry-header{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);',
+      'color:#fff;border-radius:6px;padding:9px 13px;font-size:13px;font-weight:600}',
+      '.sl-entry-header:hover{background:rgba(255,255,255,.12);border-color:#ff6b00}',
+      '.sl-mobar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:9997;background:#0d1117;',
+      'border-top:1px solid #262c36;padding:6px 8px calc(6px + env(safe-area-inset-bottom));',
+      'grid-template-columns:1fr 1fr 1fr;gap:6px;box-shadow:0 -4px 16px rgba(0,0,0,.18)}',
+      '.sl-mobar a,.sl-mobar button{display:flex;align-items:center;justify-content:center;gap:6px;',
+      'min-height:42px;border-radius:8px;font:inherit;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer}',
+      '.sl-mobar-chat{background:#ff6b00;color:#fff;border:0}',
+      '.sl-mobar-wa{background:#1f8a4c;color:#fff;text-decoration:none}',
+      '.sl-mobar-quote{background:rgba(255,255,255,.09);color:#fff;text-decoration:none}',
+      '@media (max-width:768px){.sl-mobar.on{display:grid}',
+      '  .sl-asst{right:12px;bottom:74px}',
+      '  .sl-asst-label{display:none!important}',
+      '  .sl-asst-panel{bottom:130px!important;right:8px}',
+      '  .sl-entry-header,.sl-entry-top{display:none!important}',
+      '  body{padding-bottom:56px}}',
+      '/* launcher */',
+      '.sl-asst{position:fixed;right:18px;bottom:18px;z-index:9998;font-family:inherit;display:flex;',
+      'align-items:center;gap:8px}',
       '.sl-asst-btn{position:relative;width:54px;height:54px;border-radius:50%;border:0;cursor:pointer;',
-      'background:#ff6b00;color:#fff;font-size:22px;line-height:54px;text-align:center;',
-      'box-shadow:0 4px 16px rgba(0,0,0,.22);padding:0}',
+      'background:#ff6b00;color:#fff;line-height:54px;text-align:center;',
+      'box-shadow:0 4px 16px rgba(0,0,0,.22);padding:0;display:flex;align-items:center;justify-content:center;flex:none}',
       '.sl-asst-btn:hover{background:#e85f00}',
+      '.sl-asst-label{background:#fff;color:#222;border:1px solid #e3e3e3;border-radius:20px;',
+      'padding:8px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;',
+      'box-shadow:0 3px 12px rgba(0,0,0,.14);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}',
+      '.sl-asst-label:hover{border-color:#ff6b00;color:#ff6b00}',
+      '.sl-asst-label.off{display:none}',
       '.sl-asst-dot{position:absolute;top:-1px;right:-1px;width:14px;height:14px;border-radius:50%;',
       'background:#e5484d;border:2px solid #fff;font-size:0;display:none}',
       '.sl-asst-dot.on{display:block}',
@@ -132,7 +219,9 @@
 
   function currentSku() {
     var m = location.search.match(/[?&](?:sku|id|model)=([^&]+)/);
-    return m ? decodeURIComponent(m[1]) : '';
+    if (m) return decodeURIComponent(m[1]);
+    if (window.__PRODUCT_ID__) return String(window.__PRODUCT_ID__);
+    return '';
   }
 
   function push(who, text, meta) {
@@ -164,16 +253,15 @@
     online = !!isOnline;
     handledBy = who || '';
     els.led.className = 'sl-asst-led' + (online ? ' live' : '');
+    for (var i = 0; i < entryLeds.length; i++) {
+      entryLeds[i].className = 'sl-entry-led' + (online ? ' live' : '');
+    }
     els.statusText.textContent = online
-      ? 'Live · ' + (handledBy || 'our sales team') + ' is online'
-      : 'Offline · AI assistant · 24h email reply';
-    els.input.placeholder = online
-      ? 'Chat with our sales team…'
-      : 'Ask about MOQ, lead time, specs…';
+      ? T.live.replace('{who}', handledBy || 'our sales team')
+      : T.offline;
+    els.input.placeholder = online ? T.onlinePlaceholder : T.offlinePlaceholder;
     if (changed && els.body.childNodes.length) {
-      note(online
-        ? 'Our sales team is now online — your messages go straight to them.'
-        : 'Our sales team is offline for now. The AI assistant will help, or email ' + SALES_EMAIL + '.');
+      note(online ? T.nowOnline : T.nowOffline);
     }
   }
 
@@ -189,8 +277,6 @@
       rendered[seq] = true;
       var text = m.content || '';
       if (m.role === 'visitor') {
-        // Already shown locally when this browser sent it; match by text so a
-        // reload (empty localPending) still restores the visitor's own lines.
         var idx = -1;
         for (var j = 0; j < localPending.length; j++) {
           if (localPending[j].text === text) { idx = j; break; }
@@ -253,7 +339,7 @@
       .catch(function () { /* keep last known status; polling retries */ });
   }
 
-  function ask(text) {
+  function ask(text, sku) {
     text = String(text || '').trim();
     if (!text || busy) return;
 
@@ -262,17 +348,14 @@
     els.input.value = '';
     setBusy(true);
 
-    // Single endpoint for both modes: the server routes online messages to the
-    // human queue and offline messages to the AI assistant, always returning
-    // the authoritative transcript so rowids stay in sync.
     pendingWait = push('bot', online ? 'Sending…' : '…');
 
     fetch(LIVE_ENDPOINT, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
-        sessionId: getSessionId(), message: text, lang: 'en',
-        sku: currentSku(), pageUrl: location.href,
+        sessionId: getSessionId(), message: text, lang: LANG,
+        sku: sku || currentSku(), pageUrl: location.href,
         visitorId: sessionId, after: lastSeq
       })
     })
@@ -315,6 +398,96 @@
     try { localStorage.setItem(EXPAND_KEY, expanded ? '1' : '0'); } catch (e) {}
   }
 
+  function showPanel(v) {
+    if (open === v) return;
+    open = v;
+    els.panel.classList.toggle('on', open);
+    els.btn.innerHTML = open ? SVG_CLOSE : SVG_CHAT;
+    els.btn.appendChild(els.badge);
+    els.label.classList.toggle('off', open);
+    if (open) {
+      unread = 0;
+      els.badge.className = 'sl-asst-dot';
+      if (originalTitle) { document.title = originalTitle; originalTitle = ''; }
+      refreshPresence();
+      setTimeout(function () { els.input.focus(); }, 60);
+    }
+  }
+
+  function toggle() { showPanel(!open); }
+
+  function openChat(prefill) {
+    showPanel(true);
+    if (prefill) {
+      els.input.value = String(prefill).slice(0, 400);
+      setTimeout(function () { els.input.focus(); }, 80);
+    }
+  }
+
+  /** Auto-inject entry points shared by every page. */
+  function installEntries() {
+    // 1) Top bar: append "Live Chat" next to Email / WhatsApp
+    var topbar = document.querySelector('.topbar-inner');
+    if (topbar && !topbar.querySelector('.sl-entry-top')) {
+      var topBtn = el('button', 'sl-entry sl-entry-top');
+      topBtn.type = 'button';
+      topBtn.innerHTML = SVG_CHAT;
+      topBtn.appendChild(el('span', 'sl-entry-led'));
+      topBtn.appendChild(el('span', null, T.chat));
+      topbar.appendChild(topBtn);
+      entryLeds.push(topBtn.querySelector('.sl-entry-led'));
+    }
+
+    // 2) Header: "Live Chat" button next to "Get a Quote"
+    var headerRight = document.querySelector('.header-right');
+    if (headerRight && !headerRight.querySelector('.sl-entry-header')) {
+      var headerBtn = el('button', 'sl-entry sl-entry-header');
+      headerBtn.type = 'button';
+      headerBtn.innerHTML = SVG_CHAT;
+      headerBtn.appendChild(el('span', 'sl-entry-led'));
+      headerBtn.appendChild(el('span', null, T.chat));
+      var quote = headerRight.querySelector('.btn-primary');
+      if (quote && quote.parentNode) quote.parentNode.insertBefore(headerBtn, quote);
+      else headerRight.appendChild(headerBtn);
+      entryLeds.push(headerBtn.querySelector('.sl-entry-led'));
+    }
+
+    // 3) Mobile sticky bar: Chat / WhatsApp / Quote
+    if (!document.querySelector('.sl-mobar')) {
+      var waHref = DEFAULT_WA;
+      var waA = document.querySelector('[data-set="whatsapp"]');
+      if (waA && waA.getAttribute('href')) waHref = waA.getAttribute('href');
+      var quoteHref = (headerRight && headerRight.querySelector('.btn-primary'))
+        ? headerRight.querySelector('.btn-primary').getAttribute('href')
+        : (LANG === 'de' ? 'de/rfq.html' : (LANG === 'es' ? 'es/rfq.html' : 'rfq.html'));
+
+      var bar = el('div', 'sl-mobar on');
+      var bChat = el('button', 'sl-mobar-chat');
+      bChat.type = 'button';
+      bChat.innerHTML = SVG_CHAT + '<span>' + T.chat + '</span>';
+      var bWa = el('a', 'sl-mobar-wa');
+      bWa.href = waHref;
+      bWa.target = '_blank';
+      bWa.rel = 'noopener noreferrer';
+      bWa.innerHTML = SVG_WA + '<span>' + T.whatsapp + '</span>';
+      var bQuote = el('a', 'sl-mobar-quote');
+      bQuote.href = quoteHref || 'rfq.html';
+      bQuote.textContent = T.quote;
+      bar.appendChild(bChat);
+      bar.appendChild(bWa);
+      bar.appendChild(bQuote);
+      document.body.appendChild(bar);
+    }
+
+    // 4) Explicit [data-chat-open] elements on high-intent pages
+    document.addEventListener('click', function (e) {
+      var trigger = e.target && e.target.closest ? e.target.closest('[data-chat-open]') : null;
+      if (!trigger) return;
+      e.preventDefault();
+      openChat(trigger.getAttribute('data-chat-prefill') || '');
+    }, false);
+  }
+
   function build() {
     css();
     getSessionId();
@@ -327,7 +500,7 @@
     var head = el('div', 'sl-asst-head');
 
     var title = el('div');
-    title.appendChild(document.createTextNode('RiGeBa Lighting'));
+    title.appendChild(document.createTextNode(T.head));
     var statusLine = el('span', 'sl-asst-status');
     var led = el('i', 'sl-asst-led');
     var statusText = el('span', null, 'Checking availability…');
@@ -358,7 +531,7 @@
     var foot = el('div', 'sl-asst-foot');
     var input = el('input');
     input.type = 'text';
-    input.placeholder = 'Ask about MOQ, lead time, specs…';
+    input.placeholder = T.offlinePlaceholder;
     input.setAttribute('aria-label', 'Your question');
     var send = el('button', 'sl-send', 'Send');
     send.type = 'button';
@@ -371,20 +544,27 @@
     panel.appendChild(quick);
     panel.appendChild(foot);
 
-    var btn = el('button', 'sl-asst-btn', '💬');
+    var btn = el('button', 'sl-asst-btn', '');
     btn.type = 'button';
+    btn.innerHTML = SVG_CHAT;
     btn.setAttribute('aria-label', 'Chat with sales');
     btn.onclick = toggle;
     var badge = el('span', 'sl-asst-dot', 'New message');
     btn.appendChild(badge);
+    var label = el('button', 'sl-asst-label');
+    label.type = 'button';
+    label.innerHTML = '<i class="sl-entry-led"></i><span>' + T.label + '</span>';
+    label.onclick = function () { openChat(); };
+    entryLeds.push(label.querySelector('.sl-entry-led'));
 
+    root.appendChild(label);
     root.appendChild(panel);
     root.appendChild(btn);
     document.body.appendChild(root);
 
     els = {
       panel: panel, body: body, input: input, send: send, btn: btn,
-      led: led, statusText: statusText, badge: badge, expand: expand
+      label: label, led: led, statusText: statusText, badge: badge, expand: expand
     };
     expanded = rememberedExpand;
 
@@ -400,23 +580,16 @@
       if (e.key === 'Enter') { e.preventDefault(); ask(input.value); }
     };
 
+    installEntries();
     startPolling();
     refreshPresence();
   }
 
-  function toggle() {
-    open = !open;
-    els.panel.classList.toggle('on', open);
-    els.btn.textContent = open ? '×' : '💬';
-    els.btn.appendChild(els.badge);
-    if (open) {
-      unread = 0;
-      els.badge.className = 'sl-asst-dot';
-      if (originalTitle) { document.title = originalTitle; originalTitle = ''; }
-      refreshPresence();
-      setTimeout(function () { els.input.focus(); }, 60);
-    }
-  }
+  window.RiGeBaChat = {
+    open: openChat,
+    ask: ask,
+    getStatus: function () { return { online: online, handledBy: handledBy, sessionId: sessionId }; }
+  };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', build);
