@@ -156,6 +156,7 @@
               <button data-step="1">+</button>
             </div>
             <a href="rfq.html" id="rfqLink" class="btn btn-primary btn-lg" style="flex:1;">Request Quote</a>
+            <button type="button" class="btn btn-ghost" data-chat-open id="chatModelBtn">Ask about this model</button>
           </div>
           <p style="margin-top:14px; font-size:0.85rem; color:var(--text-3);" id="productLeadInfo">
             Lead time: on request · OEM logo from TBD units · on request warranty
@@ -327,7 +328,7 @@
 <script src="assets/js/products.js?v=11"></script>
 <script src="assets/js/main.js?v=9"></script>
 <script src="assets/js/inquiry.js?v=14"></script>
-<script src="assets/js/assistant.js?v=13"></script>
+<script src="assets/js/assistant.js?v=14"></script>
 <script>
   // 详情页动态加载
   (async () => {
@@ -421,6 +422,8 @@
       `/ unit (${p.incoterm || 'FOB Shenzhen'}, MOQ ${p.moq || 1})`;
     document.getElementById('qtyInput').value = p.moq || 1;
     document.getElementById('rfqLink').href = `rfq.html?product=${p.id}&qty=${p.moq}`;
+    var chatModelBtn = document.getElementById('chatModelBtn');
+    if (chatModelBtn) chatModelBtn.setAttribute('data-chat-prefill', 'Hi, I would like to ask about ' + p.model + ' (' + p.name + ').');
 
     document.getElementById('productLeadInfo').textContent =
       `Lead time: ${p.leadTime || 'on request'} · OEM logo from ${p.oemFrom || 'TBD'} units · ${p.warranty || 'on request'} warranty`;
