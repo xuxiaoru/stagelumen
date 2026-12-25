@@ -164,7 +164,6 @@
       note(online
         ? 'Our sales team is now online — your messages go straight to them.'
         : 'Our sales team is offline for now. The AI assistant will help, or email ' + SALES_EMAIL + '.');
-      if (online) startPolling();
     }
   }
 
@@ -208,7 +207,6 @@
         if (!d) return;
         setStatus(d.online, d.handledBy);
         renderIncoming(d.messages);
-        if (!d.online) stopPolling();
       })
       .catch(function () { /* transient network error: next tick retries */ });
   }
@@ -216,12 +214,6 @@
   function startPolling() {
     if (pollTimer) return;
     pollTimer = setInterval(poll, POLL_MS);
-  }
-
-  function stopPolling() {
-    if (!pollTimer) return;
-    clearInterval(pollTimer);
-    pollTimer = null;
   }
 
   function refreshPresence() {
@@ -233,7 +225,7 @@
         if (!d) return;
         setStatus(d.online, d.handledBy);
         if (d.messages) renderIncoming(d.messages);
-        if (d.online) startPolling(); else stopPolling();
+        startPolling();
       })
       .catch(function () { /* keep last known status */ });
   }
@@ -375,6 +367,7 @@
     };
 
     push('bot', 'Welcome to RiGeBa Lighting. Ask about products, MOQ, lead time or certifications.');
+    startPolling();
     refreshPresence();
   }
 
