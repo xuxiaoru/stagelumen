@@ -408,3 +408,55 @@ export async function purgeChatSessions(env, days) {
   await run(env, 'DELETE FROM chat_sessions WHERE created_at < ?', [cutoff]);
   return n;
 }
+
+// ------------------------------------------------------------ live presence
+// A heartbeat older than 3 minutes is treated as offline: a browser tab can
+// be killed without ever firing the console's clean "go offline" request.
+export const PRESENCE_TTL_MS = 3 * 60 * 1000;
+
+export async function getPresence(env) {
+  const empty = { online: false, handledBy: '', updatedAt: '' };
+  if (!hasDb(env)) return empty;
+  const row = await one(env, "SELECT * FROM chat_presence WHERE id = 'default'");
+  if (!row || !row.online || row.manual_offline) return empty;
+  const ts = Date.parse(String(row.updated_at || '').replace(' ', 'T') + 'Z');
+  if (!Number.isFinite(ts) || Date.now() - ts > PRESENCE_TTL_MS) {
+    return Object.assign({}, empty, { updatedAt: row.updated_at || '' });
+  }
+  return { online: true, handledBy: row.handled_by || '', updatedAt: row.updated_at || '' };
+}
+
+export async function setPresence(env, { online, handledBy = '', manualOffline = null }) {
+  if (!hasDb(env)) return false;
+  const cur = await one(env, "SELECT manual_offline FROM chat_presence WHERE id = 'default'");
+  const manual = manualOffline !== null && manualOffline !== undefined
+    ? (manualOffline ? 1 : 0)
+    : (cur ? Number(cur.manual_offline || 0) : 0);
+  const on = manual ? 0 : (online ? 1 : 0);
+  return run(
+    env,
+    `INSERT INTO chat_presence (id, online, handled_by, manual_offline, updated_at)
+     VALUES ('default', ?, ?, ?, ?)
+     ON CONFLICT(id) DO UPDATE SET online = excluded.online,
+       handled_by = excluded.handled_by, manual_offline = excluded.manual_offline,
+       updated_at = excluded.updated_at`,
+    [on, handledBy, manual, now()]
+  );
+}
+
+/**
+ * Incremental transcript read using the monotonic rowid as cursor. Timestamp
+ * comparisons can collapse or jump across D1 replicas, so polling clients
+ * pass the last seq they saw and only get genuinely new messages.
+ */
+export async function liveMessages(env, sessionId, afterSeq = 0, limit = 200) {
+  if (!hasDb(env)) return [];
+  const after = Math.max(0, parseInt(afterSeq, 10) || 0);
+  const cap = Math.min(Math.max(parseInt(limit, 10) || 200, 1), 300);
+  return all(
+    env,
+    'SELECT rowid AS seq, id, session_id, role, content, model, degraded, sources, created_at ' +
+    'FROM chat_messages WHERE session_id = ? AND rowid > ? ORDER BY rowid ASC LIMIT ' + cap,
+    [sessionId, after]
+  );
+}
