@@ -88,7 +88,7 @@
   <span class="spacer"></span>
   <span class="muted" style="font-size:12px">Your name</span>
   <input id="agentName" value="Vivian" style="width:120px" aria-label="Agent display name" />
-  <button id="btnToggle" class="on">Go online</button>
+  <button id="btnToggle" class="off">Switch to online</button>
   <button id="btnToken">Token</button>
 </header>
 
@@ -170,9 +170,9 @@
     online = !!(p && p.online);
     $('dot').className = 'dot ' + (online ? 'live' : 'off');
     $('presenceText').textContent = online
-      ? 'Live · visitors talk to ' + (p.handledBy || 'our sales team')
-      : 'Offline · visitors use the AI assistant';
-    $('btnToggle').textContent = online ? 'Go offline' : 'Go online';
+      ? 'Status: LIVE · visitors talk to ' + (p.handledBy || 'our sales team')
+      : 'Status: OFFLINE · visitors use the AI assistant';
+    $('btnToggle').textContent = online ? 'Switch to offline' : 'Switch to online';
     $('btnToggle').className = online ? 'on' : 'off';
   }
 
@@ -305,7 +305,8 @@
   }
 
   $('btnToggle').onclick = function(){
-    heartbeat({ online: !online, manual: true });
+    // Going online must pass manual:false to clear a manual-offline lock.
+    heartbeat({ online: !online, manual: !online ? false : true });
   };
   $('btnSend').onclick = send;
   $('reply').onkeydown = function(e){
@@ -335,6 +336,9 @@
 
   window.addEventListener('beforeunload', function(){
     if (online) heartbeat({ online:false, keepalive:true });
+  });
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden && online) heartbeat({ online:true, manual:false });
   });
 
   function start(){

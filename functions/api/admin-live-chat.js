@@ -43,7 +43,7 @@ async function get_(context) {
   if (sid) {
     const session = await getChatSession(env, sid);
     if (!session) return fail('Conversation not found', 404);
-    const messages = await liveMessages(env, sid, after || 0, 300);
+    const messages = await liveMessages(env, sid, after || 0, 500);
     return ok({ presence, session, messages });
   }
 
@@ -71,11 +71,13 @@ async function post_(context) {
 
   if (action === 'heartbeat') {
     const online = body.online === true || body.online === 1 || body.online === 'true';
-    // `manual` is tri-state: true = agent clicked Go Offline, false = agent
-    // clicked Go Online, omitted = routine heartbeat (must preserve the flag).
-    const manualOffline = body.manual === true || body.manual === 1 || body.manual === 'true'
-      ? 1
-      : (body.manual === false || body.manual === 0 || body.manual === 'false' ? 0 : null);
+    // Any online=true (Go Online click or heartbeat) proves the agent is
+    // present and always clears a previous manual-offline lock. Only an
+    // explicit offline + manual=true sets that lock; a bare offline beacon
+    // (tab unload) preserves it so a page refresh can reconnect cleanly.
+    const manualOffline = online
+      ? 0
+      : (body.manual === true || body.manual === 1 || body.manual === 'true' ? 1 : null);
     const handledBy = str(body.handledBy, 80) || 'RiGeBa sales';
     const written = await setPresence(env, { online, handledBy, manualOffline });
     if (!written) return fail('Presence update failed', 500);

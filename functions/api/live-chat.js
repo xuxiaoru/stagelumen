@@ -35,7 +35,7 @@ async function snapshot(env, request, sessionId, afterSeq) {
   const presence = await getPresence(env);
   const session = sessionId ? await getChatSession(env, sessionId) : null;
   const messages = sessionId
-    ? await liveMessages(env, sessionId, afterSeq || 0, 300)
+    ? await liveMessages(env, sessionId, afterSeq || 0, 500)
     : [];
   return {
     online: presence.online,

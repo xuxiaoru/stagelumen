@@ -410,9 +410,10 @@ export async function purgeChatSessions(env, days) {
 }
 
 // ------------------------------------------------------------ live presence
-// A heartbeat older than 3 minutes is treated as offline: a browser tab can
-// be killed without ever firing the console's clean "go offline" request.
-export const PRESENCE_TTL_MS = 3 * 60 * 1000;
+// A heartbeat older than 10 minutes is treated as offline: browsers throttle
+// timers in background tabs (often to 60s), so a shorter TTL made the agent
+// flip offline while the console was merely in a background tab.
+export const PRESENCE_TTL_MS = 10 * 60 * 1000;
 
 export async function getPresence(env) {
   const empty = { online: false, handledBy: '', updatedAt: '' };
@@ -452,11 +453,21 @@ export async function setPresence(env, { online, handledBy = '', manualOffline =
 export async function liveMessages(env, sessionId, afterSeq = 0, limit = 200) {
   if (!hasDb(env)) return [];
   const after = Math.max(0, parseInt(afterSeq, 10) || 0);
-  const cap = Math.min(Math.max(parseInt(limit, 10) || 200, 1), 300);
-  return all(
+  const cap = Math.min(Math.max(parseInt(limit, 10) || 200, 1), 500);
+  const fields = 'rowid AS seq, id, session_id, role, content, model, degraded, sources, created_at';
+  if (after > 0) {
+    return all(
+      env,
+      'SELECT ' + fields + ' FROM chat_messages WHERE session_id = ? AND rowid > ? ORDER BY rowid ASC LIMIT ' + cap,
+      [sessionId, after]
+    );
+  }
+  // Initial load must return the NEWEST messages in chronological order —
+  // without this, a long thread showed only its oldest rows.
+  const rows = await all(
     env,
-    'SELECT rowid AS seq, id, session_id, role, content, model, degraded, sources, created_at ' +
-    'FROM chat_messages WHERE session_id = ? AND rowid > ? ORDER BY rowid ASC LIMIT ' + cap,
-    [sessionId, after]
+    'SELECT ' + fields + ' FROM chat_messages WHERE session_id = ? ORDER BY rowid DESC LIMIT ' + cap,
+    [sessionId]
   );
+  return rows.reverse();
 }
