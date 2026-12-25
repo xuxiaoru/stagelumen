@@ -91,7 +91,7 @@ const STATEMENTS = [
   `CREATE TABLE IF NOT EXISTS chat_messages (
      id TEXT PRIMARY KEY,
      session_id TEXT,
-     role TEXT,                       -- 'visitor' | 'assistant'
+     role TEXT,                       -- 'visitor' | 'assistant' | 'human'
      content TEXT,
      model TEXT,
      degraded INTEGER DEFAULT 0,
@@ -103,6 +103,18 @@ const STATEMENTS = [
   `CREATE INDEX IF NOT EXISTS idx_chat_stage   ON chat_sessions(stage)`,
   `CREATE INDEX IF NOT EXISTS idx_chat_msg_sid ON chat_messages(session_id)`,
   `CREATE INDEX IF NOT EXISTS idx_chat_msg_ts  ON chat_messages(created_at)`,
+
+  // ---- live agent presence (human-first live chat) ---------------------
+  // Single row drives the "Live / Offline" badge on every page. The agent
+  // console sends a heartbeat every 30s; a heartbeat older than 3 minutes is
+  // treated as offline even if the tab was closed without a clean logout.
+  `CREATE TABLE IF NOT EXISTS chat_presence (
+     id TEXT PRIMARY KEY,
+     online INTEGER DEFAULT 0,
+     handled_by TEXT,
+     manual_offline INTEGER DEFAULT 0,
+     updated_at TEXT
+   )`,
 ];
 
 /**
