@@ -1,9 +1,9 @@
 {
   "meta": {
-    "updated": "2026-12-01",
+    "updated": "2026-12-26",
     "total": 812,
     "note": "812 SKU. Moving Heads, Audience Blinder, LED Strobe, LED Profile Spot, Pixel & Effects, Lasers, Controllers, LED PAR / Wall Washer & City Color, Stage Effect Machines, Kinetic, Gobo & Logo Projectors, Dance Floors, Wireless Battery LED Light, Follow Spot, LED DJ Booth & DJ Table, Light Hook & Clamp and Truss Lift ranges carry real factory data. Prices EXW USD as quoted.",
-    "lastUpdated": "2026-12-01"
+    "lastUpdated": "2026-12-26"
   },
   "categories": {
     "moving": {
@@ -21180,10 +21180,9 @@
       "phase": "Launch",
       "hero": false,
       "oem": true,
-      "image": "assets/images/products/rg-pds56s125ia-v0.jpg",
+      "image": "assets/images/products/hd/rg-pds56s125ia-v0.jpg",
       "images": [
-        "assets/images/products/rg-pds56s125ia-v0.jpg",
-        "assets/images/products/rg-pds56s125ia-v0-2.jpg"
+        "assets/images/products/hd/rg-pds56s125ia-v0.jpg"
       ],
       "imageCredit": "RIGE Lighting",
       "priceSource": "factory-exw",
@@ -21192,7 +21191,10 @@
       "incoterm": "EXW",
       "moq": 1,
       "sourceRow": 2,
-      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx"
+      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx",
+      "video": "assets/videos/rg-pds56s125ia-v0.mp4",
+      "manual": "assets/manuals/rg-pds56s125ia-v0-user-manual.pdf",
+      "manualLabel": "User Manual (PDF)"
     },
     {
       "id": "rg-pds28s100ia-v25",
@@ -21283,10 +21285,9 @@
       "phase": "Launch",
       "hero": false,
       "oem": true,
-      "image": "assets/images/products/rg-pds28s100ia-v25.jpg",
+      "image": "assets/images/products/hd/rg-pds28s100ia-v25.jpg",
       "images": [
-        "assets/images/products/rg-pds28s100ia-v25.jpg",
-        "assets/images/products/rg-pds28s100ia-v25-2.jpg"
+        "assets/images/products/hd/rg-pds28s100ia-v25.jpg"
       ],
       "imageCredit": "RIGE Lighting",
       "priceSource": "factory-exw",
@@ -21295,7 +21296,8 @@
       "incoterm": "EXW",
       "moq": 50,
       "sourceRow": 3,
-      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx"
+      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx",
+      "video": "assets/videos/rg-pds28s100ia-v25.mp4"
     },
     {
       "id": "rg-pds28s100ia-v65",
@@ -21382,10 +21384,9 @@
       "phase": "Launch",
       "hero": false,
       "oem": true,
-      "image": "assets/images/products/rg-pds28s100ia-v65.jpg",
+      "image": "assets/images/products/hd/rg-pds28s100ia-v65.jpg",
       "images": [
-        "assets/images/products/rg-pds28s100ia-v65.jpg",
-        "assets/images/products/rg-pds28s100ia-v65-2.jpg"
+        "assets/images/products/hd/rg-pds28s100ia-v65.jpg"
       ],
       "imageCredit": "RIGE Lighting",
       "priceSource": "factory-exw",
@@ -21394,7 +21395,8 @@
       "incoterm": "EXW",
       "moq": 50,
       "sourceRow": 4,
-      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx"
+      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx",
+      "video": "assets/videos/rg-pds28s100ia-v65.mp4"
     },
     {
       "id": "rg-pds28s100ib-v25",
@@ -21604,10 +21606,11 @@
       "phase": "Launch",
       "hero": false,
       "oem": true,
-      "image": "assets/images/products/rg-ddf33s10-v10.jpg",
+      "image": "assets/images/products/hd/rg-ddf33s10-v10.jpg",
       "images": [
-        "assets/images/products/rg-ddf33s10-v10.jpg",
-        "assets/images/products/rg-ddf33s10-v10-2.jpg"
+        "assets/images/products/hd/rg-ddf33s10-v10.jpg",
+        "assets/images/products/hd/rg-ddf33s10-v10-2.jpg",
+        "assets/images/products/hd/rg-ddf33s10-v10-3.jpg"
       ],
       "imageCredit": "RIGE Lighting",
       "priceSource": "factory-exw",
@@ -21616,7 +21619,8 @@
       "incoterm": "EXW",
       "moq": 100,
       "sourceRow": 6,
-      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx"
+      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx",
+      "video": "assets/videos/rg-ddf33s10-v10.mp4"
     },
     {
       "id": "rg-pds28s10ia-v25",
@@ -21711,11 +21715,9 @@
       "phase": "Launch",
       "hero": false,
       "oem": true,
-      "image": "assets/images/products/rg-pds28s10ia-v25.jpg",
+      "image": "assets/images/products/hd/rg-pds28s10ia-v25.jpg",
       "images": [
-        "assets/images/products/rg-pds28s10ia-v25.jpg",
-        "assets/images/products/rg-pds28s10ia-v25-2.jpg",
-        "assets/images/products/rg-pds28s10ia-v25-3.jpg"
+        "assets/images/products/hd/rg-pds28s10ia-v25.jpg"
       ],
       "imageCredit": "RIGE Lighting",
       "priceSource": "factory-exw",
@@ -21724,7 +21726,8 @@
       "incoterm": "EXW",
       "moq": 30,
       "sourceRow": 7,
-      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx"
+      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx",
+      "video": "assets/videos/rg-pds28s10ia-v25.mp4"
     },
     {
       "id": "rg-w10ia3-ke18",
@@ -21926,9 +21929,11 @@
       "phase": "Launch",
       "hero": false,
       "oem": true,
-      "image": "assets/images/products/rg-el004fl-4e48.jpg",
+      "image": "assets/images/products/hd/rg-el004fl-4e48.jpg",
       "images": [
-        "assets/images/products/rg-el004fl-4e48.jpg"
+        "assets/images/products/hd/rg-el004fl-4e48.jpg",
+        "assets/images/products/hd/rg-el004fl-4e48-2.jpg",
+        "assets/images/products/hd/rg-el004fl-4e48-3.jpg"
       ],
       "imageCredit": "RIGE Lighting",
       "priceSource": "factory-exw",
@@ -21937,7 +21942,10 @@
       "incoterm": "EXW",
       "moq": 50,
       "sourceRow": 9,
-      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx"
+      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx",
+      "video": "assets/videos/rg-el004fl-4e48.mp4",
+      "manual": "assets/manuals/rg-el004fl-4e48-user-manual.pdf",
+      "manualLabel": "User Manual (PDF)"
     },
     {
       "id": "rg-el004fl-4e73",
@@ -22248,9 +22256,9 @@
       "phase": "Launch",
       "hero": false,
       "oem": true,
-      "image": "assets/images/products/rg-el0003fl-73d.jpg",
+      "image": "assets/images/products/hd/rg-el0003fl-73d.jpg",
       "images": [
-        "assets/images/products/rg-el0003fl-73d.jpg"
+        "assets/images/products/hd/rg-el0003fl-73d.jpg"
       ],
       "imageCredit": "RIGE Lighting",
       "priceSource": "factory-exw",
@@ -22259,7 +22267,10 @@
       "incoterm": "EXW",
       "moq": 50,
       "sourceRow": 12,
-      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx"
+      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx",
+      "video": "assets/videos/rg-el0003fl-73d.mp4",
+      "manual": "assets/manuals/rg-el0003fl-73d-user-manual.pdf",
+      "manualLabel": "User Manual (PDF)"
     },
     {
       "id": "rg-el0004fl-93d",
@@ -22575,10 +22586,9 @@
       "phase": "Launch",
       "hero": false,
       "oem": true,
-      "image": "assets/images/products/rg-el2861fl-3e249.jpg",
+      "image": "assets/images/products/hd/rg-el2861fl-3e249.jpg",
       "images": [
-        "assets/images/products/rg-el2861fl-3e249.jpg",
-        "assets/images/products/rg-el2861fl-3e249-2.jpg"
+        "assets/images/products/hd/rg-el2861fl-3e249.jpg"
       ],
       "imageCredit": "RIGE Lighting",
       "priceSource": "factory-exw",
@@ -22587,7 +22597,10 @@
       "incoterm": "EXW",
       "moq": 50,
       "sourceRow": 15,
-      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx"
+      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx",
+      "video": "assets/videos/rg-el2861fl-3e249.mp4",
+      "manual": "assets/manuals/rg-el2861fl-3e249-user-manual.pdf",
+      "manualLabel": "User Manual (PDF)"
     },
     {
       "id": "rg-el4361fl-3e249",
@@ -23206,10 +23219,9 @@
       "phase": "Launch",
       "hero": false,
       "oem": true,
-      "image": "assets/images/products/rg-el001fl-1e42.jpg",
+      "image": "assets/images/products/hd/rg-el001fl-1e42.jpg",
       "images": [
-        "assets/images/products/rg-el001fl-1e42.jpg",
-        "assets/images/products/rg-el001fl-1e42-2.jpg"
+        "assets/images/products/hd/rg-el001fl-1e42.jpg"
       ],
       "imageCredit": "RIGE Lighting",
       "priceSource": "factory-exw",
@@ -23218,7 +23230,8 @@
       "incoterm": "EXW",
       "moq": 100,
       "sourceRow": 21,
-      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx"
+      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx",
+      "video": "assets/videos/rg-el001fl-1e42.mp4"
     },
     {
       "id": "rg-el004fl-3e180",
@@ -23309,9 +23322,9 @@
       "phase": "Launch",
       "hero": false,
       "oem": true,
-      "image": "assets/images/products/rg-el004fl-3e180.jpg",
+      "image": "assets/images/products/hd/rg-el004fl-3e180.jpg",
       "images": [
-        "assets/images/products/rg-el004fl-3e180.jpg"
+        "assets/images/products/hd/rg-el004fl-3e180.jpg"
       ],
       "imageCredit": "RIGE Lighting",
       "priceSource": "factory-exw",
@@ -23320,7 +23333,10 @@
       "incoterm": "EXW",
       "moq": 1,
       "sourceRow": 22,
-      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx"
+      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx",
+      "video": "assets/videos/rg-el004fl-3e180.mp4",
+      "manual": "assets/manuals/rg-el004fl-3e180-user-manual.pdf",
+      "manualLabel": "User Manual (PDF)"
     },
     {
       "id": "rg-el004fl-4e240",
@@ -24036,10 +24052,10 @@
       "phase": "Launch",
       "hero": false,
       "oem": true,
-      "image": "assets/images/products/rg-el009fl-9e42.jpg",
+      "image": "assets/images/products/hd/rg-el009fl-9e42.jpg",
       "images": [
-        "assets/images/products/rg-el009fl-9e42.jpg",
-        "assets/images/products/rg-el009fl-9e42-2.jpg"
+        "assets/images/products/hd/rg-el009fl-9e42.jpg",
+        "assets/images/products/hd/rg-el009fl-9e42-2.jpg"
       ],
       "imageCredit": "RIGE Lighting",
       "priceSource": "factory-exw",
@@ -24048,7 +24064,10 @@
       "incoterm": "EXW",
       "moq": 1,
       "sourceRow": 30,
-      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx"
+      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx",
+      "video": "assets/videos/rg-el009fl-9e42.mp4",
+      "manual": "assets/manuals/rg-el009fl-9e42-user-manual.pdf",
+      "manualLabel": "User Manual (PDF)"
     },
     {
       "id": "rg-ddf56s250-v32",
@@ -24492,10 +24511,10 @@
       "phase": "Launch",
       "hero": false,
       "oem": true,
-      "image": "assets/images/products/rg-el0001fl-3e106.jpg",
+      "image": "assets/images/products/hd/rg-el0001fl-3e106.jpg",
       "images": [
-        "assets/images/products/rg-el0001fl-3e106.jpg",
-        "assets/images/products/rg-el0001fl-3e106-2.jpg"
+        "assets/images/products/hd/rg-el0001fl-3e106.jpg",
+        "assets/images/products/hd/rg-el0001fl-3e106-2.jpg"
       ],
       "imageCredit": "RIGE Lighting",
       "priceSource": "factory-exw",
@@ -24504,7 +24523,10 @@
       "incoterm": "EXW",
       "moq": 30,
       "sourceRow": 36,
-      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx"
+      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx",
+      "video": "assets/videos/rg-el0001fl-3e106.mp4",
+      "manual": "assets/manuals/rg-el0001fl-3e106-user-manual.pdf",
+      "manualLabel": "User Manual (PDF)"
     },
     {
       "id": "rg-el004fl-3e6",
@@ -24585,10 +24607,11 @@
       "phase": "Launch",
       "hero": false,
       "oem": true,
-      "image": "assets/images/products/rg-el004fl-3e6.jpg",
+      "image": "assets/images/products/hd/rg-el004fl-3e6.jpg",
       "images": [
-        "assets/images/products/rg-el004fl-3e6.jpg",
-        "assets/images/products/rg-el004fl-3e6-2.jpg"
+        "assets/images/products/hd/rg-el004fl-3e6.jpg",
+        "assets/images/products/hd/rg-el004fl-3e6-2.jpg",
+        "assets/images/products/hd/rg-el004fl-3e6-3.jpg"
       ],
       "imageCredit": "RIGE Lighting",
       "priceSource": "factory-exw",
@@ -24892,10 +24915,9 @@
       "phase": "Launch",
       "hero": false,
       "oem": true,
-      "image": "assets/images/products/rg-el501fl-3e844.jpg",
+      "image": "assets/images/products/hd/rg-el501fl-3e844.jpg",
       "images": [
-        "assets/images/products/rg-el501fl-3e844.jpg",
-        "assets/images/products/rg-el501fl-3e844-2.jpg"
+        "assets/images/products/hd/rg-el501fl-3e844.jpg"
       ],
       "imageCredit": "RIGE Lighting",
       "priceSource": "factory-exw",
@@ -24904,7 +24926,8 @@
       "incoterm": "EXW",
       "moq": 30,
       "sourceRow": 40,
-      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx"
+      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx",
+      "video": "assets/videos/rg-el501fl-3e844.mp4"
     },
     {
       "id": "rg-el0001fl-3e844",
@@ -25246,10 +25269,9 @@
       "phase": "Launch",
       "hero": false,
       "oem": true,
-      "image": "assets/images/products/rg-el0001fl-3e260.jpg",
+      "image": "assets/images/products/hd/rg-el0001fl-3e260.jpg",
       "images": [
-        "assets/images/products/rg-el0001fl-3e260.jpg",
-        "assets/images/products/rg-el0001fl-3e260-2.jpg"
+        "assets/images/products/hd/rg-el0001fl-3e260.jpg"
       ],
       "imageCredit": "RIGE Lighting",
       "priceSource": "factory-exw",
@@ -25258,7 +25280,8 @@
       "incoterm": "EXW",
       "moq": 30,
       "sourceRow": 43,
-      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx"
+      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx",
+      "video": "assets/videos/rg-el0001fl-3e260.mp4"
     },
     {
       "id": "rg-el0001fl-3e504",
@@ -25361,10 +25384,10 @@
       "phase": "Launch",
       "hero": false,
       "oem": true,
-      "image": "assets/images/products/rg-el0001fl-3e504.jpg",
+      "image": "assets/images/products/hd/rg-el0001fl-3e504.jpg",
       "images": [
-        "assets/images/products/rg-el0001fl-3e504.jpg",
-        "assets/images/products/rg-el0001fl-3e504-2.jpg"
+        "assets/images/products/hd/rg-el0001fl-3e504.jpg",
+        "assets/images/products/hd/rg-el0001fl-3e504-2.jpg"
       ],
       "imageCredit": "RIGE Lighting",
       "priceSource": "factory-exw",
@@ -25373,7 +25396,10 @@
       "incoterm": "EXW",
       "moq": 1,
       "sourceRow": 44,
-      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx"
+      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx",
+      "video": "assets/videos/rg-el0001fl-3e504.mp4",
+      "manual": "assets/manuals/rg-el0001fl-3e504-user-manual.pdf",
+      "manualLabel": "User Manual (PDF)"
     },
     {
       "id": "rg-pds24s71ic-v0",
@@ -25679,11 +25705,11 @@
       "phase": "Launch",
       "hero": false,
       "oem": true,
-      "image": "assets/images/products/rg-pds20s50ic-v0.jpg",
+      "image": "assets/images/products/hd/rg-pds20s50ic-v0.jpg",
       "images": [
-        "assets/images/products/rg-pds20s50ic-v0.jpg",
-        "assets/images/products/rg-pds20s50ic-v0-2.jpg",
-        "assets/images/products/rg-pds20s50ic-v0-3.jpg"
+        "assets/images/products/hd/rg-pds20s50ic-v0.jpg",
+        "assets/images/products/hd/rg-pds20s50ic-v0-2.jpg",
+        "assets/images/products/hd/rg-pds20s50ic-v0-3.jpg"
       ],
       "imageCredit": "RIGE Lighting",
       "priceSource": "factory-exw",
@@ -25692,7 +25718,10 @@
       "incoterm": "EXW",
       "moq": 1,
       "sourceRow": 48,
-      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx"
+      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx",
+      "video": "assets/videos/rg-pds20s50ic-v0.mp4",
+      "manual": "assets/manuals/rg-pds20s50ic-v0-user-manual.pdf",
+      "manualLabel": "User Manual (PDF)"
     },
     {
       "id": "rg-pds30s151ia-v0",
@@ -25759,9 +25788,10 @@
       "phase": "Launch",
       "hero": false,
       "oem": true,
-      "image": "assets/images/products/rg-pds30s151ia-v0.jpg",
+      "image": "assets/images/products/hd/rg-pds30s151ia-v0.jpg",
       "images": [
-        "assets/images/products/rg-pds30s151ia-v0.jpg"
+        "assets/images/products/hd/rg-pds30s151ia-v0.jpg",
+        "assets/images/products/hd/rg-pds30s151ia-v0-2.jpg"
       ],
       "imageCredit": "RIGE Lighting",
       "priceSource": "factory-exw",
@@ -25770,7 +25800,10 @@
       "incoterm": "EXW",
       "moq": 1,
       "sourceRow": 49,
-      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx"
+      "sourceFile": "LED Curtain wall and ceiling decor   led Magic cube Pixel Display 魔方板-矩阵灯.xlsx",
+      "video": "assets/videos/rg-pds30s151ia-v0.mp4",
+      "manual": "assets/manuals/rg-pds30s151ia-v0-user-manual.pdf",
+      "manualLabel": "User Manual (PDF)"
     },
     {
       "id": "rg-brb4l1o2-f60",

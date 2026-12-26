@@ -175,6 +175,15 @@ def build_page(tpl, p):
         product_ld["category"] = cat_label.get(p["category"], p["category"])
     if imgs_abs:
         product_ld["image"] = imgs_abs
+    if p.get("video"):
+        product_ld["subjectOf"] = {
+            "@type": "VideoObject",
+            "name": name + " demonstration video",
+            "contentUrl": SITE + "/" + p["video"].lstrip("/"),
+            "thumbnailUrl": imgs_abs[0] if imgs_abs else None,
+        }
+        if not product_ld["subjectOf"]["thumbnailUrl"]:
+            del product_ld["subjectOf"]["thumbnailUrl"]
     if price > 0:
         product_ld["offers"] = {
             "@type": "Offer",
@@ -227,6 +236,30 @@ def build_page(tpl, p):
     note_txt = "/ unit (%s, MOQ %s)" % (p.get("incoterm") or "FOB Shenzhen", p.get("moq") or 1)
     lead_txt = "Lead time: %s \u00b7 OEM logo from %s units \u00b7 %s warranty" % (
         p.get("leadTime") or "on request", p.get("oemFrom") or "TBD", p.get("warranty") or "on request")
+    # SSR downloads: spec sheet + manual (when available) + any catalog downloads
+    dl_cards = (
+        '<a href="/assets/specs/%s.pdf" class="download-card" target="_blank" rel="noopener">\n'
+        '          <div class="download-icon">\U0001f4c4</div>\n'
+        '          <div class="download-info"><strong>Specification Sheet</strong><br/><small>PDF · %s</small></div>\n'
+        '        </a>' % (h(p["id"]), h(p.get("model") or p["id"]))
+    )
+    if p.get("manual"):
+        dl_cards += (
+            '\n        <a href="/%s" class="download-card" target="_blank" rel="noopener">\n'
+            '          <div class="download-icon">\U0001f4d8</div>\n'
+            '          <div class="download-info"><strong>%s</strong><br/><small>PDF · %s</small></div>\n'
+            '        </a>' % (h(p["manual"].lstrip("/")), h(p.get("manualLabel") or "User Manual"),
+                            h(p.get("model") or p["id"]))
+        )
+    for d in (p.get("downloads") or []):
+        lbl = str(d.get("label") or "Document")
+        dl_cards += (
+            '\n        <a href="assets/downloads/%s" class="download-card" target="_blank" rel="noopener">\n'
+            '          <div class="download-icon">\U0001f4c4</div>\n'
+            '          <div class="download-info"><strong>%s</strong><br/><small>%s</small></div>\n'
+            '        </a>' % (h(d.get("filename") or ""), h(lbl.split(" (")[0]),
+                            h(lbl.split("(")[1].replace(")", "") if "(" in lbl else "PDF"))
+        )
 
     src = tpl
     # ---------- 0) <base href="/">：页面在 /products/{cat}/ 深处，
@@ -295,6 +328,15 @@ def build_page(tpl, p):
         ('<img src="" alt="" id="galleryMainImg" class="gallery-main-img" />',
          '<img src="%s" alt="%s" id="galleryMainImg" class="gallery-main-img" />'
          % (h(imgs_abs[0]) if imgs_abs else "", h(name))),
+        ('<button type="button" class="pm-play-badge" id="pmPlayBadge" style="display:none"',
+         '<button type="button" class="pm-play-badge" id="pmPlayBadge" style="display:%s"'
+         % ("inline-block" if p.get("video") else "none")),
+        ('<button type="button" class="btn btn-ghost pm-video-btn" id="productVideoBtn" data-video="" style="display:none;width:100%;margin-top:14px;">',
+         '<button type="button" class="btn btn-ghost pm-video-btn" id="productVideoBtn" data-video="%s" style="display:%s;width:100%%;margin-top:14px;">'
+         % (h("/" + p["video"].lstrip("/")) if p.get("video") else "",
+            "inline-flex" if p.get("video") else "none")),
+        ('<div class="download-grid" id="downloadsGrid"></div>',
+         '<div class="download-grid" id="downloadsGrid">\n        %s\n      </div>' % dl_cards),
         ('<span id="productPrice">$—</span>', '<span id="productPrice">%s</span>' % h(price_txt)),
         ('<small id="productPriceNote">/ unit (FOB Shenzhen)</small>',
          '<small id="productPriceNote">%s</small>' % h(note_txt)),
