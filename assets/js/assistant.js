@@ -1,5 +1,5 @@
 /**
- * RiGeBa Lighting live chat + sales assistant widget (v17).
+ * RiGeBa Lighting live chat + sales assistant widget (v18).
  *
  * Human-first: on opening, the widget asks /api/live-chat whether a sales
  * agent has an active heartbeat in the console.
@@ -13,6 +13,10 @@
  * server's rowid sequence so a reload never loses the visitor's own lines
  * and nothing is duplicated.
  *
+ * v18 adds:
+ *   - category / subcategory cascading filters in the model picker
+ *   - fixes click-outside collapse while selecting models (capture-phase
+ *     source tracking, immune to list re-rendering detaching the target)
  * v17 adds:
  *   - selected model(s) travel with each message (visitor + agent console),
  *     with multi-select, replace/clear, and per-message product cards
@@ -65,6 +69,7 @@
       nowOffline: 'Our sales team is offline for now. The AI assistant will help, or email ' + SALES_EMAIL + '.',
       attach: 'Attach file / paste screenshot', product: 'Select model',
       searchModel: 'Search model or keyword…', noModel: 'No matching model found',
+      allCat: 'All categories', allSub: 'All subcategories', shown: '{n} models',
       uploadFail: 'Could not upload {name}.', maxFiles: 'Up to 5 files per message. Please email larger batches to ' + SALES_EMAIL + '.',
       badFile: 'Unsupported or too large: {name} (max 10 MB, PDF / image / CAD / Office).',
       quoteList: 'Ask about my quote list',
@@ -81,6 +86,7 @@
       nowOffline: 'Unser Vertriebsteam ist derzeit offline. Der KI-Assistent hilft, oder schreiben Sie an ' + SALES_EMAIL + '.',
       attach: 'Datei anhängen / Screenshot einfügen', product: 'Modell wählen',
       searchModel: 'Modell oder Stichwort suchen…', noModel: 'Kein passendes Modell gefunden',
+      allCat: 'Alle Kategorien', allSub: 'Alle Unterkategorien', shown: '{n} Modelle',
       uploadFail: '{name} konnte nicht hochgeladen werden.',
       maxFiles: 'Maximal 5 Dateien pro Nachricht. Größere Sendungen bitte an ' + SALES_EMAIL + '.',
       badFile: 'Nicht unterstützt oder zu groß: {name} (max. 10 MB, PDF / Bild / CAD / Office).',
@@ -98,6 +104,7 @@
       nowOffline: 'Nuestro equipo está desconectado. El asistente IA puede ayudar, o escriba a ' + SALES_EMAIL + '.',
       attach: 'Adjuntar archivo / pegar captura', product: 'Elegir modelo',
       searchModel: 'Buscar modelo o palabra clave…', noModel: 'No se encontró ningún modelo',
+      allCat: 'Todas las categorías', allSub: 'Todas las subcategorías', shown: '{n} modelos',
       uploadFail: 'No se pudo subir {name}.',
       maxFiles: 'Hasta 5 archivos por mensaje. Envíe lotes mayores a ' + SALES_EMAIL + '.',
       badFile: 'No admitido o demasiado grande: {name} (máx. 10 MB, PDF / imagen / CAD / Office).',
@@ -115,6 +122,7 @@
     nowOffline: 'Our sales team is offline for now. The AI assistant will help, or email ' + SALES_EMAIL + '.',
     attach: 'Attach file / paste screenshot', product: 'Select model',
     searchModel: 'Search model or keyword…', noModel: 'No matching model found',
+    allCat: 'All categories', allSub: 'All subcategories', shown: '{n} models',
     uploadFail: 'Could not upload {name}.', maxFiles: 'Up to 5 files per message. Please email larger batches to ' + SALES_EMAIL + '.',
     badFile: 'Unsupported or too large: {name} (max 10 MB, PDF / image / CAD / Office).',
     quoteList: 'Ask about my quote list',
@@ -159,6 +167,12 @@
   var pendingFiles = [];
   var pickerOpen = false;
   var pickerSelected = {};
+  var pickerCat = '';
+  var pickerSub = '';
+  // Click events whose capture phase saw an origin inside the widget. Bubble
+  // handlers (e.g. selecting a model) may detach e.target while re-rendering,
+  // so closest() on the bubble-phase target cannot be trusted alone.
+  var insideClicks = typeof WeakSet === 'function' ? new WeakSet() : null;
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -365,6 +379,11 @@
       '.sl-picker-head input{flex:1;min-width:0;border:1px solid #ddd;border-radius:6px;padding:6px 8px;font:inherit;font-size:12px}',
       '.sl-picker-head button{border:1px solid #ddd;background:#fff;border-radius:6px;cursor:pointer;font-size:12px;padding:5px 8px;white-space:nowrap}',
       '.sl-picker-head .sl-picker-done{background:#ff6b00;border-color:#ff6b00;color:#fff;font-weight:600}',
+      '.sl-picker-filters{display:flex;align-items:center;gap:6px;padding:7px 10px;border-bottom:1px solid #eee;background:#fafafa;flex:none}',
+      '.sl-picker-filters select{flex:1;min-width:0;max-width:46%;border:1px solid #ddd;border-radius:6px;',
+      'padding:5px 6px;font:inherit;font-size:11px;background:#fff;color:#333;cursor:pointer}',
+      '.sl-picker-filters select:focus{outline:none;border-color:#ff6b00}',
+      '.sl-picker-count{font-size:10px;color:#888;white-space:nowrap;flex:none;font-variant-numeric:tabular-nums}',
       '.sl-picker-list{overflow-y:auto;flex:1;min-height:0}',
       '.sl-pitem{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid #f0f0f0;cursor:pointer}',
       '.sl-pitem:hover,.sl-pitem.sel{background:#fff7f0}',
@@ -372,6 +391,7 @@
       '.sl-pitem .pm{flex:1;min-width:0}',
       '.sl-pitem .pm b{display:block;font-size:11px;color:#ff6b00}',
       '.sl-pitem .pm span{display:block;font-size:12px;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.sl-pitem .pm i{display:block;font-size:10px;color:#999;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.sl-pitem .pp{font-size:11px;color:#888;flex:none}',
       '.sl-pick-mark{width:20px;height:20px;border-radius:50%;border:1px solid #ddd;color:#999;',
       'display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}',
@@ -633,6 +653,7 @@
       .then(function (d) {
         window.__SL_CHAT_CATALOG__ = (d && d.products) || [];
         if (d && d.categories) window.__SL_CHAT_CATEGORIES__ = d.categories;
+        if (d && d.subcategories) window.__SL_CHAT_SUBCATEGORIES__ = d.subcategories;
         return window.__SL_CHAT_CATALOG__;
       })
       .catch(function () { return window.__SL_CHAT_CATALOG__ || []; });
@@ -792,6 +813,67 @@
     els.pickerDone.textContent = T.done + (n ? ' (' + n + ')' : '');
   }
 
+  function catLabel(key) {
+    var c = (window.__SL_CHAT_CATEGORIES__ || {})[key];
+    return (c && c.label) ? c.label : key;
+  }
+
+  /** Flattened subcategory options {id,label,category}, optionally for one category. */
+  function subOptionsFor(cat) {
+    var subs = window.__SL_CHAT_SUBCATEGORIES__ || {};
+    if (cat) return subs[cat] || [];
+    var seen = {}, out = [];
+    for (var k in subs) {
+      if (!Object.prototype.hasOwnProperty.call(subs, k)) continue;
+      (subs[k] || []).forEach(function (s) {
+        if (!s || !s.id || seen[s.id]) return;
+        seen[s.id] = true;
+        out.push({ id: s.id, label: s.label || s.id, category: k });
+      });
+    }
+    return out;
+  }
+
+  function fillSelect(sel, items, value, allLabel) {
+    sel.innerHTML = '';
+    var all = el('option', null, allLabel);
+    all.value = '';
+    sel.appendChild(all);
+    var found = false;
+    items.forEach(function (it) {
+      var o = el('option', null, it.label);
+      o.value = it.id;
+      if (it.id === value) found = true;
+      sel.appendChild(o);
+    });
+    sel.value = found ? value : '';
+    return found ? value : '';
+  }
+
+  function populatePickerFilters() {
+    var list = window.__SL_CHAT_CATALOG__ || [];
+    var catOrder = Object.keys(window.__SL_CHAT_CATEGORIES__ || {});
+    var counts = {};
+    list.forEach(function (p) {
+      if (p.category) counts[p.category] = (counts[p.category] || 0) + 1;
+    });
+    var cats = catOrder.filter(function (k) { return counts[k]; });
+    Object.keys(counts).forEach(function (k) {
+      if (cats.indexOf(k) === -1) cats.push(k);
+    });
+    pickerCat = fillSelect(els.pickerCatSel, cats.map(function (k) {
+      return { id: k, label: catLabel(k) + ' (' + counts[k] + ')' };
+    }), pickerCat, T.allCat + ' (' + list.length + ')');
+
+    var subs = subOptionsFor(pickerCat);
+    pickerSub = fillSelect(els.pickerSubSel, subs.map(function (s) {
+      return {
+        id: s.id,
+        label: s.label + (pickerCat ? '' : ' · ' + catLabel(s.category))
+      };
+    }), pickerSub, T.allSub);
+  }
+
   function showPicker(v) {
     pickerOpen = !!v;
     els.picker.classList.toggle('on', pickerOpen);
@@ -800,10 +882,17 @@
     if (!pickerOpen) return;
     pickerSelected = {};
     activeProducts.forEach(function (p) { pickerSelected[p.model || p.id] = p; });
+    pickerCat = '';
+    pickerSub = '';
     updatePickerCount();
     els.pickerInput.value = '';
+    populatePickerFilters();
     renderPickerResults('');
-    loadCatalog().then(function () { if (pickerOpen) renderPickerResults(''); });
+    loadCatalog().then(function () {
+      if (!pickerOpen) return;
+      populatePickerFilters();
+      renderPickerResults(els.pickerInput.value);
+    });
     setTimeout(function () { els.pickerInput.focus(); }, 40);
   }
 
@@ -811,47 +900,56 @@
     var list = window.__SL_CHAT_CATALOG__ || [];
     q = String(q || '').trim().toLowerCase();
     var hits = [];
-    if (!q) {
-      hits = list.slice(0, 24);
-    } else {
-      for (var i = 0; i < list.length && hits.length < 30; i++) {
-        var p = list[i];
-        var hay = ((p.model || '') + ' ' + (p.name || '') + ' ' + (p.category || '') + ' ' + (p.subLabel || '')).toLowerCase();
-        if (hay.indexOf(q) !== -1) hits.push(p);
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i];
+      if (pickerCat && p.category !== pickerCat) continue;
+      if (pickerSub && p.sub !== pickerSub) continue;
+      if (q) {
+        var hay = ((p.model || '') + ' ' + (p.name || '') + ' ' + (p.category || '') +
+          ' ' + catLabel(p.category || '') + ' ' + (p.subLabel || '')).toLowerCase();
+        if (hay.indexOf(q) === -1) continue;
       }
+      hits.push(p);
     }
+    var shown = Math.min(hits.length, 60);
+    els.pickerCount.textContent = T.shown.replace('{n}', (hits.length === shown ? '' : shown + ' / ') + hits.length);
     els.pickerList.innerHTML = '';
-    if (!hits.length) {
-      els.pickerList.appendChild(el('div', 'sl-picker-empty', q ? T.noModel : 'Loading catalogue…'));
+    if (!shown) {
+      els.pickerList.appendChild(el('div', 'sl-picker-empty',
+        (q || pickerCat || pickerSub) ? T.noModel : 'Loading catalogue…'));
       return;
     }
-    hits.forEach(function (p) {
-      var key = p.model || p.id || '';
-      var isSel = !!pickerSelected[key];
-      var row = el('div', 'sl-pitem' + (isSel ? ' sel' : ''));
-      var img = p.image || (p.images && p.images[0]) || '';
-      if (img) {
-        var im = el('img');
-        im.src = imgPath(img);
-        im.alt = '';
-        row.appendChild(im);
-      }
-      var info = el('div', 'pm');
-      info.appendChild(el('b', null, p.model || p.id || ''));
-      info.appendChild(el('span', null, p.name || ''));
-      row.appendChild(info);
-      if (p.price != null && p.price !== '') row.appendChild(el('span', 'pp', '$' + p.price));
-      row.appendChild(el('span', 'sl-pick-mark', isSel ? '✓' : '+'));
-      // Toggle selection and keep the picker open so multiple models can be
-      // added (or the current selection replaced via Clear) in one pass.
-      row.onclick = function () {
-        if (pickerSelected[key]) delete pickerSelected[key];
-        else if (Object.keys(pickerSelected).length < MAX_PRODUCTS) pickerSelected[key] = p;
-        updatePickerCount();
-        renderPickerResults(els.pickerInput.value);
-      };
-      els.pickerList.appendChild(row);
-    });
+    for (var j = 0; j < shown; j++) {
+      (function (p) {
+        var key = p.model || p.id || '';
+        var isSel = !!pickerSelected[key];
+        var row = el('div', 'sl-pitem' + (isSel ? ' sel' : ''));
+        var img = p.image || (p.images && p.images[0]) || '';
+        if (img) {
+          var im = el('img');
+          im.src = imgPath(img);
+          im.alt = '';
+          row.appendChild(im);
+        }
+        var info = el('div', 'pm');
+        info.appendChild(el('b', null, p.model || p.id || ''));
+        info.appendChild(el('span', null, p.name || ''));
+        var tag = catLabel(p.category || '') + (p.subLabel ? ' · ' + p.subLabel : '');
+        if (tag) info.appendChild(el('i', null, tag));
+        row.appendChild(info);
+        if (p.price != null && p.price !== '') row.appendChild(el('span', 'pp', '$' + p.price));
+        row.appendChild(el('span', 'sl-pick-mark', isSel ? '✓' : '+'));
+        // Toggle selection and keep the picker open so multiple models can be
+        // added (or the current selection replaced via Clear) in one pass.
+        row.onclick = function () {
+          if (pickerSelected[key]) delete pickerSelected[key];
+          else if (Object.keys(pickerSelected).length < MAX_PRODUCTS) pickerSelected[key] = p;
+          updatePickerCount();
+          renderPickerResults(els.pickerInput.value);
+        };
+        els.pickerList.appendChild(row);
+      })(hits[j]);
+    }
   }
 
   function detectProductContext() {
@@ -1042,13 +1140,25 @@
       document.body.appendChild(bar);
     }
 
-    // 3) Clicking anywhere outside the chat window collapses it. Ignore
-    //    triggers ([data-chat-open]) and a short grace window after opening so
-    //    programmatic open() calls from page scripts are not closed instantly.
+    // 3) Clicking anywhere outside the chat window collapses it.
+    //    Capture phase records the true origin before bubble handlers can
+    //    detach e.target (e.g. selecting a model re-renders the picker list),
+    //    which previously caused the panel to collapse mid-selection.
+    function isWidgetClick(t) {
+      return !!(t && t.closest && (t.closest('.sl-asst') || t.closest('[data-chat-open]')));
+    }
+    document.addEventListener('click', function (e) {
+      if (insideClicks && isWidgetClick(e.target)) insideClicks.add(e);
+      e.__slInside = isWidgetClick(e.target);
+    }, true);
     document.addEventListener('click', function (e) {
       if (!open || Date.now() - lastOpenAt < 300) return;
-      var t = e.target;
-      if (t && t.closest && (t.closest('.sl-asst') || t.closest('[data-chat-open]'))) return;
+      if (e.__slInside || (insideClicks && insideClicks.has(e))) return;
+      var path = e.composedPath ? e.composedPath() : [];
+      for (var i = 0; i < path.length; i++) {
+        if (isWidgetClick(path[i])) return;
+      }
+      if (isWidgetClick(e.target)) return;
       showPanel(false);
     }, false);
   }
@@ -1154,10 +1264,39 @@
     pickerHead.appendChild(pickerInput);
     pickerHead.appendChild(pickerClear);
     pickerHead.appendChild(pickerDone);
+    var pickerFilters = el('div', 'sl-picker-filters');
+    var pickerCatSel = el('select');
+    pickerCatSel.setAttribute('aria-label', T.allCat);
+    var pickerSubSel = el('select');
+    pickerSubSel.setAttribute('aria-label', T.allSub);
+    var pickerCount = el('span', 'sl-picker-count');
+    pickerFilters.appendChild(pickerCatSel);
+    pickerFilters.appendChild(pickerSubSel);
+    pickerFilters.appendChild(pickerCount);
     var pickerList = el('div', 'sl-picker-list');
     picker.appendChild(pickerHead);
+    picker.appendChild(pickerFilters);
     picker.appendChild(pickerList);
     pickerInput.oninput = function () { renderPickerResults(pickerInput.value); };
+    pickerCatSel.onchange = function () {
+      pickerCat = this.value;
+      pickerSub = '';
+      populatePickerFilters();
+      renderPickerResults(pickerInput.value);
+    };
+    pickerSubSel.onchange = function () {
+      pickerSub = this.value;
+      // Selecting a subcategory from "All categories" narrows the category too,
+      // so the two dropdowns always describe a consistent filter.
+      if (pickerSub && !pickerCat) {
+        var subs = subOptionsFor('');
+        for (var i = 0; i < subs.length; i++) {
+          if (subs[i].id === pickerSub) { pickerCat = subs[i].category || ''; break; }
+        }
+        populatePickerFilters();
+      }
+      renderPickerResults(pickerInput.value);
+    };
 
     var row = el('div', 'sl-asst-row');
     var input = el('textarea', 'sl-asst-input');
@@ -1204,7 +1343,8 @@
       label: label, led: led, statusText: statusText, badge: badge, expand: expand,
       quick: quick, ctx: ctx, files: files, fileInput: fileInput,
       prodBtn: prodBtn, picker: picker, pickerInput: pickerInput,
-      pickerList: pickerList, pickerDone: pickerDone
+      pickerList: pickerList, pickerDone: pickerDone,
+      pickerCatSel: pickerCatSel, pickerSubSel: pickerSubSel, pickerCount: pickerCount
     };
     expanded = rememberedExpand;
 
