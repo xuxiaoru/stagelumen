@@ -431,6 +431,9 @@
 
   function start(){
     loadQueue();
+    // Email alerts deep-link to ?session=<id> so the owner lands on the thread.
+    var initial = new URLSearchParams(location.search).get('session');
+    if (initial) openThread(initial);
     // Heartbeat keeps this tab "online" for visitors; a TTL in D1 clears it
     // automatically if the browser crashes or the network drops.
     beatTimer = setInterval(function(){

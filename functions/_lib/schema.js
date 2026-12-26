@@ -168,6 +168,10 @@ const COLUMN_MIGRATIONS = [
   // had selected when they sent it, so the transcript stays accurate even if
   // they change products later in the same conversation.
   { table: 'chat_messages', column: 'products', ddl: 'ALTER TABLE chat_messages ADD COLUMN products TEXT' },
+  // Last self-notification email sent for this chat session, as "<ms>:<token>".
+  // Drives first-message alert + per-session cooldown without emailing on
+  // every single message.
+  { table: 'chat_sessions', column: 'alert_sent_at', ddl: 'ALTER TABLE chat_sessions ADD COLUMN alert_sent_at TEXT' },
 ];
 
 async function ensureColumns(env) {

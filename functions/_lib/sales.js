@@ -39,6 +39,32 @@ const NO_KB = {
   zh: '这个细节我暂时无法确认。请发邮件到 sales20@rigelighting.com，或在页面上提交 RFQ 并注明型号和数量，销售工程师会在 24 小时内回复价格、起订量和交期。',
 };
 
+// Offline AI lead-capture nudge: appended deterministically so every AI reply
+// asks for a reply channel even when the model is degraded or omitting it.
+const CONTACT_ASK = {
+  en: 'To get a precise quote and a faster follow-up, please leave your WhatsApp number or email address here — our sales engineer can reach you directly.',
+  zh: '为了给您发准确报价并更快跟进，请在这里留下您的 WhatsApp 号码或邮箱，方便销售工程师直接联系您。',
+};
+
+const EMAIL_RE = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i;
+// A phone / WhatsApp number: at least 8 digits with optional spaces/dashes/parens.
+const PHONE_RE = /(?:\+?\d[\d\s\-().]{7,}\d)/;
+
+/** True when the buyer's message already contains an email or phone number. */
+export function hasContactInfo(text) {
+  const s = String(text || '');
+  return EMAIL_RE.test(s) || PHONE_RE.test(s);
+}
+
+/** Append the offline contact nudge once, if the visitor has not left contact details. */
+function withContactAsk(reply, lang, visitorText) {
+  const s = String(reply || '').trim();
+  if (!s || hasContactInfo(visitorText)) return s;
+  const ask = CONTACT_ASK[lang] || CONTACT_ASK.en;
+  if (s.indexOf(ask) !== -1) return s;
+  return s + '\n\n' + ask;
+}
+
 /**
  * Degraded-but-useful reply: the raw retrieved passages. Better than an error
  * and still factually safe, because nothing is generated.
@@ -117,44 +143,37 @@ export async function answer(env, request, opts) {
   // is unanswerable — proving, again, that retrieval without context is just
   // guessing. Capped so context stays cheap and fast.
   const prior = Array.isArray(opts.prior) ? opts.prior.slice(-6) : [];
+  const visitorText = [message]
+    .concat(prior.filter((m) => m.role === 'user').map((m) => m.content))
+    .join('\n');
 
+  let reply, sources = [], model = 'none', degraded = true;
   if (!message) {
-    return {
-      reply: lang === 'zh' ? '请描述一下您的需求？' : 'How can I help you today?',
-      sources: [], model: 'none', degraded: true, lang, ms: Date.now() - t0,
-    };
-  }
-
-  const result = await search(request, message, { topK: 4 });
-
-  if (!result.ok) {
-    return {
-      reply: NO_KB[lang] || NO_KB.en,
-      sources: [], model: 'none', degraded: true, lang, ms: Date.now() - t0,
-    };
-  }
-
-  const facts = renderFacts(result);
-  const sources = [
-    ...result.entries.map((e) => ({ type: 'kb', id: e.id, q: e.q })),
-    ...result.products.map((p) => ({ type: 'product', id: p.id, name: p.name, model: p.model })),
-  ];
-
-  const ai = await callAI(env, buildPrompt(message, facts, lang, sku, prior), MODEL, 400);
-
-  if (!ai.text) {
-    return {
-      reply: renderDirect(result, lang),
-      sources, model: 'rules', degraded: true, lang, ms: Date.now() - t0,
-    };
+    reply = lang === 'zh' ? '请描述一下您的需求？' : 'How can I help you today?';
+  } else {
+    const result = await search(request, message, { topK: 4 });
+    if (!result.ok) {
+      reply = NO_KB[lang] || NO_KB.en;
+    } else {
+      const facts = renderFacts(result);
+      sources = [
+        ...result.entries.map((e) => ({ type: 'kb', id: e.id, q: e.q })),
+        ...result.products.map((p) => ({ type: 'product', id: p.id, name: p.name, model: p.model })),
+      ];
+      const ai = await callAI(env, buildPrompt(message, facts, lang, sku, prior), MODEL, 400);
+      if (!ai.text) {
+        reply = renderDirect(result, lang);
+        model = 'rules';
+      } else {
+        reply = ai.text.trim().slice(0, 2000);
+        model = ai.model || MODEL;
+        degraded = false;
+      }
+    }
   }
 
   return {
-    reply: ai.text.trim().slice(0, 2000),
-    sources,
-    model: ai.model || MODEL,
-    degraded: false,
-    lang,
-    ms: Date.now() - t0,
+    reply: message ? withContactAsk(reply, lang, visitorText) : reply,
+    sources, model, degraded, lang, ms: Date.now() - t0,
   };
 }

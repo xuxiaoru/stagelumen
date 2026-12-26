@@ -22,6 +22,7 @@ import { ensureSchema } from '../_lib/schema.js';
 import { answer } from '../_lib/sales.js';
 import { triage } from '../_lib/reception.js';
 import { notifyAll } from '../_lib/notify.js';
+import { maybeAlertChat } from '../_lib/chat-alert.js';
 
 /**
  * How many exchanges before a conversation can create a lead on its own.
@@ -142,10 +143,27 @@ export async function onRequest(context) {
       const bookkeeping = qualifyConversation(env, request, sessionId, rows, ip, body).catch((e) => {
         console.error('[chat.qualify] ' + ((e && e.stack) || e));
       });
+      // First message / resumed conversation alerts the owner immediately,
+      // regardless of whether the agent console is online or a lead exists yet.
+      const selfAlert = maybeAlertChat(env, {
+        sessionId,
+        online: false,
+        message,
+        lang: res.lang || '',
+        country: edgeCountry(request),
+        pageUrl: str(body.pageUrl, 500),
+        sku: str(body.sku, 64),
+      }).catch((e) => {
+        console.error('[chat.selfAlert] ' + ((e && e.stack) || e));
+      });
 
       // Don't make the buyer wait for email/webhook notifications.
-      if (typeof context.waitUntil === 'function') context.waitUntil(bookkeeping);
-      else await bookkeeping;
+      if (typeof context.waitUntil === 'function') {
+        context.waitUntil(bookkeeping);
+        context.waitUntil(selfAlert);
+      } else {
+        await Promise.all([bookkeeping, selfAlert]);
+      }
     } catch (e) {
       console.error('[chat.archive] ' + ((e && e.stack) || e));
     }

@@ -1,5 +1,5 @@
 /**
- * RiGeBa Lighting live chat + sales assistant widget (v18).
+ * RiGeBa Lighting live chat + sales assistant widget (v19).
  *
  * Human-first: on opening, the widget asks /api/live-chat whether a sales
  * agent has an active heartbeat in the console.
@@ -13,6 +13,8 @@
  * server's rowid sequence so a reload never loses the visitor's own lines
  * and nothing is duplicated.
  *
+ * v19 adds:
+ *   - drag handle to resize the chat window (width + height, remembered)
  * v18 adds:
  *   - category / subcategory cascading filters in the model picker
  *   - fixes click-outside collapse while selecting models (capture-phase
@@ -48,6 +50,7 @@
   var DEFAULT_WA = 'https://wa.me/8613430262182';
   var SESSION_KEY = 'sl_chat_session';
   var EXPAND_KEY = 'sl_chat_expanded';
+  var SIZE_KEY = 'sl_chat_size';
   var SESSION_MAX_MS = 24 * 60 * 60 * 1000;
   var POLL_MS = 3000;
   var MAX_FILES = 5;
@@ -146,6 +149,8 @@
 
   var open = false;
   var expanded = false;
+  var customSize = null;
+  var resizing = null;
   var busy = false;
   var uploading = false;
   var online = false;
@@ -306,6 +311,11 @@
       'border-radius:12px;box-shadow:0 10px 34px rgba(0,0,0,.18);flex-direction:column;overflow:hidden}',
       '.sl-asst-panel.on{display:flex}',
       '.sl-asst-panel.expanded{width:min(760px,calc(100vw - 36px));height:min(640px,calc(100vh - 120px))}',
+      '.sl-asst-resize{position:absolute;left:-3px;top:-3px;width:22px;height:22px;',
+      'cursor:nwse-resize;z-index:2;touch-action:none}',
+      '.sl-asst-resize::after{content:"";position:absolute;left:5px;top:5px;width:10px;height:10px;',
+      'border-left:2px solid #fff;border-top:2px solid #fff;border-radius:2px 0 0 0;opacity:.6}',
+      '.sl-asst-resize:hover::after{opacity:1}',
       '.sl-asst-head{background:#0d1117;color:#fff;padding:12px 14px;font-size:14px;font-weight:600;',
       'display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none}',
       '.sl-asst-head span{font-size:11px;opacity:.8;font-weight:400;display:block}',
@@ -1049,13 +1059,71 @@
       });
   }
 
+  function clampSize(w, h) {
+    var vw = window.innerWidth || 1024;
+    var vh = window.innerHeight || 768;
+    var maxW = Math.min(920, Math.max(320, vw - 24));
+    var maxH = Math.min(800, Math.max(360, vh - 100));
+    return {
+      w: Math.round(Math.min(Math.max(w, 320), maxW)),
+      h: Math.round(Math.min(Math.max(h, 360), maxH))
+    };
+  }
+
+  function applySize(w, h) {
+    var s = clampSize(w, h);
+    customSize = s;
+    els.panel.style.width = s.w + 'px';
+    els.panel.style.height = s.h + 'px';
+  }
+
+  function startResize(e) {
+    if (e.button != null && e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var rect = els.panel.getBoundingClientRect
+      ? els.panel.getBoundingClientRect()
+      : { width: els.panel.offsetWidth || 360, height: els.panel.offsetHeight || 480 };
+    resizing = {
+      x: e.clientX, y: e.clientY,
+      w: rect.width || 360, h: rect.height || 480
+    };
+    document.addEventListener('pointermove', onResize, true);
+    document.addEventListener('pointerup', endResize, true);
+    document.addEventListener('pointercancel', endResize, true);
+  }
+
+  function onResize(e) {
+    if (!resizing) return;
+    e.preventDefault();
+    // Panel is anchored bottom-right: dragging the top-left handle left/up grows it.
+    applySize(resizing.w + (resizing.x - e.clientX), resizing.h + (resizing.y - e.clientY));
+  }
+
+  function endResize() {
+    if (!resizing) return;
+    resizing = null;
+    document.removeEventListener('pointermove', onResize, true);
+    document.removeEventListener('pointerup', endResize, true);
+    document.removeEventListener('pointercancel', endResize, true);
+    if (customSize) {
+      try { localStorage.setItem(SIZE_KEY, JSON.stringify(customSize)); } catch (e) {}
+    }
+  }
+
   function setExpanded(v) {
     expanded = !!v;
+    customSize = null;
+    els.panel.style.width = '';
+    els.panel.style.height = '';
+    try {
+      localStorage.removeItem(SIZE_KEY);
+      localStorage.setItem(EXPAND_KEY, expanded ? '1' : '0');
+    } catch (e) {}
     els.panel.classList.toggle('expanded', expanded);
     els.expand.innerHTML = expanded ? SVG_COLLAPSE : SVG_EXPAND;
     els.expand.setAttribute('aria-label', expanded ? 'Shrink chat window' : 'Enlarge chat window');
     els.expand.title = expanded ? 'Shrink' : 'Enlarge';
-    try { localStorage.setItem(EXPAND_KEY, expanded ? '1' : '0'); } catch (e) {}
   }
 
   function showPanel(v) {
@@ -1172,6 +1240,11 @@
     var root = el('div', 'sl-asst');
     var panel = el('div', 'sl-asst-panel');
     if (rememberedExpand) panel.classList.add('expanded');
+    var grip = el('div', 'sl-asst-resize');
+    grip.title = 'Drag to resize';
+    grip.setAttribute('aria-label', 'Drag to resize chat window');
+    grip.onpointerdown = startResize;
+    panel.appendChild(grip);
     var head = el('div', 'sl-asst-head');
 
     var title = el('div');
@@ -1347,6 +1420,12 @@
       pickerCatSel: pickerCatSel, pickerSubSel: pickerSubSel, pickerCount: pickerCount
     };
     expanded = rememberedExpand;
+    try {
+      var saved = JSON.parse(localStorage.getItem(SIZE_KEY) || 'null');
+      if (saved && Number(saved.w) > 0 && Number(saved.h) > 0) {
+        applySize(Number(saved.w), Number(saved.h));
+      }
+    } catch (e) {}
 
     renderCtx();
     renderQuick();

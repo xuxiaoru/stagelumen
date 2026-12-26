@@ -24,6 +24,7 @@ import {
   attachChatMessageContext, getChatSession, listChatMessages, liveMessages, getPresence,
 } from '../_lib/db.js';
 import { ensureSchema } from '../_lib/schema.js';
+import { maybeAlertChat } from '../_lib/chat-alert.js';
 import { onRequest as chatOnRequest } from './chat.js';
 
 const SESSION_RE = /^[a-z0-9_-]{8,48}$/i;
@@ -102,6 +103,15 @@ function sanitizeProducts(raw, legacy = {}) {
     });
   }
   return out;
+}
+
+/** Fire-and-forget self-notification email; never delays the buyer's reply. */
+function fireAlert(context, info) {
+  const p = maybeAlertChat(context.env, info).catch((e) => {
+    console.error('[chat.alert] ' + (e && e.message ? e.message : String(e)));
+  });
+  if (typeof context.waitUntil === 'function') context.waitUntil(p);
+  return p;
 }
 
 async function snapshot(env, request, sessionId, afterSeq) {
@@ -201,6 +211,11 @@ async function post_(context) {
       const rows = await listChatMessages(env, sessionId, 300);
       await updateChatSession(env, sessionId, { msg_count: rows.length });
     }
+    fireAlert(context, {
+      sessionId, online: true, message: content, lang: str(body.lang, 8),
+      country: edgeCountry(request), pageUrl: str(body.pageUrl, 500),
+      products, attachments, sku,
+    });
     return ok(await snapshot(env, request, sessionId, body.after));
   }
 
@@ -245,6 +260,12 @@ async function post_(context) {
       });
     }
   }
+
+  fireAlert(context, {
+    sessionId, online: false, message: content, lang: str(body.lang, 8),
+    country: edgeCountry(request), pageUrl: str(body.pageUrl, 500),
+    products, attachments, sku,
+  });
 
   return ok(await snapshot(env, request, sessionId, body.after));
 }
