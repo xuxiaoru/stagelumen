@@ -134,6 +134,9 @@
 
 <section class="page-hero">
   <div class="container">
+    <div style="margin-bottom:14px;text-align:left;">
+      <button type="button" class="btn btn-ghost" id="backBtn" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;font-size:0.85rem;">← Back</button>
+    </div>
     <div class="breadcrumb" id="breadcrumb" style="flex-wrap: wrap;">
       <a href="index.html">Home</a><span>›</span>
       <a href="products.html" class="active">Products</a><span>›</span>
@@ -435,6 +438,22 @@
     }
     document.getElementById('breadcrumbName').textContent = p.name;
     document.getElementById('productName').textContent = p.name;
+
+    // 2b. 返回按钮：同源站内来路就返回上一页，否则回所属分类落地页 / 产品总表
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => {
+        try {
+          const ref = new URL(document.referrer);
+          if (ref.origin === location.origin && ref.pathname !== location.pathname && history.length > 1) {
+            history.back();
+            return;
+          }
+        } catch (e) {}
+        const rng = RANGE[p.category];
+        location.href = (rng && rng[1]) ? ('/' + rng[1]) : 'products.html';
+      });
+    }
 
     // 3. 图片画廊
     const images = (p.images && p.images.length) ? p.images : [p.image || ''];
