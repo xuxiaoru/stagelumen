@@ -63,7 +63,17 @@
   .turn.visitor{background:#1c2536;border:1px solid var(--line);margin-right:auto}
   .turn.human{background:rgba(255,107,0,.16);border:1px solid rgba(255,107,0,.4);margin-left:auto}
   .turn.assistant{background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.25);margin-left:auto}
-  .turn .who{font-size:10px;color:var(--dim);display:block;margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px}
+  .turn .who-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:3px}
+  .turn .who{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
+  .turn .time{font-size:10px;color:var(--dim);opacity:.8;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .prod-row{display:flex;flex-direction:column;gap:5px;margin-top:7px}
+  .prod-chip{display:inline-flex;align-items:center;gap:7px;padding:4px 8px;border-radius:7px;
+             background:rgba(255,107,0,.10);border:1px solid rgba(255,107,0,.35);color:var(--txt);
+             font-size:11px;max-width:100%}
+  .prod-chip img{width:24px;height:24px;object-fit:contain;background:#fff;border-radius:4px;flex:none}
+  .prod-chip b{color:var(--brand);display:block}
+  .prod-chip em{display:block;font-style:normal;color:var(--dim);white-space:nowrap;
+                overflow:hidden;text-overflow:ellipsis;max-width:240px}
   .att-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
   .att{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:4px 8px;border-radius:7px;
        background:rgba(0,212,255,.10);border:1px solid rgba(0,212,255,.3);color:var(--cyan);
@@ -149,6 +159,37 @@
     return n < 1024 ? n + ' B' : (n < 1048576 ? Math.round(n/1024) + ' KB' : (n/1048576).toFixed(1) + ' MB');
   }
 
+  function parseArr(v){
+    if (!v) return [];
+    if (Array.isArray(v)) return v;
+    try { var a = JSON.parse(v); return Array.isArray(a) ? a : []; } catch(e){ return []; }
+  }
+
+  function fmtTime(v){
+    var s = String(v||'').trim();
+    if (!s) return '';
+    var iso = s.replace(' ', 'T');
+    if (!/(Z|[+-]\d{2}:?\d{2})$/.test(iso)) iso += 'Z';
+    var dt = new Date(iso);
+    if (isNaN(dt.getTime())) return '';
+    function p(n){ return n < 10 ? '0'+n : ''+n; }
+    return dt.getFullYear() + '-' + p(dt.getMonth()+1) + '-' + p(dt.getDate()) +
+      ' ' + p(dt.getHours()) + ':' + p(dt.getMinutes());
+  }
+
+  function prodHtml(m){
+    var arr = parseArr(m && m.products);
+    if (!arr.length) return '';
+    return '<div class="prod-row">' + arr.map(function(p){
+      if (!p) return '';
+      var img = p.image
+        ? '<img src="' + esc(p.image.charAt(0) === '/' ? p.image : '/' + p.image) + '" alt="" />'
+        : '';
+      return '<span class="prod-chip">' + img + '<span><b>' + esc(p.model || p.id || '') + '</b>' +
+        (p.name ? '<em>' + esc(p.name) + '</em>' : '') + '</span></span>';
+    }).join('') + '</div>';
+  }
+
   function attHtml(m){
     var raw = m && m.attachments;
     if (!raw) return '';
@@ -166,8 +207,11 @@
   function turnHtml(m){
     var cls = m.role === 'visitor' ? 'visitor' : (m.role === 'human' ? 'human' : 'assistant');
     var who = m.role === 'visitor' ? 'Buyer' : (m.role === 'human' ? 'You · Live' : 'AI assistant');
-    return '<div class="turn ' + cls + '"><span class="who">' + who + '</span>' +
-      esc(m.content) + attHtml(m) + '</div>';
+    var time = fmtTime(m.created_at);
+    return '<div class="turn ' + cls + '">' +
+      '<div class="who-row"><span class="who">' + who + '</span>' +
+      (time ? '<span class="time">' + esc(time) + '</span>' : '') + '</div>' +
+      esc(m.content) + prodHtml(m) + attHtml(m) + '</div>';
   }
 
   function api(path, opts){
@@ -293,7 +337,13 @@
         prod = '<span class="prod-card">' + img + '<span>Viewing: <b>' + esc(label) + '</b>' +
           (d.session.model_hit ? ' · ' + esc(d.session.model_hit) : '') + '</span></span>';
       }
-      $('chatMeta').innerHTML = prod +
+      var lastVisitor = (d.messages || []).slice().reverse().find(function(m){
+        return m.role === 'visitor' && parseArr(m.products).length > 1;
+      });
+      var multi = lastVisitor
+        ? '<span>📦 Selected: <b>' + esc(parseArr(lastVisitor.products).map(function(p){ return p.model || p.id || ''; }).join(', ')) + '</b></span>'
+        : '';
+      $('chatMeta').innerHTML = prod + multi +
         '<span>Country: <b>' + esc(d.session.country || '-') + '</b></span>' +
         '<span>Intent: <b>' + esc(d.session.intent || '-') + '</b> / ' + esc(d.session.score || 0) + '</span>' +
         '<span>Status: <b>' + esc(d.session.status || '-') + '</b></span>' +

@@ -97,9 +97,10 @@ const STATEMENTS = [
      content TEXT,
      model TEXT,
      degraded INTEGER DEFAULT 0,
-     sources TEXT,                    -- JSON array, may be empty
-     attachments TEXT,                -- JSON [{key,name,size,type}] stored in R2
-     created_at TEXT
+    sources TEXT,                    -- JSON array, may be empty
+    attachments TEXT,                -- JSON [{key,name,size,type}] stored in R2
+    products TEXT,                   -- JSON [{model,name,image,category}] attached to this turn
+    created_at TEXT
    )`,
   `CREATE INDEX IF NOT EXISTS idx_chat_updated ON chat_sessions(updated_at DESC)`,
   `CREATE INDEX IF NOT EXISTS idx_chat_status  ON chat_sessions(status)`,
@@ -109,7 +110,7 @@ const STATEMENTS = [
 
   // ---- live agent presence (human-first live chat) ---------------------
   // Single row drives the "Live / Offline" badge on every page. The agent
-  // console sends a heartbeat every 30s; a heartbeat older than 3 minutes is
+  // console sends a heartbeat every 30s; a heartbeat older than 10 minutes is
   // treated as offline even if the tab was closed without a clean logout.
   `CREATE TABLE IF NOT EXISTS chat_presence (
      id TEXT PRIMARY KEY,
@@ -163,6 +164,10 @@ const COLUMN_MIGRATIONS = [
   // Product context so the agent sees which model the buyer is asking about.
   { table: 'chat_sessions', column: 'product_name', ddl: 'ALTER TABLE chat_sessions ADD COLUMN product_name TEXT' },
   { table: 'chat_sessions', column: 'product_image', ddl: 'ALTER TABLE chat_sessions ADD COLUMN product_image TEXT' },
+  // Multi-model consultation: each message carries the exact models the buyer
+  // had selected when they sent it, so the transcript stays accurate even if
+  // they change products later in the same conversation.
+  { table: 'chat_messages', column: 'products', ddl: 'ALTER TABLE chat_messages ADD COLUMN products TEXT' },
 ];
 
 async function ensureColumns(env) {

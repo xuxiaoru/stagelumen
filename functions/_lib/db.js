@@ -319,34 +319,48 @@ export async function insertChatMessage(env, m) {
   return run(
     env,
     `INSERT INTO chat_messages
-       (id, session_id, role, content, model, degraded, sources, attachments, created_at)
-     VALUES (?,?,?,?,?,?,?,?,?)`,
+       (id, session_id, role, content, model, degraded, sources, attachments, products, created_at)
+     VALUES (?,?,?,?,?,?,?,?,?,?)`,
     [
       m.id, m.session_id, m.role, m.content || '', m.model || '',
       m.degraded ? 1 : 0, m.sources ? JSON.stringify(m.sources) : '',
-      m.attachments ? JSON.stringify(m.attachments) : '', nowMs(),
+      m.attachments ? JSON.stringify(m.attachments) : '',
+      m.products ? JSON.stringify(m.products) : '', nowMs(),
     ]
   );
 }
 
 /**
- * Attach R2 file descriptors to the most recent visitor message of a session.
- * Used by the offline AI path: /api/chat inserts the visitor turn internally,
- * so the descriptors have to be attached to that row afterwards.
+ * Attach R2 file descriptors and/or product cards to the most recent visitor
+ * message of a session. Used by the offline AI path: /api/chat inserts the
+ * visitor turn internally, so those descriptors have to be patched onto that
+ * row afterwards.
  */
-export async function attachChatMessageFiles(env, sessionId, attachments) {
-  if (!hasDb(env) || !attachments || !attachments.length) return false;
+export async function attachChatMessageContext(env, sessionId, { attachments, products } = {}) {
+  if (!hasDb(env)) return false;
+  const sets = [];
+  const args = [];
+  if (attachments && attachments.length) {
+    sets.push('attachments = ?');
+    args.push(JSON.stringify(attachments));
+  }
+  if (products && products.length) {
+    sets.push('products = ?');
+    args.push(JSON.stringify(products));
+  }
+  if (!sets.length) return false;
   const id = await one(
     env,
     "SELECT id FROM chat_messages WHERE session_id = ? AND role = 'visitor' ORDER BY rowid DESC LIMIT 1",
     [sessionId]
   );
   if (!id) return false;
-  return run(
-    env,
-    'UPDATE chat_messages SET attachments = ? WHERE id = ?',
-    [JSON.stringify(attachments), id.id]
-  );
+  args.push(id.id);
+  return run(env, 'UPDATE chat_messages SET ' + sets.join(', ') + ' WHERE id = ?', args);
+}
+
+export async function attachChatMessageFiles(env, sessionId, attachments) {
+  return attachChatMessageContext(env, sessionId, { attachments });
 }
 
 export async function getChatSession(env, id) {
@@ -477,7 +491,7 @@ export async function liveMessages(env, sessionId, afterSeq = 0, limit = 200) {
   if (!hasDb(env)) return [];
   const after = Math.max(0, parseInt(afterSeq, 10) || 0);
   const cap = Math.min(Math.max(parseInt(limit, 10) || 200, 1), 500);
-  const fields = 'rowid AS seq, id, session_id, role, content, model, degraded, sources, attachments, created_at';
+  const fields = 'rowid AS seq, id, session_id, role, content, model, degraded, sources, attachments, products, created_at';
   if (after > 0) {
     return all(
       env,

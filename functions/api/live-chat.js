@@ -21,13 +21,14 @@ import {
 } from '../_lib/util.js';
 import {
   hitRate, hasDb, upsertChatSession, updateChatSession, insertChatMessage,
-  attachChatMessageFiles, getChatSession, listChatMessages, liveMessages, getPresence,
+  attachChatMessageContext, getChatSession, listChatMessages, liveMessages, getPresence,
 } from '../_lib/db.js';
 import { ensureSchema } from '../_lib/schema.js';
 import { onRequest as chatOnRequest } from './chat.js';
 
 const SESSION_RE = /^[a-z0-9_-]{8,48}$/i;
 const MAX_ATT = 5;
+const MAX_PRODUCTS = 8;
 const MAX_BYTES = 10 * 1024 * 1024;
 const IMG_PATH_RE = /^\/?assets\/images\/[A-Za-z0-9._\-\/]+$/;
 
@@ -62,6 +63,45 @@ function sanitizeAttachments(raw) {
 function sanitizeImage(v) {
   const p = str(v, 300);
   return IMG_PATH_RE.test(p) && p.indexOf('..') === -1 ? p : '';
+}
+
+/**
+ * Models the buyer had selected when they sent this message. Kept per-message
+ * so switching products mid-conversation does not rewrite earlier questions.
+ * Accepts a JSON string or array, and falls back to the legacy single-SKU
+ * fields so older callers keep working unchanged.
+ */
+function sanitizeProducts(raw, legacy = {}) {
+  let arr = raw;
+  if (typeof raw === 'string') {
+    if (!raw) arr = null;
+    else { try { arr = JSON.parse(raw); } catch (e) { arr = null; } }
+  }
+  if (!Array.isArray(arr) || !arr.length) {
+    const sku = str(legacy.sku, 64);
+    if (!sku) return [];
+    arr = [{
+      model: sku,
+      name: str(legacy.productName, 200),
+      image: str(legacy.productImage, 300),
+      category: str(legacy.productCategory, 80),
+    }];
+  }
+  const out = [];
+  const seen = new Set();
+  for (const p of arr.slice(0, MAX_PRODUCTS)) {
+    if (!p || typeof p !== 'object') continue;
+    const model = str(p.model, 64);
+    if (!model || seen.has(model)) continue;
+    seen.add(model);
+    out.push({
+      model,
+      name: str(p.name, 200),
+      image: sanitizeImage(p.image),
+      category: str(p.category, 80),
+    });
+  }
+  return out;
 }
 
 async function snapshot(env, request, sessionId, afterSeq) {
@@ -123,9 +163,13 @@ async function post_(context) {
 
   const sessionId = validSid(body.sessionId) || uid('cs');
   const presence = await getPresence(env);
-  const sku = str(body.sku, 64);
-  const productName = str(body.productName, 200);
-  const productImage = sanitizeImage(body.productImage);
+  const products = sanitizeProducts(body.products, body);
+  const primary = products[0] || null;
+  // Legacy single-SKU fields remain in the payload for the AI assistant and
+  // for the session's "Viewing" summary in the agent console.
+  const sku = primary ? primary.model : '';
+  const productName = primary ? primary.name : '';
+  const productImage = primary ? primary.image : '';
 
   if (presence.online) {
     // Human-first: persist the buyer's message + product context, flag the
@@ -152,7 +196,7 @@ async function post_(context) {
       await insertChatMessage(env, {
         id: uid('cm'), session_id: sessionId, role: 'visitor',
         content, model: '', degraded: 0, sources: '',
-        attachments,
+        attachments, products,
       });
       const rows = await listChatMessages(env, sessionId, 300);
       await updateChatSession(env, sessionId, { msg_count: rows.length });
@@ -191,10 +235,11 @@ async function post_(context) {
   });
   if (!res.ok) return fail('Assistant unavailable', 503);
 
-  if (attachments.length) {
-    await attachChatMessageFiles(env, sessionId, attachments);
-    if (productName || productImage) {
+  if (attachments.length || products.length) {
+    await attachChatMessageContext(env, sessionId, { attachments, products });
+    if (sku || productName || productImage) {
       await updateChatSession(env, sessionId, {
+        ...(sku ? { model_hit: sku } : {}),
         ...(productName ? { product_name: productName } : {}),
         ...(productImage ? { product_image: productImage } : {}),
       });

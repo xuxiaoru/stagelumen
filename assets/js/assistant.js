@@ -1,5 +1,5 @@
 /**
- * RiGeBa Lighting live chat + sales assistant widget (v16).
+ * RiGeBa Lighting live chat + sales assistant widget (v17).
  *
  * Human-first: on opening, the widget asks /api/live-chat whether a sales
  * agent has an active heartbeat in the console.
@@ -13,7 +13,12 @@
  * server's rowid sequence so a reload never loses the visitor's own lines
  * and nothing is duplicated.
  *
- * v16 adds:
+ * v17 adds:
+ *   - selected model(s) travel with each message (visitor + agent console),
+ *     with multi-select, replace/clear, and per-message product cards
+ *   - date + local time on every chat turn
+ *   - click outside the chat window collapses it
+ * v16 already had:
  *   - two-line auto-scrollable composer (Enter sends, Shift+Enter new line)
  *   - screenshot paste + file picker via the existing R2 /api/upload endpoint
  *   - product-aware consultation: auto-detects the current product page,
@@ -42,6 +47,7 @@
   var SESSION_MAX_MS = 24 * 60 * 60 * 1000;
   var POLL_MS = 3000;
   var MAX_FILES = 5;
+  var MAX_PRODUCTS = 8;
   var MAX_BYTES = 10 * 1024 * 1024;
   var ALLOWED_EXT = ['pdf', 'jpg', 'jpeg', 'png', 'webp', 'heic',
     'dwg', 'dxf', 'skp', 'rvt', 'ies', 'zip', 'rar', '7z',
@@ -62,7 +68,8 @@
       uploadFail: 'Could not upload {name}.', maxFiles: 'Up to 5 files per message. Please email larger batches to ' + SALES_EMAIL + '.',
       badFile: 'Unsupported or too large: {name} (max 10 MB, PDF / image / CAD / Office).',
       quoteList: 'Ask about my quote list',
-      enterHint: 'Enter to send · Shift+Enter for new line'
+      enterHint: 'Enter to send · Shift+Enter for new line',
+      done: 'Done', clear: 'Clear', clearAll: 'Clear all'
     },
     de: {
       chat: 'Live-Chat', label: 'Jetzt chatten', quote: 'Angebot anfordern',
@@ -78,7 +85,8 @@
       maxFiles: 'Maximal 5 Dateien pro Nachricht. Größere Sendungen bitte an ' + SALES_EMAIL + '.',
       badFile: 'Nicht unterstützt oder zu groß: {name} (max. 10 MB, PDF / Bild / CAD / Office).',
       quoteList: 'Zu meiner Angebotsliste fragen',
-      enterHint: 'Enter zum Senden · Shift+Enter für neue Zeile'
+      enterHint: 'Enter zum Senden · Shift+Enter für neue Zeile',
+      done: 'Fertig', clear: 'Leeren', clearAll: 'Alle leeren'
     },
     es: {
       chat: 'Chat en vivo', label: 'Chatear con ventas', quote: 'Solicitar presupuesto',
@@ -94,7 +102,8 @@
       maxFiles: 'Hasta 5 archivos por mensaje. Envíe lotes mayores a ' + SALES_EMAIL + '.',
       badFile: 'No admitido o demasiado grande: {name} (máx. 10 MB, PDF / imagen / CAD / Office).',
       quoteList: 'Consultar mi lista de presupuesto',
-      enterHint: 'Enter para enviar · Shift+Enter para salto de línea'
+      enterHint: 'Enter para enviar · Shift+Enter para salto de línea',
+      done: 'Listo', clear: 'Limpiar', clearAll: 'Limpiar todo'
     }
   })[LANG] || ({
     chat: 'Live Chat', label: 'Chat with us', quote: 'Get a Quote',
@@ -109,7 +118,8 @@
     uploadFail: 'Could not upload {name}.', maxFiles: 'Up to 5 files per message. Please email larger batches to ' + SALES_EMAIL + '.',
     badFile: 'Unsupported or too large: {name} (max 10 MB, PDF / image / CAD / Office).',
     quoteList: 'Ask about my quote list',
-    enterHint: 'Enter to send · Shift+Enter for new line'
+    enterHint: 'Enter to send · Shift+Enter for new line',
+    done: 'Done', clear: 'Clear', clearAll: 'Clear all'
   });
 
   var SVG_CHAT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
@@ -140,19 +150,51 @@
   var pollTimer = null;
   var unread = 0;
   var originalTitle = '';
+  var lastOpenAt = 0;
   var els = {};
   var entryLeds = [];
-  var activeProduct = null;
+  var activeProducts = [];
   var activeCategory = '';
   var catalogPromise = null;
   var pendingFiles = [];
   var pickerOpen = false;
+  var pickerSelected = {};
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
     if (text != null) n.textContent = text;
     return n;
+  }
+
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function parseArr(v) {
+    if (!v) return [];
+    if (Array.isArray(v)) return v;
+    try { var a = JSON.parse(v); return Array.isArray(a) ? a : []; }
+    catch (e) { return []; }
+  }
+
+  /** Server timestamps are UTC ("YYYY-MM-DD HH:MM:SS.mmm"); render in local time. */
+  function fmtTime(v) {
+    var s = String(v || '').trim();
+    if (!s) return '';
+    var iso = s.replace(' ', 'T');
+    if (!/(Z|[+-]\d{2}:?\d{2})$/.test(iso)) iso += 'Z';
+    var dt = new Date(iso);
+    if (isNaN(dt.getTime())) return '';
+    function p(n) { return n < 10 ? '0' + n : '' + n; }
+    return dt.getFullYear() + '-' + p(dt.getMonth() + 1) + '-' + p(dt.getDate()) +
+      ' ' + p(dt.getHours()) + ':' + p(dt.getMinutes());
+  }
+
+  function prodKey(list) {
+    return (list || []).map(function (p) { return p.model || p.id || ''; }).join(',');
   }
 
   function getSessionId() {
@@ -264,10 +306,23 @@
       '.sl-msg.me{background:#ff6b00;color:#fff;margin-left:auto;border-bottom-right-radius:3px}',
       '.sl-msg.bot{background:#fff;border:1px solid #e6e6e6;color:#222;border-bottom-left-radius:3px}',
       '.sl-msg.human{background:#eef9f0;border:1px solid #bfe6c8;color:#123;border-bottom-left-radius:3px}',
-      '.sl-msg .sl-who{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.4px;opacity:.65;margin-bottom:3px}',
+      '.sl-meta-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:3px}',
+      '.sl-msg .sl-who{font-size:10px;text-transform:uppercase;letter-spacing:.4px;opacity:.65}',
+      '.sl-msg .sl-time{font-size:10px;opacity:.62;letter-spacing:.2px;font-variant-numeric:tabular-nums;white-space:nowrap}',
+      '.sl-msg.me .sl-time{opacity:.82}',
+      '.sl-prod-row{display:flex;flex-direction:column;gap:4px;margin-top:7px;white-space:normal}',
+      '.sl-prod-chip{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:6px;',
+      'background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.28);max-width:100%}',
+      '.sl-msg.bot .sl-prod-chip,.sl-msg.human .sl-prod-chip{background:#fff7f0;border-color:#ffd9b8}',
+      '.sl-prod-chip img{width:22px;height:22px;object-fit:contain;background:#fff;border-radius:3px;flex:none}',
+      '.sl-prod-chip span{min-width:0;display:block}',
+      '.sl-prod-chip b{display:block;font-size:11px;line-height:1.25}',
+      '.sl-prod-chip em{display:block;font-size:10px;opacity:.82;font-style:normal;',
+      'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}',
       '.sl-att-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}',
       '.sl-att-chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;line-height:1.3;',
       'background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:3px 7px;max-width:100%}',
+      '.sl-msg.bot .sl-att-chip,.sl-msg.human .sl-att-chip{background:#f3f4f6;border-color:#e2e5ea;color:#333}',
       '.sl-att-chip img{width:20px;height:20px;object-fit:cover;border-radius:3px;flex:none}',
       '.sl-note{font-size:11px;color:#888;text-align:center;margin:4px 0 10px}',
       '.sl-quick{padding:8px 12px 0;display:flex;flex-wrap:wrap;gap:6px;flex:none;max-height:96px;overflow-y:auto}',
@@ -279,14 +334,16 @@
       '.sl-tool-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid #e2e2e2;background:#fff;',
       'color:#555;border-radius:6px;padding:3px 7px;font:inherit;font-size:11px;cursor:pointer;line-height:1.4}',
       '.sl-tool-btn:hover{border-color:#ff6b00;color:#ff6b00;background:#fff7f0}',
-      '.sl-asst-ctx{display:none;align-items:center;gap:7px;background:#fff7f0;border:1px solid #ffd9b8;',
-      'border-radius:7px;padding:4px 7px;font-size:11px;color:#222}',
+      '.sl-asst-ctx{display:none;flex-wrap:wrap;gap:5px}',
       '.sl-asst-ctx.on{display:flex}',
-      '.sl-asst-ctx img{width:28px;height:28px;object-fit:contain;background:#fff;border-radius:4px;flex:none}',
-      '.sl-asst-ctx .ct{flex:1;min-width:0}',
-      '.sl-asst-ctx .ct b{display:block;color:#ff6b00;font-size:11px}',
-      '.sl-asst-ctx .ct span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#555}',
-      '.sl-asst-ctx .x{border:0;background:none;color:#999;cursor:pointer;font-size:15px;padding:0 3px}',
+      '.sl-ctx-item{display:inline-flex;align-items:center;gap:6px;background:#fff7f0;border:1px solid #ffd9b8;',
+      'border-radius:7px;padding:3px 5px 3px 4px;font-size:11px;color:#222;max-width:100%}',
+      '.sl-ctx-item img{width:26px;height:26px;object-fit:contain;background:#fff;border-radius:4px;flex:none}',
+      '.sl-ctx-item .ct{min-width:0;max-width:180px}',
+      '.sl-ctx-item .ct b{display:block;color:#ff6b00;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.sl-ctx-item .ct span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#555;font-size:10px}',
+      '.sl-ctx-item .x,.sl-ctx-clear{border:0;background:none;color:#999;cursor:pointer;font-size:15px;padding:0 3px}',
+      '.sl-ctx-clear{font-size:11px;color:#ff6b00;align-self:center;padding:0 5px}',
       '.sl-asst-files{display:flex;flex-wrap:wrap;gap:5px}',
       '.sl-asst-files:empty{display:none}',
       '.sl-file-chip{display:inline-flex;align-items:center;gap:5px;background:#f3f4f6;border:1px solid #e2e5ea;',
@@ -306,15 +363,19 @@
       '.sl-picker.on{display:flex}',
       '.sl-picker-head{padding:8px 10px;border-bottom:1px solid #eee;display:flex;gap:6px;align-items:center}',
       '.sl-picker-head input{flex:1;min-width:0;border:1px solid #ddd;border-radius:6px;padding:6px 8px;font:inherit;font-size:12px}',
-      '.sl-picker-head button{border:1px solid #ddd;background:#fff;border-radius:6px;cursor:pointer;font-size:12px;padding:5px 8px}',
+      '.sl-picker-head button{border:1px solid #ddd;background:#fff;border-radius:6px;cursor:pointer;font-size:12px;padding:5px 8px;white-space:nowrap}',
+      '.sl-picker-head .sl-picker-done{background:#ff6b00;border-color:#ff6b00;color:#fff;font-weight:600}',
       '.sl-picker-list{overflow-y:auto;flex:1;min-height:0}',
       '.sl-pitem{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid #f0f0f0;cursor:pointer}',
-      '.sl-pitem:hover{background:#fff7f0}',
+      '.sl-pitem:hover,.sl-pitem.sel{background:#fff7f0}',
       '.sl-pitem img{width:36px;height:36px;object-fit:contain;background:#fafafa;border-radius:4px;flex:none}',
       '.sl-pitem .pm{flex:1;min-width:0}',
       '.sl-pitem .pm b{display:block;font-size:11px;color:#ff6b00}',
       '.sl-pitem .pm span{display:block;font-size:12px;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.sl-pitem .pp{font-size:11px;color:#888;flex:none}',
+      '.sl-pick-mark{width:20px;height:20px;border-radius:50%;border:1px solid #ddd;color:#999;',
+      'display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}',
+      '.sl-pitem.sel .sl-pick-mark{background:#ff6b00;border-color:#ff6b00;color:#fff}',
       '.sl-picker-empty{padding:24px;text-align:center;color:#999;font-size:12px}',
       '.sl-src{font-size:11px;color:#888;margin-top:4px}'
     ].join('');
@@ -325,19 +386,40 @@
   function attRow(files) {
     if (!files || !files.length) return '';
     var html = '<div class="sl-att-row">' + files.map(function (f) {
-      var thumb = f._url ? '<img src="' + f._url + '" alt="" />' : '';
+      var thumb = f._url ? '<img src="' + escHtml(f._url) + '" alt="" />' : '';
       return '<span class="sl-att-chip">' + thumb + '📎 ' +
-        String(f.name || 'file').replace(/[&<>"]/g, '') +
+        escHtml(f.name || 'file') +
         (f.size ? ' · ' + fmtSize(f.size) : '') + '</span>';
     }).join('') + '</div>';
     return html;
   }
 
-  function push(who, text, meta, files) {
+  /** Product cards rendered inside a message bubble, one per selected model. */
+  function prodRow(products) {
+    if (!products || !products.length) return '';
+    return '<div class="sl-prod-row">' + products.slice(0, MAX_PRODUCTS).map(function (p) {
+      var img = p.image ? '<img src="' + escHtml(imgPath(p.image)) + '" alt="" />' : '';
+      var model = escHtml(p.model || p.id || '');
+      var name = p.name ? '<em>' + escHtml(p.name) + '</em>' : '';
+      return '<span class="sl-prod-chip">' + img +
+        '<span><b>' + model + '</b>' + name + '</span></span>';
+    }).join('') + '</div>';
+  }
+
+  function push(who, text, meta, files, products, createdAt) {
     var cls = who === 'me' ? 'me' : (who === 'human' ? 'human' : 'bot');
     var n = el('div', 'sl-msg ' + cls);
-    if (meta && who === 'human') n.appendChild(el('span', 'sl-who', meta));
+    var line = el('div', 'sl-meta-line');
+    if (meta && who === 'human') line.appendChild(el('span', 'sl-who', meta));
+    var ts = fmtTime(createdAt);
+    if (ts) line.appendChild(el('span', 'sl-time', ts));
+    if (line.childNodes.length) n.appendChild(line);
     n.appendChild(document.createTextNode(text));
+    if (products && products.length) {
+      var pw = document.createElement('div');
+      pw.innerHTML = prodRow(products);
+      while (pw.firstChild) n.appendChild(pw.firstChild);
+    }
     if (files && files.length) {
       var wrap = document.createElement('div');
       wrap.innerHTML = attRow(files);
@@ -394,19 +476,23 @@
       if (!seq || rendered[seq]) continue;
       rendered[seq] = true;
       var text = m.content || '';
+      var ps = parseArr(m.products);
+      var atts = parseArr(m.attachments);
       if (m.role === 'visitor') {
+        var key = prodKey(ps);
         var idx = -1;
         for (var j = 0; j < localPending.length; j++) {
-          if (localPending[j].text === text) { idx = j; break; }
+          if (localPending[j].text === text && localPending[j].pkey === key &&
+              localPending[j].files === atts.length) { idx = j; break; }
         }
         if (idx >= 0) { localPending.splice(idx, 1); continue; }
-        push('me', text);
+        push('me', text, null, atts, ps, m.created_at);
       } else if (m.role === 'human') {
         gotRealReply = true;
-        push('human', text, (handledBy || 'Sales') + ' · Live');
+        push('human', text, (handledBy || 'Sales') + ' · Live', atts, ps, m.created_at);
       } else if (m.role === 'assistant') {
         gotRealReply = true;
-        var node = push('bot', text);
+        var node = push('bot', text, null, atts, ps, m.created_at);
         if (m.degraded) node.appendChild(el('div', 'sl-src', 'Answered from knowledge base'));
       }
     }
@@ -553,29 +639,99 @@
     return catalogPromise;
   }
 
-  function setProduct(p) {
-    activeProduct = p || null;
-    if (!activeProduct) {
+  function renderCtx() {
+    els.ctx.innerHTML = '';
+    if (!activeProducts.length) {
       els.ctx.classList.remove('on');
-    } else {
-      var img = activeProduct.image || (activeProduct.images && activeProduct.images[0]) || '';
-      els.ctxImg.style.display = img ? 'block' : 'none';
-      if (img) els.ctxImg.src = imgPath(img);
-      els.ctxModel.textContent = activeProduct.model || activeProduct.id || 'Selected model';
-      els.ctxName.textContent = activeProduct.name || '';
-      els.ctx.classList.add('on');
+      els.prodBtn.lastChild.textContent = T.product;
+      return;
     }
+    activeProducts.forEach(function (p) {
+      var key = p.model || p.id || '';
+      var img = p.image || (p.images && p.images[0]) || '';
+      var item = el('div', 'sl-ctx-item');
+      if (img) {
+        var im = el('img');
+        im.src = imgPath(img);
+        im.alt = '';
+        item.appendChild(im);
+      }
+      var ct = el('div', 'ct');
+      ct.appendChild(el('b', null, key));
+      ct.appendChild(el('span', null, p.name || ''));
+      item.appendChild(ct);
+      var x = el('button', 'x', '×');
+      x.type = 'button';
+      x.setAttribute('aria-label', 'Remove ' + key);
+      x.onclick = function () { removeProduct(key); };
+      item.appendChild(x);
+      els.ctx.appendChild(item);
+    });
+    if (activeProducts.length > 1) {
+      var clr = el('button', 'sl-ctx-clear', T.clearAll);
+      clr.type = 'button';
+      clr.onclick = function () { setProducts([]); };
+      els.ctx.appendChild(clr);
+    }
+    els.ctx.classList.add('on');
+    els.prodBtn.lastChild.textContent = T.product + ' (' + activeProducts.length + ')';
+  }
+
+  function setProducts(list) {
+    var out = [];
+    var seen = {};
+    (Array.isArray(list) ? list : []).forEach(function (p) {
+      if (!p) return;
+      var key = p.model || p.id || '';
+      if (!key || seen[key]) return;
+      seen[key] = true;
+      out.push(p);
+      if (out.length >= MAX_PRODUCTS) return;
+    });
+    activeProducts = out.slice(0, MAX_PRODUCTS);
+    renderCtx();
     renderQuick();
   }
 
+  function setProduct(p) { setProducts(p ? [p] : []); }
+
+  function addProduct(p) {
+    if (!p) return;
+    var key = p.model || p.id || '';
+    if (!key) return;
+    var next = activeProducts.slice();
+    var found = false;
+    for (var i = 0; i < next.length; i++) {
+      if ((next[i].model || next[i].id) === key) { next[i] = p; found = true; break; }
+    }
+    if (!found) next.push(p);
+    setProducts(next);
+  }
+
+  function removeProduct(model) {
+    setProducts(activeProducts.filter(function (p) {
+      return (p.model || p.id) !== model;
+    }));
+  }
+
   function quickQuestions() {
-    if (activeProduct) {
-      var m = activeProduct.model || activeProduct.id;
+    if (activeProducts.length === 1) {
+      var m = activeProducts[0].model || activeProducts[0].id;
       return [
         'What is the MOQ for ' + m + '?',
         'What is the lead time for ' + m + '?',
         'Can you send the datasheet / IES for ' + m + '?',
         'Do you support OEM for ' + m + '?'
+      ];
+    }
+    if (activeProducts.length > 1) {
+      var a = activeProducts[0].model || activeProducts[0].id;
+      var b = activeProducts[1].model || activeProducts[1].id;
+      return [
+        'What is the MOQ for ' + a + ' and ' + b + '?',
+        'Please quote all ' + activeProducts.length + ' selected models.',
+        'Can you send datasheets for these models?',
+        'What is the lead time for these models?'
       ];
     }
     if (activeCategory) {
@@ -617,16 +773,23 @@
     });
     var text = 'I would like a quotation for these models from my quote list:\n' + lines.join('\n') +
       '\nPlease confirm MOQ, EXW price and lead time.';
-    if (!activeProduct && items.length && items[0].model) {
-      loadCatalog().then(function (list) {
+    loadCatalog().then(function (list) {
+      var matched = [];
+      items.forEach(function (it) {
+        var hit = null;
         for (var i = 0; i < list.length; i++) {
-          if (list[i].model === items[0].model || list[i].id === items[0].model) { setProduct(list[i]); break; }
+          if (list[i].model === it.model || list[i].id === it.model) { hit = list[i]; break; }
         }
-        ask(text);
+        matched.push(hit || { model: it.model || '', name: it.name || '', image: '', category: '' });
       });
-    } else {
+      setProducts(matched);
       ask(text);
-    }
+    });
+  }
+
+  function updatePickerCount() {
+    var n = Object.keys(pickerSelected).length;
+    els.pickerDone.textContent = T.done + (n ? ' (' + n + ')' : '');
   }
 
   function showPicker(v) {
@@ -635,6 +798,9 @@
     els.body.style.display = pickerOpen ? 'none' : '';
     els.quick.style.display = pickerOpen ? 'none' : '';
     if (!pickerOpen) return;
+    pickerSelected = {};
+    activeProducts.forEach(function (p) { pickerSelected[p.model || p.id] = p; });
+    updatePickerCount();
     els.pickerInput.value = '';
     renderPickerResults('');
     loadCatalog().then(function () { if (pickerOpen) renderPickerResults(''); });
@@ -660,7 +826,9 @@
       return;
     }
     hits.forEach(function (p) {
-      var row = el('div', 'sl-pitem');
+      var key = p.model || p.id || '';
+      var isSel = !!pickerSelected[key];
+      var row = el('div', 'sl-pitem' + (isSel ? ' sel' : ''));
       var img = p.image || (p.images && p.images[0]) || '';
       if (img) {
         var im = el('img');
@@ -673,10 +841,14 @@
       info.appendChild(el('span', null, p.name || ''));
       row.appendChild(info);
       if (p.price != null && p.price !== '') row.appendChild(el('span', 'pp', '$' + p.price));
+      row.appendChild(el('span', 'sl-pick-mark', isSel ? '✓' : '+'));
+      // Toggle selection and keep the picker open so multiple models can be
+      // added (or the current selection replaced via Clear) in one pass.
       row.onclick = function () {
-        setProduct(p);
-        showPicker(false);
-        els.input.focus();
+        if (pickerSelected[key]) delete pickerSelected[key];
+        else if (Object.keys(pickerSelected).length < MAX_PRODUCTS) pickerSelected[key] = p;
+        updatePickerCount();
+        renderPickerResults(els.pickerInput.value);
       };
       els.pickerList.appendChild(row);
     });
@@ -688,22 +860,16 @@
     if (pid) {
       loadCatalog().then(function (list) {
         for (var i = 0; i < list.length; i++) {
-          if (list[i].id === pid || list[i].model === pid) { setProduct(list[i]); return; }
+          if (list[i].id === pid || list[i].model === pid) { setProducts([list[i]]); return; }
         }
         // Product page but catalog not matched: still label the SKU.
-        activeProduct = { id: pid, model: pid, name: '', image: '' };
-        els.ctxModel.textContent = pid;
-        els.ctxName.textContent = 'Model on this page';
-        els.ctxImg.style.display = 'none';
-        els.ctx.classList.add('on');
-        renderQuick();
+        setProducts([{ id: pid, model: pid, name: 'Model on this page', image: '' }]);
       });
     }
     var cc = document.querySelector('[data-cc-cat],[data-cc-sub]');
     if (cc && !pid) {
       var cat = cc.getAttribute('data-cc-cat') || cc.getAttribute('data-cc-sub') || '';
       loadCatalog().then(function () {
-        var d = window.__SL_CHAT_CATALOG__;
         var labels = (window.__SL_CHAT_CATEGORIES__ || {});
         activeCategory = labels[cat] && labels[cat].label ? labels[cat].label : cat;
         renderQuick();
@@ -716,9 +882,12 @@
     var files = pendingFiles.slice();
     if ((!text && !files.length) || busy || uploading) return;
 
+    var selected = activeProducts.slice();
     var msg = text || ('[Attached: ' + files.map(function (f) { return f.name; }).join(', ') + ']');
-    var mine = push('me', msg, null, files);
-    localPending.push({ text: msg, node: mine });
+    // Snapshot products at send time so the message card stays accurate even
+    // when the buyer switches to another model later in the conversation.
+    var mine = push('me', msg, null, files, selected, new Date().toISOString());
+    localPending.push({ text: msg, node: mine, pkey: prodKey(selected), files: files.length });
     els.input.value = '';
     pendingFiles = [];
     renderPendingFiles();
@@ -726,7 +895,8 @@
 
     pendingWait = push('bot', online ? 'Sending…' : '…');
 
-    var prodSku = activeProduct ? (activeProduct.model || activeProduct.id || '') : (sku || currentSku());
+    var first = selected[0] || {};
+    var prodSku = selected.length ? (first.model || first.id || '') : (sku || currentSku());
 
     fetch(LIVE_ENDPOINT, {
       method: 'POST',
@@ -734,9 +904,16 @@
       body: JSON.stringify({
         sessionId: getSessionId(), message: msg, lang: LANG,
         sku: prodSku,
-        productName: activeProduct ? (activeProduct.name || '') : '',
-        productCategory: activeProduct ? (activeProduct.category || '') : '',
-        productImage: activeProduct ? (activeProduct.image || (activeProduct.images && activeProduct.images[0]) || '') : '',
+        productName: first.name || '',
+        productCategory: first.category || '',
+        productImage: first.image || '',
+        products: JSON.stringify(selected.map(function (p) {
+          return {
+            model: p.model || p.id || '', name: p.name || '',
+            image: p.image || (p.images && p.images[0]) || '',
+            category: p.category || ''
+          };
+        })),
         attachments: files.length ? JSON.stringify(files.map(function (f) {
           return { key: f.key, name: f.name, size: f.size, type: f.type };
         })) : '',
@@ -786,6 +963,7 @@
   function showPanel(v) {
     if (open === v) return;
     open = v;
+    if (open) lastOpenAt = Date.now();
     els.panel.classList.toggle('on', open);
     els.btn.innerHTML = open ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' : SVG_CHAT;
     els.btn.appendChild(els.badge);
@@ -863,6 +1041,16 @@
       bar.appendChild(bQuote);
       document.body.appendChild(bar);
     }
+
+    // 3) Clicking anywhere outside the chat window collapses it. Ignore
+    //    triggers ([data-chat-open]) and a short grace window after opening so
+    //    programmatic open() calls from page scripts are not closed instantly.
+    document.addEventListener('click', function (e) {
+      if (!open || Date.now() - lastOpenAt < 300) return;
+      var t = e.target;
+      if (t && t.closest && (t.closest('.sl-asst') || t.closest('[data-chat-open]'))) return;
+      showPanel(false);
+    }, false);
   }
 
   function build() {
@@ -907,24 +1095,10 @@
     var quick = el('div', 'sl-quick');
     var foot = el('div', 'sl-asst-foot');
 
-    // Product context chip (auto-detected or picked by the buyer)
+    // Multi-model context chips (auto-detected or picked by the buyer)
     var ctx = el('div', 'sl-asst-ctx');
-    var ctxImg = el('img');
-    ctxImg.alt = '';
-    var ctxText = el('div', 'ct');
-    var ctxModel = el('b', null, '');
-    var ctxName = el('span', null, '');
-    ctxText.appendChild(ctxModel);
-    ctxText.appendChild(ctxName);
-    var ctxX = el('button', 'x', '×');
-    ctxX.type = 'button';
-    ctxX.setAttribute('aria-label', 'Clear selected model');
-    ctxX.onclick = function () { setProduct(null); };
-    ctx.appendChild(ctxImg);
-    ctx.appendChild(ctxText);
-    ctx.appendChild(ctxX);
 
-    // Toolbar: attach file / paste screenshot / select model
+    // Toolbar: attach file / paste screenshot / select one or more models
     var tools = el('div', 'sl-asst-tools');
     var fileInput = el('input', 'sl-file-input');
     fileInput.type = 'file';
@@ -941,7 +1115,8 @@
     attachBtn.onclick = function () { fileInput.click(); };
     var prodBtn = el('button', 'sl-tool-btn');
     prodBtn.type = 'button';
-    prodBtn.innerHTML = SVG_BOX + '<span>' + T.product + '</span>';
+    prodBtn.innerHTML = SVG_BOX;
+    prodBtn.appendChild(el('span', null, T.product));
     prodBtn.title = T.product;
     prodBtn.onclick = function () { showPicker(!pickerOpen); };
     tools.appendChild(attachBtn);
@@ -957,12 +1132,28 @@
     pickerInput.type = 'search';
     pickerInput.placeholder = T.searchModel;
     pickerInput.setAttribute('aria-label', T.searchModel);
-    var pickerClose = el('button', null, '×');
-    pickerClose.type = 'button';
-    pickerClose.setAttribute('aria-label', 'Close model picker');
-    pickerClose.onclick = function () { showPicker(false); };
+    var pickerClear = el('button', null, T.clear);
+    pickerClear.type = 'button';
+    pickerClear.setAttribute('aria-label', 'Clear selected models');
+    pickerClear.onclick = function () {
+      pickerSelected = {};
+      updatePickerCount();
+      renderPickerResults(pickerInput.value);
+    };
+    var pickerDone = el('button', 'sl-picker-done', T.done);
+    pickerDone.type = 'button';
+    pickerDone.onclick = function () {
+      var list = [];
+      for (var k in pickerSelected) {
+        if (Object.prototype.hasOwnProperty.call(pickerSelected, k)) list.push(pickerSelected[k]);
+      }
+      setProducts(list);
+      showPicker(false);
+      els.input.focus();
+    };
     pickerHead.appendChild(pickerInput);
-    pickerHead.appendChild(pickerClose);
+    pickerHead.appendChild(pickerClear);
+    pickerHead.appendChild(pickerDone);
     var pickerList = el('div', 'sl-picker-list');
     picker.appendChild(pickerHead);
     picker.appendChild(pickerList);
@@ -1011,12 +1202,13 @@
     els = {
       panel: panel, body: body, input: input, send: send, btn: btn,
       label: label, led: led, statusText: statusText, badge: badge, expand: expand,
-      quick: quick, ctx: ctx, ctxImg: ctxImg, ctxModel: ctxModel, ctxName: ctxName,
-      files: files, fileInput: fileInput, picker: picker, pickerInput: pickerInput,
-      pickerList: pickerList
+      quick: quick, ctx: ctx, files: files, fileInput: fileInput,
+      prodBtn: prodBtn, picker: picker, pickerInput: pickerInput,
+      pickerList: pickerList, pickerDone: pickerDone
     };
     expanded = rememberedExpand;
 
+    renderCtx();
     renderQuick();
     send.onclick = function () { ask(input.value); };
     input.onkeydown = function (e) {
@@ -1037,11 +1229,17 @@
     open: openChat,
     ask: ask,
     selectProduct: setProduct,
+    addProduct: addProduct,
+    removeProduct: removeProduct,
+    setProducts: setProducts,
     addFiles: addFiles,
     getStatus: function () {
-      return { online: online, handledBy: handledBy, sessionId: sessionId,
-        product: activeProduct ? (activeProduct.model || activeProduct.id) : '',
-        attachments: pendingFiles.length };
+      return {
+        online: online, handledBy: handledBy, sessionId: sessionId,
+        product: activeProducts[0] ? (activeProducts[0].model || activeProducts[0].id) : '',
+        products: activeProducts.map(function (p) { return p.model || p.id || ''; }),
+        attachments: pendingFiles.length
+      };
     }
   };
 
