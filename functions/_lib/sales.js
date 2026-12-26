@@ -42,8 +42,8 @@ const NO_KB = {
 // Offline AI lead-capture nudge: appended deterministically so every AI reply
 // asks for a reply channel even when the model is degraded or omitting it.
 const CONTACT_ASK = {
-  en: 'To get a precise quote and a faster follow-up, please leave your WhatsApp number or email address here — our sales engineer can reach you directly.',
-  zh: '为了给您发准确报价并更快跟进，请在这里留下您的 WhatsApp 号码或邮箱，方便销售工程师直接联系您。',
+  en: 'To get a precise quote and a faster follow-up, please leave your WhatsApp number or email address here — our sales engineer can reach you directly. You can also contact us anytime at sales20@rigelighting.com or WhatsApp +86 134 3026 2182 (https://wa.me/8613430262182).',
+  zh: '为了给您发准确报价并更快跟进，请在这里留下您的 WhatsApp 号码或邮箱，方便销售工程师直接联系您。也可以直接联系我们：邮箱 sales20@rigelighting.com，WhatsApp +86 134 3026 2182（https://wa.me/8613430262182）。',
 };
 
 const EMAIL_RE = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i;
