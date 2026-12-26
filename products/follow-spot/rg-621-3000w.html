@@ -24,6 +24,8 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/brand/favicon-32.png" />
   <style>
+    /* Show full product photo (no cropping) on both main gallery and thumbnails */
+    .gallery-main-img, .gallery-thumb img { object-fit: contain; }
     .pm-play-badge { position:absolute; right:14px; bottom:14px; z-index:3; border:0; cursor:pointer;
       background:rgba(255,107,0,.95); color:#fff; font-weight:700; font-size:.85rem; padding:10px 16px;
       border-radius:999px; box-shadow:0 6px 20px rgba(0,0,0,.35); }
