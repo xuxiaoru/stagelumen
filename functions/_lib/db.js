@@ -290,7 +290,8 @@ export async function upsertChatSession(env, s) {
 export async function updateChatSession(env, id, patch) {
   if (!hasDb(env)) return false;
   const allowed = ['email', 'intent', 'urgency', 'score', 'stage', 'lead_id',
-    'status', 'note', 'handled_by', 'msg_count', 'model_hit', 'visitor', 'lang'];
+    'status', 'note', 'handled_by', 'msg_count', 'model_hit', 'product_name',
+    'product_image', 'visitor', 'lang'];
   const keys = Object.keys(patch).filter((k) => allowed.indexOf(k) !== -1);
   if (!keys.length) return false;
   const args = keys.map((k) => patch[k]);
@@ -318,12 +319,33 @@ export async function insertChatMessage(env, m) {
   return run(
     env,
     `INSERT INTO chat_messages
-       (id, session_id, role, content, model, degraded, sources, created_at)
-     VALUES (?,?,?,?,?,?,?,?)`,
+       (id, session_id, role, content, model, degraded, sources, attachments, created_at)
+     VALUES (?,?,?,?,?,?,?,?,?)`,
     [
       m.id, m.session_id, m.role, m.content || '', m.model || '',
-      m.degraded ? 1 : 0, m.sources ? JSON.stringify(m.sources) : '', nowMs(),
+      m.degraded ? 1 : 0, m.sources ? JSON.stringify(m.sources) : '',
+      m.attachments ? JSON.stringify(m.attachments) : '', nowMs(),
     ]
+  );
+}
+
+/**
+ * Attach R2 file descriptors to the most recent visitor message of a session.
+ * Used by the offline AI path: /api/chat inserts the visitor turn internally,
+ * so the descriptors have to be attached to that row afterwards.
+ */
+export async function attachChatMessageFiles(env, sessionId, attachments) {
+  if (!hasDb(env) || !attachments || !attachments.length) return false;
+  const id = await one(
+    env,
+    "SELECT id FROM chat_messages WHERE session_id = ? AND role = 'visitor' ORDER BY rowid DESC LIMIT 1",
+    [sessionId]
+  );
+  if (!id) return false;
+  return run(
+    env,
+    'UPDATE chat_messages SET attachments = ? WHERE id = ?',
+    [JSON.stringify(attachments), id.id]
   );
 }
 
@@ -339,7 +361,8 @@ export async function listChatSessions(env, opts = {}) {
   let sql =
     'SELECT s.*, ' +
     '(SELECT m.content FROM chat_messages m WHERE m.session_id = s.id ' +
-    " AND m.role = 'visitor' ORDER BY m.created_at ASC, m.rowid ASC LIMIT 1) AS preview " +
+    " AND m.role = 'visitor' ORDER BY m.created_at ASC, m.rowid ASC LIMIT 1) AS preview, " +
+    "(SELECT COUNT(*) FROM chat_messages m WHERE m.session_id = s.id AND m.attachments IS NOT NULL AND m.attachments != '') AS att_count " +
     'FROM chat_sessions s WHERE 1=1';
   const args = [];
 
@@ -454,7 +477,7 @@ export async function liveMessages(env, sessionId, afterSeq = 0, limit = 200) {
   if (!hasDb(env)) return [];
   const after = Math.max(0, parseInt(afterSeq, 10) || 0);
   const cap = Math.min(Math.max(parseInt(limit, 10) || 200, 1), 500);
-  const fields = 'rowid AS seq, id, session_id, role, content, model, degraded, sources, created_at';
+  const fields = 'rowid AS seq, id, session_id, role, content, model, degraded, sources, attachments, created_at';
   if (after > 0) {
     return all(
       env,

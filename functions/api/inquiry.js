@@ -20,7 +20,7 @@ import { notifyAll, sendAutoReplyVerbose } from '../_lib/notify.js';
  * the visitor actually saw. Bump this whenever privacy.html changes in a way
  * that matters, so old records keep pointing at the text they agreed to.
  */
-const CONSENT_VERSION = '2026-09-27';
+const CONSENT_VERSION = '2026-12-26';
 
 export async function onRequest(context) {
   // Nothing below may escape as an unhandled exception: the lead is usually

@@ -84,7 +84,9 @@ const STATEMENTS = [
      status TEXT DEFAULT 'open',      -- open | claimed | closed | archived
      note TEXT, handled_by TEXT,
      msg_count INTEGER DEFAULT 0,
-     model_hit TEXT,
+     model_hit TEXT,                  -- SKU the buyer is asking about
+     product_name TEXT,               -- human-readable product title
+     product_image TEXT,              -- product thumbnail path
      page_url TEXT, referrer TEXT, country TEXT, ip TEXT, ua TEXT,
      created_at TEXT, updated_at
    )`,
@@ -96,6 +98,7 @@ const STATEMENTS = [
      model TEXT,
      degraded INTEGER DEFAULT 0,
      sources TEXT,                    -- JSON array, may be empty
+     attachments TEXT,                -- JSON [{key,name,size,type}] stored in R2
      created_at TEXT
    )`,
   `CREATE INDEX IF NOT EXISTS idx_chat_updated ON chat_sessions(updated_at DESC)`,
@@ -141,31 +144,40 @@ let colsChecked = false;
  * SQLite ALTER is O(1) and idempotent-safe because we check against PRAGMA.
  */
 const COLUMN_MIGRATIONS = [
-  { column: 'autoreply_sent', ddl: 'ALTER TABLE leads ADD COLUMN autoreply_sent INTEGER DEFAULT 0' },
-  { column: 'product_category', ddl: 'ALTER TABLE leads ADD COLUMN product_category TEXT' },
-  { column: 'product_image', ddl: 'ALTER TABLE leads ADD COLUMN product_image TEXT' },
+  { table: 'leads', column: 'autoreply_sent', ddl: 'ALTER TABLE leads ADD COLUMN autoreply_sent INTEGER DEFAULT 0' },
+  { table: 'leads', column: 'product_category', ddl: 'ALTER TABLE leads ADD COLUMN product_category TEXT' },
+  { table: 'leads', column: 'product_image', ddl: 'ALTER TABLE leads ADD COLUMN product_image TEXT' },
   // Quote basket: JSON array of {model, name, qty, image, category, price}.
   // Added well after launch, so existing rows keep NULL and every reader must
   // fall back to the single sku/product_name columns.
-  { column: 'items', ddl: 'ALTER TABLE leads ADD COLUMN items TEXT' },
+  { table: 'leads', column: 'items', ddl: 'ALTER TABLE leads ADD COLUMN items TEXT' },
   // GDPR: proof of consent. A checkbox that is not recorded is not consent —
   // when a regulator (or a buyer) asks "show me they agreed", these two
   // columns are the answer. consent_ver pins the policy revision they saw.
-  { column: 'consent_at', ddl: 'ALTER TABLE leads ADD COLUMN consent_at TEXT' },
-  { column: 'consent_ver', ddl: 'ALTER TABLE leads ADD COLUMN consent_ver TEXT' },
+  { table: 'leads', column: 'consent_at', ddl: 'ALTER TABLE leads ADD COLUMN consent_at TEXT' },
+  { table: 'leads', column: 'consent_ver', ddl: 'ALTER TABLE leads ADD COLUMN consent_ver TEXT' },
   // RFQ file attachments, stored in R2; the row only keeps the descriptors.
-  { column: 'attachments', ddl: 'ALTER TABLE leads ADD COLUMN attachments TEXT' },
+  { table: 'leads', column: 'attachments', ddl: 'ALTER TABLE leads ADD COLUMN attachments TEXT' },
+  // Live chat screenshots / drawings (same R2 bucket, descriptors only).
+  { table: 'chat_messages', column: 'attachments', ddl: 'ALTER TABLE chat_messages ADD COLUMN attachments TEXT' },
+  // Product context so the agent sees which model the buyer is asking about.
+  { table: 'chat_sessions', column: 'product_name', ddl: 'ALTER TABLE chat_sessions ADD COLUMN product_name TEXT' },
+  { table: 'chat_sessions', column: 'product_image', ddl: 'ALTER TABLE chat_sessions ADD COLUMN product_image TEXT' },
 ];
 
 async function ensureColumns(env) {
   if (colsChecked) return true;
   try {
-    const cols = await all(env, 'PRAGMA table_info(leads)');
-    const names = (cols || []).map((c) => c.name);
+    const tables = ['leads', 'chat_messages', 'chat_sessions'];
+    const existing = {};
+    for (const t of tables) {
+      const cols = await all(env, 'PRAGMA table_info(' + t + ')');
+      existing[t] = (cols || []).map((c) => c.name);
+    }
     for (const m of COLUMN_MIGRATIONS) {
-      if (names.indexOf(m.column) === -1) {
+      if (existing[m.table] && existing[m.table].indexOf(m.column) === -1) {
         await run(env, m.ddl);
-        console.log('[schema] added column leads.' + m.column);
+        console.log('[schema] added column ' + m.table + '.' + m.column);
       }
     }
     colsChecked = true;

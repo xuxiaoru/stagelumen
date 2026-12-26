@@ -64,6 +64,15 @@
   .turn.human{background:rgba(255,107,0,.16);border:1px solid rgba(255,107,0,.4);margin-left:auto}
   .turn.assistant{background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.25);margin-left:auto}
   .turn .who{font-size:10px;color:var(--dim);display:block;margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px}
+  .att-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+  .att{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:4px 8px;border-radius:7px;
+       background:rgba(0,212,255,.10);border:1px solid rgba(0,212,255,.3);color:var(--cyan);
+       text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .att:hover{text-decoration:underline;border-color:var(--cyan)}
+  .prod-card{display:inline-flex;align-items:center;gap:9px;padding:5px 9px;border-radius:8px;
+             background:rgba(255,107,0,.10);border:1px solid rgba(255,107,0,.35);color:var(--txt);font-size:12px}
+  .prod-card img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:5px;flex:none}
+  .prod-card b{color:var(--brand)}
   .chips{padding:8px 12px 0;display:flex;gap:6px;flex-wrap:wrap}
   .chips button{font-size:11px;padding:4px 9px;border-radius:99px;color:var(--dim)}
   .composer{padding:10px 12px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:flex-end;background:var(--panel2)}
@@ -133,6 +142,33 @@
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function fmtSize(n){
+    n = Number(n||0);
+    if (!n) return '';
+    return n < 1024 ? n + ' B' : (n < 1048576 ? Math.round(n/1024) + ' KB' : (n/1048576).toFixed(1) + ' MB');
+  }
+
+  function attHtml(m){
+    var raw = m && m.attachments;
+    if (!raw) return '';
+    var arr = raw;
+    if (typeof raw === 'string') { try { arr = JSON.parse(raw); } catch(e){ return ''; } }
+    if (!Array.isArray(arr) || !arr.length) return '';
+    return '<div class="att-list">' + arr.map(function(a){
+      if (!a || !a.key) return '';
+      var href = '/api/upload?key=' + encodeURIComponent(a.key) + '&token=' + encodeURIComponent(token);
+      return '<a class="att" href="' + esc(href) + '" target="_blank" rel="noopener">📎 ' +
+        esc(a.name || 'file') + (a.size ? ' (' + esc(fmtSize(a.size)) + ')' : '') + '</a>';
+    }).join('') + '</div>';
+  }
+
+  function turnHtml(m){
+    var cls = m.role === 'visitor' ? 'visitor' : (m.role === 'human' ? 'human' : 'assistant');
+    var who = m.role === 'visitor' ? 'Buyer' : (m.role === 'human' ? 'You · Live' : 'AI assistant');
+    return '<div class="turn ' + cls + '"><span class="who">' + who + '</span>' +
+      esc(m.content) + attHtml(m) + '</div>';
+  }
 
   function api(path, opts){
     opts = opts || {};
@@ -213,6 +249,7 @@
         '<div class="top"><span>' + esc(s.country || 'Visitor') + unread + '</span><span>' + esc(when) + '</span></div>' +
         '<div class="prev">' + esc(s.preview || '(no messages)') + '</div>' +
         '<div class="meta"><span class="pill ' + esc(s.status) + '">' + esc(s.status || 'open') + '</span>' +
+        (Number(s.att_count) ? '<span class="pill visitor">📎 ' + esc(s.att_count) + '</span>' : '') +
         (s.email ? '<span>' + esc(s.email) + '</span>' : '<span class="muted">anonymous</span>') +
         '<span>' + esc(s.msg_count || 0) + ' msgs</span></div></div>';
     }).join('');
@@ -234,11 +271,7 @@
   function renderThread(msgs){
     var box = $('thread');
     var atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
-    box.innerHTML = msgs.length ? msgs.map(function(m){
-      var cls = m.role === 'visitor' ? 'visitor' : (m.role === 'human' ? 'human' : 'assistant');
-      var who = m.role === 'visitor' ? 'Buyer' : (m.role === 'human' ? 'You · ' + esc(m.model || 'Live') : 'AI assistant');
-      return '<div class="turn ' + cls + '"><span class="who">' + who + '</span>' + esc(m.content) + '</div>';
-    }).join('') : '<div class="empty">No messages in this thread yet.</div>';
+    box.innerHTML = msgs.length ? msgs.map(turnHtml).join('') : '<div class="empty">No messages in this thread yet.</div>';
     if (atBottom) box.scrollTop = box.scrollHeight;
   }
 
@@ -251,7 +284,16 @@
       seenCounts[id] = Number(d.session.msg_count || 0);
       $('threadHead').innerHTML = 'Conversation <span class="spacer"></span><span class="muted">' + esc(id) + '</span>';
       $('chatMeta').style.display = 'flex';
-      $('chatMeta').innerHTML =
+      var prod = '';
+      if (d.session.model_hit || d.session.product_name) {
+        var img = d.session.product_image
+          ? '<img src="' + esc(d.session.product_image.charAt(0) === '/' ? d.session.product_image : '/' + d.session.product_image) + '" alt="" />'
+          : '';
+        var label = d.session.product_name || d.session.model_hit;
+        prod = '<span class="prod-card">' + img + '<span>Viewing: <b>' + esc(label) + '</b>' +
+          (d.session.model_hit ? ' · ' + esc(d.session.model_hit) : '') + '</span></span>';
+      }
+      $('chatMeta').innerHTML = prod +
         '<span>Country: <b>' + esc(d.session.country || '-') + '</b></span>' +
         '<span>Intent: <b>' + esc(d.session.intent || '-') + '</b> / ' + esc(d.session.score || 0) + '</span>' +
         '<span>Status: <b>' + esc(d.session.status || '-') + '</b></span>' +
@@ -276,11 +318,7 @@
       if (hadVisitor) beep();
       var box = $('thread');
       var atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
-      fresh.forEach(function(m){
-        var cls = m.role === 'visitor' ? 'visitor' : (m.role === 'human' ? 'human' : 'assistant');
-        var who = m.role === 'visitor' ? 'Buyer' : (m.role === 'human' ? 'You · Live' : 'AI assistant');
-        box.insertAdjacentHTML('beforeend', '<div class="turn ' + cls + '"><span class="who">' + who + '</span>' + esc(m.content) + '</div>');
-      });
+      fresh.forEach(function(m){ box.insertAdjacentHTML('beforeend', turnHtml(m)); });
       if (atBottom) box.scrollTop = box.scrollHeight;
       loadQueue();
     });

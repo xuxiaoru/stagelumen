@@ -2,7 +2,7 @@
  * /api/live-chat — visitor side of the human-first live chat.
  *
  * GET  ?sessionId=cs_xxx&after=42  -> presence + new messages since rowid 42
- * POST {sessionId, message, ...}   -> send a message
+ * POST {sessionId, message, attachments, sku, productName, ...} -> send a message
  *
  * Routing rule (agreed product behaviour): a human takes priority. When the
  * sales console has a live heartbeat, every visitor message goes straight into
@@ -11,7 +11,9 @@
  * AI sales assistant so no buyer ever hits a dead end.
  *
  * Both modes share one transcript (chat_sessions / chat_messages) so a thread
- * started with AI can be read by a human and vice versa.
+ * started with AI can be read by a human and vice versa. Files are uploaded
+ * separately through the public /api/upload (R2) endpoint; only descriptors
+ * ({key,name,size,type}) travel through here and are stored in D1.
  */
 
 import {
@@ -19,16 +21,47 @@ import {
 } from '../_lib/util.js';
 import {
   hitRate, hasDb, upsertChatSession, updateChatSession, insertChatMessage,
-  getChatSession, listChatMessages, liveMessages, getPresence,
+  attachChatMessageFiles, getChatSession, listChatMessages, liveMessages, getPresence,
 } from '../_lib/db.js';
 import { ensureSchema } from '../_lib/schema.js';
 import { onRequest as chatOnRequest } from './chat.js';
 
 const SESSION_RE = /^[a-z0-9_-]{8,48}$/i;
+const MAX_ATT = 5;
+const MAX_BYTES = 10 * 1024 * 1024;
+const IMG_PATH_RE = /^\/?assets\/images\/[A-Za-z0-9._\-\/]+$/;
 
 function validSid(v) {
   const s = str(v, 48);
   return SESSION_RE.test(s) ? s : '';
+}
+
+/** Only accept R2 keys minted by /api/upload — never arbitrary bucket keys. */
+function sanitizeAttachments(raw) {
+  let arr = raw;
+  if (typeof raw === 'string') {
+    if (!raw) return [];
+    try { arr = JSON.parse(raw); } catch (e) { return []; }
+  }
+  if (!Array.isArray(arr)) return [];
+  const out = [];
+  for (const a of arr.slice(0, MAX_ATT)) {
+    if (!a || typeof a !== 'object') continue;
+    const key = str(a.key, 300);
+    if (!key || key.indexOf('uploads/') !== 0 || key.indexOf('..') !== -1) continue;
+    out.push({
+      key,
+      name: str(a.name, 120) || 'file',
+      size: Math.min(Math.max(parseInt(a.size, 10) || 0, 0), MAX_BYTES),
+      type: str(a.type, 80),
+    });
+  }
+  return out;
+}
+
+function sanitizeImage(v) {
+  const p = str(v, 300);
+  return IMG_PATH_RE.test(p) && p.indexOf('..') === -1 ? p : '';
 }
 
 async function snapshot(env, request, sessionId, afterSeq) {
@@ -81,15 +114,23 @@ async function post_(context) {
     return fail('Invalid JSON body', 400);
   }
 
+  const attachments = sanitizeAttachments(body.attachments);
   const message = str(body.message, 800);
-  if (!message) return fail('message is required', 422);
+  if (!message && !attachments.length) return fail('message or attachment is required', 422);
+  // A screenshot with no typed caption still needs readable text in D1 and in
+  // the AI prompt, so we label it with the attached file names.
+  const content = message || ('[Attached: ' + attachments.map((a) => a.name).join(', ') + ']');
 
   const sessionId = validSid(body.sessionId) || uid('cs');
   const presence = await getPresence(env);
+  const sku = str(body.sku, 64);
+  const productName = str(body.productName, 200);
+  const productImage = sanitizeImage(body.productImage);
 
   if (presence.online) {
-    // Human-first: persist the buyer's message, flag the thread as claimed so
-    // it stands out in the console, and let the console poll pick it up.
+    // Human-first: persist the buyer's message + product context, flag the
+    // thread as claimed so it stands out in the console, and let the console
+    // poll pick it up.
     if (hasDb(env)) {
       await upsertChatSession(env, {
         id: sessionId,
@@ -104,10 +145,14 @@ async function post_(context) {
       await updateChatSession(env, sessionId, {
         status: 'claimed',
         handled_by: presence.handledBy || 'live agent',
+        ...(sku ? { model_hit: sku } : {}),
+        ...(productName ? { product_name: productName } : {}),
+        ...(productImage ? { product_image: productImage } : {}),
       });
       await insertChatMessage(env, {
         id: uid('cm'), session_id: sessionId, role: 'visitor',
-        content: message, model: '', degraded: 0, sources: '',
+        content, model: '', degraded: 0, sources: '',
+        attachments,
       });
       const rows = await listChatMessages(env, sessionId, 300);
       await updateChatSession(env, sessionId, { msg_count: rows.length });
@@ -129,9 +174,9 @@ async function post_(context) {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
-      message,
+      message: content,
       lang: str(body.lang, 8),
-      sku: str(body.sku, 64),
+      sku,
       pageUrl: str(body.pageUrl, 500),
       visitorId: str(body.visitorId, 64),
       sessionId,
@@ -145,6 +190,16 @@ async function post_(context) {
     waitUntil: context.waitUntil ? context.waitUntil.bind(context) : undefined,
   });
   if (!res.ok) return fail('Assistant unavailable', 503);
+
+  if (attachments.length) {
+    await attachChatMessageFiles(env, sessionId, attachments);
+    if (productName || productImage) {
+      await updateChatSession(env, sessionId, {
+        ...(productName ? { product_name: productName } : {}),
+        ...(productImage ? { product_image: productImage } : {}),
+      });
+    }
+  }
 
   return ok(await snapshot(env, request, sessionId, body.after));
 }

@@ -1,5 +1,5 @@
 /**
- * RiGeBa Lighting live chat + sales assistant widget (v14).
+ * RiGeBa Lighting live chat + sales assistant widget (v16).
  *
  * Human-first: on opening, the widget asks /api/live-chat whether a sales
  * agent has an active heartbeat in the console.
@@ -13,25 +13,39 @@
  * server's rowid sequence so a reload never loses the visitor's own lines
  * and nothing is duplicated.
  *
+ * v16 adds:
+ *   - two-line auto-scrollable composer (Enter sends, Shift+Enter new line)
+ *   - screenshot paste + file picker via the existing R2 /api/upload endpoint
+ *   - product-aware consultation: auto-detects the current product page,
+ *     lets the buyer pick any of the 812 models, attaches product context to
+ *     every message, and offers one-click quote-basket consultation
+ *
  * Entry points (all wired automatically by this file, on every page that
  * loads it):
  *   1. Floating launcher + "Chat with us" label, bottom right
  *   2. Header "Live Chat" button next to "Get a Quote" (desktop)
  *   3. Sticky mobile action bar: Chat / WhatsApp / Quote (<= 768px)
- *   5. Any element with [data-chat-open], optionally with data-chat-prefill
+ *   4. Any element with [data-chat-open], optionally with data-chat-prefill
  *      and data-chat-sku (used by product pages, RFQ, contact, finder)
- *   6. Public API: window.RiGeBaChat.open(prefill)
+ *   5. Public API: window.RiGeBaChat.open(prefill)
  */
 (function () {
   'use strict';
 
   var LIVE_ENDPOINT = '/api/live-chat';
+  var UPLOAD_ENDPOINT = '/api/upload';
+  var CATALOG_ENDPOINT = '/data/products.json';
   var SALES_EMAIL = 'sales20@rigelighting.com';
   var DEFAULT_WA = 'https://wa.me/8613430262182';
   var SESSION_KEY = 'sl_chat_session';
   var EXPAND_KEY = 'sl_chat_expanded';
   var SESSION_MAX_MS = 24 * 60 * 60 * 1000;
   var POLL_MS = 3000;
+  var MAX_FILES = 5;
+  var MAX_BYTES = 10 * 1024 * 1024;
+  var ALLOWED_EXT = ['pdf', 'jpg', 'jpeg', 'png', 'webp', 'heic',
+    'dwg', 'dxf', 'skp', 'rvt', 'ies', 'zip', 'rar', '7z',
+    'xlsx', 'xls', 'csv', 'ods', 'doc', 'docx', 'odt', 'ppt', 'pptx', 'txt', 'rtf'];
 
   var LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
   var T = ({
@@ -42,7 +56,13 @@
       onlinePlaceholder: 'Chat with our sales team…',
       offlinePlaceholder: 'Ask about MOQ, lead time, specs…',
       nowOnline: 'Our sales team is now online — your messages go straight to them.',
-      nowOffline: 'Our sales team is offline for now. The AI assistant will help, or email ' + SALES_EMAIL + '.'
+      nowOffline: 'Our sales team is offline for now. The AI assistant will help, or email ' + SALES_EMAIL + '.',
+      attach: 'Attach file / paste screenshot', product: 'Select model',
+      searchModel: 'Search model or keyword…', noModel: 'No matching model found',
+      uploadFail: 'Could not upload {name}.', maxFiles: 'Up to 5 files per message. Please email larger batches to ' + SALES_EMAIL + '.',
+      badFile: 'Unsupported or too large: {name} (max 10 MB, PDF / image / CAD / Office).',
+      quoteList: 'Ask about my quote list',
+      enterHint: 'Enter to send · Shift+Enter for new line'
     },
     de: {
       chat: 'Live-Chat', label: 'Jetzt chatten', quote: 'Angebot anfordern',
@@ -51,7 +71,14 @@
       onlinePlaceholder: 'Nachricht an unser Vertriebsteam…',
       offlinePlaceholder: 'Fragen zu MOQ, Lieferzeit, Datenblatt…',
       nowOnline: 'Unser Vertriebsteam ist jetzt online — Ihre Nachrichten gehen direkt dorthin.',
-      nowOffline: 'Unser Vertriebsteam ist derzeit offline. Der KI-Assistent hilft, oder schreiben Sie an ' + SALES_EMAIL + '.'
+      nowOffline: 'Unser Vertriebsteam ist derzeit offline. Der KI-Assistent hilft, oder schreiben Sie an ' + SALES_EMAIL + '.',
+      attach: 'Datei anhängen / Screenshot einfügen', product: 'Modell wählen',
+      searchModel: 'Modell oder Stichwort suchen…', noModel: 'Kein passendes Modell gefunden',
+      uploadFail: '{name} konnte nicht hochgeladen werden.',
+      maxFiles: 'Maximal 5 Dateien pro Nachricht. Größere Sendungen bitte an ' + SALES_EMAIL + '.',
+      badFile: 'Nicht unterstützt oder zu groß: {name} (max. 10 MB, PDF / Bild / CAD / Office).',
+      quoteList: 'Zu meiner Angebotsliste fragen',
+      enterHint: 'Enter zum Senden · Shift+Enter für neue Zeile'
     },
     es: {
       chat: 'Chat en vivo', label: 'Chatear con ventas', quote: 'Solicitar presupuesto',
@@ -60,7 +87,14 @@
       onlinePlaceholder: 'Escriba a nuestro equipo de ventas…',
       offlinePlaceholder: 'Pregunte por MOQ, plazo o especificaciones…',
       nowOnline: 'Nuestro equipo de ventas está en línea — sus mensajes llegan directamente.',
-      nowOffline: 'Nuestro equipo está desconectado. El asistente IA puede ayudar, o escriba a ' + SALES_EMAIL + '.'
+      nowOffline: 'Nuestro equipo está desconectado. El asistente IA puede ayudar, o escriba a ' + SALES_EMAIL + '.',
+      attach: 'Adjuntar archivo / pegar captura', product: 'Elegir modelo',
+      searchModel: 'Buscar modelo o palabra clave…', noModel: 'No se encontró ningún modelo',
+      uploadFail: 'No se pudo subir {name}.',
+      maxFiles: 'Hasta 5 archivos por mensaje. Envíe lotes mayores a ' + SALES_EMAIL + '.',
+      badFile: 'No admitido o demasiado grande: {name} (máx. 10 MB, PDF / imagen / CAD / Office).',
+      quoteList: 'Consultar mi lista de presupuesto',
+      enterHint: 'Enter para enviar · Shift+Enter para salto de línea'
     }
   })[LANG] || ({
     chat: 'Live Chat', label: 'Chat with us', quote: 'Get a Quote',
@@ -69,14 +103,21 @@
     onlinePlaceholder: 'Chat with our sales team…',
     offlinePlaceholder: 'Ask about MOQ, lead time, specs…',
     nowOnline: 'Our sales team is now online — your messages go straight to them.',
-    nowOffline: 'Our sales team is offline for now. The AI assistant will help, or email ' + SALES_EMAIL + '.'
+    nowOffline: 'Our sales team is offline for now. The AI assistant will help, or email ' + SALES_EMAIL + '.',
+    attach: 'Attach file / paste screenshot', product: 'Select model',
+    searchModel: 'Search model or keyword…', noModel: 'No matching model found',
+    uploadFail: 'Could not upload {name}.', maxFiles: 'Up to 5 files per message. Please email larger batches to ' + SALES_EMAIL + '.',
+    badFile: 'Unsupported or too large: {name} (max 10 MB, PDF / image / CAD / Office).',
+    quoteList: 'Ask about my quote list',
+    enterHint: 'Enter to send · Shift+Enter for new line'
   });
 
   var SVG_CHAT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
-  var SVG_CLOSE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
   var SVG_EXPAND = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
   var SVG_COLLAPSE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
   var SVG_WA = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.2-1.6-.8-.7.7c-1-.5-1.8-1.3-2.3-2.3l.7-.7-.8-1.6z"/></svg>';
+  var SVG_CLIP = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>';
+  var SVG_BOX = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>';
 
   var QUICK = [
     'What is your MOQ?',
@@ -88,6 +129,7 @@
   var open = false;
   var expanded = false;
   var busy = false;
+  var uploading = false;
   var online = false;
   var handledBy = '';
   var sessionId = '';
@@ -100,6 +142,11 @@
   var originalTitle = '';
   var els = {};
   var entryLeds = [];
+  var activeProduct = null;
+  var activeCategory = '';
+  var catalogPromise = null;
+  var pendingFiles = [];
+  var pickerOpen = false;
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -135,6 +182,26 @@
     var s = 'cs' + Date.now().toString(36);
     for (var i = 0; i < 4; i++) s += Math.random().toString(36).charAt(2);
     return s;
+  }
+
+  function param(name) {
+    var m = location.search.match(new RegExp('[?&]' + name + '=([^&]+)'));
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+
+  function currentSku() {
+    return param('sku') || param('model') || (window.__PRODUCT_ID__ ? String(window.__PRODUCT_ID__) : '');
+  }
+
+  function imgPath(p) {
+    if (!p) return '';
+    return p.charAt(0) === '/' ? p : '/' + p;
+  }
+
+  function fmtSize(n) {
+    n = Number(n || 0);
+    if (!n) return '';
+    return n < 1024 ? n + ' B' : (n < 1048576 ? Math.round(n / 1024) + ' KB' : (n / 1048576).toFixed(1) + ' MB');
   }
 
   function css() {
@@ -184,7 +251,7 @@
       '.sl-asst-panel.on{display:flex}',
       '.sl-asst-panel.expanded{width:min(760px,calc(100vw - 36px));height:min(640px,calc(100vh - 120px))}',
       '.sl-asst-head{background:#0d1117;color:#fff;padding:12px 14px;font-size:14px;font-weight:600;',
-      'display:flex;justify-content:space-between;align-items:center;gap:8px}',
+      'display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none}',
       '.sl-asst-head span{font-size:11px;opacity:.8;font-weight:400;display:block}',
       '.sl-asst-status{display:inline-flex;align-items:center;gap:6px}',
       '.sl-asst-led{width:7px;height:7px;border-radius:50%;background:#9aa4b2;display:inline-block;flex:none}',
@@ -192,39 +259,90 @@
       '.sl-asst-actions{display:flex;align-items:center;gap:2px;flex:none}',
       '.sl-asst-icon{background:none;border:0;color:#fff;cursor:pointer;padding:4px;line-height:0;opacity:.85}',
       '.sl-asst-icon:hover{opacity:1}',
-      '.sl-asst-body{flex:1;overflow-y:auto;padding:12px;background:#fafafa;font-size:13px;line-height:1.55}',
+      '.sl-asst-body{flex:1;min-height:0;overflow-y:auto;padding:12px;background:#fafafa;font-size:13px;line-height:1.55}',
       '.sl-msg{margin-bottom:10px;max-width:88%;padding:8px 11px;border-radius:10px;white-space:pre-wrap;word-break:break-word}',
       '.sl-msg.me{background:#ff6b00;color:#fff;margin-left:auto;border-bottom-right-radius:3px}',
       '.sl-msg.bot{background:#fff;border:1px solid #e6e6e6;color:#222;border-bottom-left-radius:3px}',
       '.sl-msg.human{background:#eef9f0;border:1px solid #bfe6c8;color:#123;border-bottom-left-radius:3px}',
       '.sl-msg .sl-who{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.4px;opacity:.65;margin-bottom:3px}',
+      '.sl-att-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}',
+      '.sl-att-chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;line-height:1.3;',
+      'background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:3px 7px;max-width:100%}',
+      '.sl-att-chip img{width:20px;height:20px;object-fit:cover;border-radius:3px;flex:none}',
       '.sl-note{font-size:11px;color:#888;text-align:center;margin:4px 0 10px}',
-      '.sl-quick{padding:8px 12px 0;display:flex;flex-wrap:wrap;gap:6px}',
+      '.sl-quick{padding:8px 12px 0;display:flex;flex-wrap:wrap;gap:6px;flex:none;max-height:96px;overflow-y:auto}',
       '.sl-chip{border:1px solid #ff6b00;color:#ff6b00;background:#fff;border-radius:14px;',
       'padding:5px 10px;font-size:12px;cursor:pointer}',
       '.sl-chip:hover{background:#fff3e8}',
-      '.sl-asst-foot{border-top:1px solid #ececec;padding:8px;display:flex;gap:6px;background:#fff}',
-      '.sl-asst-foot input{flex:1;border:1px solid #ddd;border-radius:8px;padding:8px 10px;font-size:13px;outline:none}',
-      '.sl-asst-foot input:focus{border-color:#ff6b00}',
-      '.sl-send{background:#ff6b00;border:0;color:#fff;border-radius:8px;padding:0 14px;cursor:pointer;font-size:13px}',
+      '.sl-asst-foot{border-top:1px solid #ececec;padding:8px;background:#fff;flex:none;display:flex;flex-direction:column;gap:6px}',
+      '.sl-asst-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}',
+      '.sl-tool-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid #e2e2e2;background:#fff;',
+      'color:#555;border-radius:6px;padding:3px 7px;font:inherit;font-size:11px;cursor:pointer;line-height:1.4}',
+      '.sl-tool-btn:hover{border-color:#ff6b00;color:#ff6b00;background:#fff7f0}',
+      '.sl-asst-ctx{display:none;align-items:center;gap:7px;background:#fff7f0;border:1px solid #ffd9b8;',
+      'border-radius:7px;padding:4px 7px;font-size:11px;color:#222}',
+      '.sl-asst-ctx.on{display:flex}',
+      '.sl-asst-ctx img{width:28px;height:28px;object-fit:contain;background:#fff;border-radius:4px;flex:none}',
+      '.sl-asst-ctx .ct{flex:1;min-width:0}',
+      '.sl-asst-ctx .ct b{display:block;color:#ff6b00;font-size:11px}',
+      '.sl-asst-ctx .ct span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#555}',
+      '.sl-asst-ctx .x{border:0;background:none;color:#999;cursor:pointer;font-size:15px;padding:0 3px}',
+      '.sl-asst-files{display:flex;flex-wrap:wrap;gap:5px}',
+      '.sl-asst-files:empty{display:none}',
+      '.sl-file-chip{display:inline-flex;align-items:center;gap:5px;background:#f3f4f6;border:1px solid #e2e5ea;',
+      'border-radius:6px;padding:3px 7px;font-size:11px;color:#333;max-width:100%}',
+      '.sl-file-chip img{width:22px;height:22px;object-fit:cover;border-radius:3px;flex:none}',
+      '.sl-file-chip .x{border:0;background:none;color:#888;cursor:pointer;font-weight:700;padding:0 2px;font-size:13px}',
+      '.sl-asst-row{display:flex;gap:6px;align-items:stretch}',
+      '.sl-asst-input{flex:1;min-width:0;height:54px;min-height:54px;max-height:54px;resize:none;',
+      'overflow-y:auto;line-height:1.4;padding:7px 9px;border:1px solid #ddd;border-radius:8px;',
+      'font:inherit;font-size:13px;outline:none;background:#fff;color:#222;box-sizing:border-box}',
+      '.sl-asst-input:focus{border-color:#ff6b00}',
+      '.sl-send{background:#ff6b00;border:0;color:#fff;border-radius:8px;padding:0 15px;cursor:pointer;',
+      'font:inherit;font-size:13px;font-weight:600;flex:none}',
       '.sl-send:disabled{opacity:.5;cursor:default}',
+      '.sl-file-input{display:none}',
+      '.sl-picker{display:none;flex:1;min-height:0;flex-direction:column;background:#fff}',
+      '.sl-picker.on{display:flex}',
+      '.sl-picker-head{padding:8px 10px;border-bottom:1px solid #eee;display:flex;gap:6px;align-items:center}',
+      '.sl-picker-head input{flex:1;min-width:0;border:1px solid #ddd;border-radius:6px;padding:6px 8px;font:inherit;font-size:12px}',
+      '.sl-picker-head button{border:1px solid #ddd;background:#fff;border-radius:6px;cursor:pointer;font-size:12px;padding:5px 8px}',
+      '.sl-picker-list{overflow-y:auto;flex:1;min-height:0}',
+      '.sl-pitem{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid #f0f0f0;cursor:pointer}',
+      '.sl-pitem:hover{background:#fff7f0}',
+      '.sl-pitem img{width:36px;height:36px;object-fit:contain;background:#fafafa;border-radius:4px;flex:none}',
+      '.sl-pitem .pm{flex:1;min-width:0}',
+      '.sl-pitem .pm b{display:block;font-size:11px;color:#ff6b00}',
+      '.sl-pitem .pm span{display:block;font-size:12px;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.sl-pitem .pp{font-size:11px;color:#888;flex:none}',
+      '.sl-picker-empty{padding:24px;text-align:center;color:#999;font-size:12px}',
       '.sl-src{font-size:11px;color:#888;margin-top:4px}'
     ].join('');
     document.head.appendChild(s);
   }
 
-  function currentSku() {
-    var m = location.search.match(/[?&](?:sku|id|model)=([^&]+)/);
-    if (m) return decodeURIComponent(m[1]);
-    if (window.__PRODUCT_ID__) return String(window.__PRODUCT_ID__);
-    return '';
+  /** Attachment chips rendered inside a message bubble. */
+  function attRow(files) {
+    if (!files || !files.length) return '';
+    var html = '<div class="sl-att-row">' + files.map(function (f) {
+      var thumb = f._url ? '<img src="' + f._url + '" alt="" />' : '';
+      return '<span class="sl-att-chip">' + thumb + '📎 ' +
+        String(f.name || 'file').replace(/[&<>"]/g, '') +
+        (f.size ? ' · ' + fmtSize(f.size) : '') + '</span>';
+    }).join('') + '</div>';
+    return html;
   }
 
-  function push(who, text, meta) {
+  function push(who, text, meta, files) {
     var cls = who === 'me' ? 'me' : (who === 'human' ? 'human' : 'bot');
     var n = el('div', 'sl-msg ' + cls);
     if (meta && who === 'human') n.appendChild(el('span', 'sl-who', meta));
     n.appendChild(document.createTextNode(text));
+    if (files && files.length) {
+      var wrap = document.createElement('div');
+      wrap.innerHTML = attRow(files);
+      while (wrap.firstChild) n.appendChild(wrap.firstChild);
+    }
     els.body.appendChild(n);
     els.body.scrollTop = els.body.scrollHeight;
     return n;
@@ -237,11 +355,15 @@
     return n;
   }
 
+  function updateSendState() {
+    els.send.disabled = busy || uploading;
+    els.input.disabled = busy || uploading;
+    els.send.textContent = uploading ? '↑' : (busy ? '…' : 'Send');
+  }
+
   function setBusy(v) {
     busy = v;
-    els.send.disabled = v;
-    els.input.disabled = v;
-    els.send.textContent = v ? '…' : 'Send';
+    updateSendState();
   }
 
   function setStatus(isOnline, who) {
@@ -335,23 +457,290 @@
       .catch(function () { /* keep last known status; polling retries */ });
   }
 
+  // ------------------------------------------------------------ attachments
+  function extOf(name) {
+    var m = /\.([A-Za-z0-9]{1,8})$/.exec(String(name || ''));
+    return m ? m[1].toLowerCase() : '';
+  }
+
+  function renderPendingFiles() {
+    els.files.innerHTML = '';
+    pendingFiles.forEach(function (f, idx) {
+      var chip = el('span', 'sl-file-chip');
+      if (f._url) {
+        var im = el('img');
+        im.src = f._url;
+        im.alt = '';
+        chip.appendChild(im);
+      }
+      chip.appendChild(document.createTextNode('📎 ' + (f.name || 'file') + (f.size ? ' · ' + fmtSize(f.size) : '')));
+      var x = el('button', 'x', '×');
+      x.type = 'button';
+      x.setAttribute('aria-label', 'Remove attachment');
+      x.onclick = function () {
+        if (f._url && URL.revokeObjectURL) URL.revokeObjectURL(f._url);
+        pendingFiles.splice(idx, 1);
+        renderPendingFiles();
+      };
+      chip.appendChild(x);
+      els.files.appendChild(chip);
+    });
+  }
+
+  function addFiles(list) {
+    var arr = Array.prototype.slice.call(list || []);
+    if (!arr.length) return;
+    if (pendingFiles.length + arr.length > MAX_FILES) {
+      note(T.maxFiles);
+      return;
+    }
+    var good = [];
+    arr.forEach(function (f) {
+      var e = extOf(f.name);
+      if (ALLOWED_EXT.indexOf(e) === -1 || f.size > MAX_BYTES) {
+        note(T.badFile.replace('{name}', f.name || 'file'));
+      } else {
+        good.push(f);
+      }
+    });
+    if (!good.length) return;
+
+    uploading = true;
+    updateSendState();
+    // Sequential: concurrent PUTs hit the endpoint's own rate limiter.
+    var chain = Promise.resolve();
+    good.forEach(function (f) {
+      chain = chain.then(function () {
+        var fd = new FormData();
+        fd.append('file', f, f.name || 'image.png');
+        return fetch(UPLOAD_ENDPOINT, { method: 'POST', body: fd })
+          .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+          .then(function (d) {
+            if (d && d.ok && d.files && d.files[0]) {
+              var desc = d.files[0];
+              desc._url = (URL.createObjectURL && /^image\//.test(f.type))
+                ? URL.createObjectURL(f) : '';
+              pendingFiles.push(desc);
+              renderPendingFiles();
+            } else {
+              note(T.uploadFail.replace('{name}', f.name || 'file') +
+                (d && d.error ? ' ' + d.error : ''));
+            }
+          })
+          .catch(function () {
+            note(T.uploadFail.replace('{name}', f.name || 'file'));
+          });
+      });
+    });
+    chain.then(function () {
+      uploading = false;
+      updateSendState();
+      els.input.focus();
+    });
+  }
+
+  // ------------------------------------------------------------ product info
+  function loadCatalog() {
+    if (catalogPromise) return catalogPromise;
+    catalogPromise = fetch(CATALOG_ENDPOINT, { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        window.__SL_CHAT_CATALOG__ = (d && d.products) || [];
+        if (d && d.categories) window.__SL_CHAT_CATEGORIES__ = d.categories;
+        return window.__SL_CHAT_CATALOG__;
+      })
+      .catch(function () { return window.__SL_CHAT_CATALOG__ || []; });
+    return catalogPromise;
+  }
+
+  function setProduct(p) {
+    activeProduct = p || null;
+    if (!activeProduct) {
+      els.ctx.classList.remove('on');
+    } else {
+      var img = activeProduct.image || (activeProduct.images && activeProduct.images[0]) || '';
+      els.ctxImg.style.display = img ? 'block' : 'none';
+      if (img) els.ctxImg.src = imgPath(img);
+      els.ctxModel.textContent = activeProduct.model || activeProduct.id || 'Selected model';
+      els.ctxName.textContent = activeProduct.name || '';
+      els.ctx.classList.add('on');
+    }
+    renderQuick();
+  }
+
+  function quickQuestions() {
+    if (activeProduct) {
+      var m = activeProduct.model || activeProduct.id;
+      return [
+        'What is the MOQ for ' + m + '?',
+        'What is the lead time for ' + m + '?',
+        'Can you send the datasheet / IES for ' + m + '?',
+        'Do you support OEM for ' + m + '?'
+      ];
+    }
+    if (activeCategory) {
+      return [
+        'What is your MOQ for ' + activeCategory + '?',
+        'What is the lead time?',
+        'Which certifications do you have?',
+        'Do you support OEM?'
+      ];
+    }
+    return QUICK;
+  }
+
+  function renderQuick() {
+    els.quick.innerHTML = '';
+    quickQuestions().forEach(function (q) {
+      var c = el('button', 'sl-chip', q);
+      c.type = 'button';
+      c.onclick = function () { ask(q); };
+      els.quick.appendChild(c);
+    });
+    try {
+      if (window.SLQuoteCart && window.SLQuoteCart.count()) {
+        var n = window.SLQuoteCart.count();
+        var b = el('button', 'sl-chip', '📋 ' + T.quoteList + ' (' + n + ')');
+        b.type = 'button';
+        b.onclick = function () { sendQuoteList(); };
+        els.quick.appendChild(b);
+      }
+    } catch (e) { /* quote basket optional */ }
+  }
+
+  function sendQuoteList() {
+    var cart = window.SLQuoteCart;
+    if (!cart || !cart.count()) return;
+    var items = cart.list();
+    var lines = items.map(function (it) {
+      return '- ' + (it.model || '') + (it.name ? ' (' + it.name + ')' : '') + ' × ' + (it.qty || 1);
+    });
+    var text = 'I would like a quotation for these models from my quote list:\n' + lines.join('\n') +
+      '\nPlease confirm MOQ, EXW price and lead time.';
+    if (!activeProduct && items.length && items[0].model) {
+      loadCatalog().then(function (list) {
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].model === items[0].model || list[i].id === items[0].model) { setProduct(list[i]); break; }
+        }
+        ask(text);
+      });
+    } else {
+      ask(text);
+    }
+  }
+
+  function showPicker(v) {
+    pickerOpen = !!v;
+    els.picker.classList.toggle('on', pickerOpen);
+    els.body.style.display = pickerOpen ? 'none' : '';
+    els.quick.style.display = pickerOpen ? 'none' : '';
+    if (!pickerOpen) return;
+    els.pickerInput.value = '';
+    renderPickerResults('');
+    loadCatalog().then(function () { if (pickerOpen) renderPickerResults(''); });
+    setTimeout(function () { els.pickerInput.focus(); }, 40);
+  }
+
+  function renderPickerResults(q) {
+    var list = window.__SL_CHAT_CATALOG__ || [];
+    q = String(q || '').trim().toLowerCase();
+    var hits = [];
+    if (!q) {
+      hits = list.slice(0, 24);
+    } else {
+      for (var i = 0; i < list.length && hits.length < 30; i++) {
+        var p = list[i];
+        var hay = ((p.model || '') + ' ' + (p.name || '') + ' ' + (p.category || '') + ' ' + (p.subLabel || '')).toLowerCase();
+        if (hay.indexOf(q) !== -1) hits.push(p);
+      }
+    }
+    els.pickerList.innerHTML = '';
+    if (!hits.length) {
+      els.pickerList.appendChild(el('div', 'sl-picker-empty', q ? T.noModel : 'Loading catalogue…'));
+      return;
+    }
+    hits.forEach(function (p) {
+      var row = el('div', 'sl-pitem');
+      var img = p.image || (p.images && p.images[0]) || '';
+      if (img) {
+        var im = el('img');
+        im.src = imgPath(img);
+        im.alt = '';
+        row.appendChild(im);
+      }
+      var info = el('div', 'pm');
+      info.appendChild(el('b', null, p.model || p.id || ''));
+      info.appendChild(el('span', null, p.name || ''));
+      row.appendChild(info);
+      if (p.price != null && p.price !== '') row.appendChild(el('span', 'pp', '$' + p.price));
+      row.onclick = function () {
+        setProduct(p);
+        showPicker(false);
+        els.input.focus();
+      };
+      els.pickerList.appendChild(row);
+    });
+  }
+
+  function detectProductContext() {
+    var pid = window.__PRODUCT_ID__ || param('product') || param('sku') || param('model');
+    if (!pid && /product/i.test(location.pathname)) pid = param('id');
+    if (pid) {
+      loadCatalog().then(function (list) {
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === pid || list[i].model === pid) { setProduct(list[i]); return; }
+        }
+        // Product page but catalog not matched: still label the SKU.
+        activeProduct = { id: pid, model: pid, name: '', image: '' };
+        els.ctxModel.textContent = pid;
+        els.ctxName.textContent = 'Model on this page';
+        els.ctxImg.style.display = 'none';
+        els.ctx.classList.add('on');
+        renderQuick();
+      });
+    }
+    var cc = document.querySelector('[data-cc-cat],[data-cc-sub]');
+    if (cc && !pid) {
+      var cat = cc.getAttribute('data-cc-cat') || cc.getAttribute('data-cc-sub') || '';
+      loadCatalog().then(function () {
+        var d = window.__SL_CHAT_CATALOG__;
+        var labels = (window.__SL_CHAT_CATEGORIES__ || {});
+        activeCategory = labels[cat] && labels[cat].label ? labels[cat].label : cat;
+        renderQuick();
+      });
+    }
+  }
+
   function ask(text, sku) {
     text = String(text || '').trim();
-    if (!text || busy) return;
+    var files = pendingFiles.slice();
+    if ((!text && !files.length) || busy || uploading) return;
 
-    var mine = push('me', text);
-    localPending.push({ text: text, node: mine });
+    var msg = text || ('[Attached: ' + files.map(function (f) { return f.name; }).join(', ') + ']');
+    var mine = push('me', msg, null, files);
+    localPending.push({ text: msg, node: mine });
     els.input.value = '';
+    pendingFiles = [];
+    renderPendingFiles();
     setBusy(true);
 
     pendingWait = push('bot', online ? 'Sending…' : '…');
+
+    var prodSku = activeProduct ? (activeProduct.model || activeProduct.id || '') : (sku || currentSku());
 
     fetch(LIVE_ENDPOINT, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
-        sessionId: getSessionId(), message: text, lang: LANG,
-        sku: sku || currentSku(), pageUrl: location.href,
+        sessionId: getSessionId(), message: msg, lang: LANG,
+        sku: prodSku,
+        productName: activeProduct ? (activeProduct.name || '') : '',
+        productCategory: activeProduct ? (activeProduct.category || '') : '',
+        productImage: activeProduct ? (activeProduct.image || (activeProduct.images && activeProduct.images[0]) || '') : '',
+        attachments: files.length ? JSON.stringify(files.map(function (f) {
+          return { key: f.key, name: f.name, size: f.size, type: f.type };
+        })) : '',
+        pageUrl: location.href,
         visitorId: sessionId, after: lastSeq
       })
     })
@@ -398,7 +787,7 @@
     if (open === v) return;
     open = v;
     els.panel.classList.toggle('on', open);
-    els.btn.innerHTML = open ? SVG_CLOSE : SVG_CHAT;
+    els.btn.innerHTML = open ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' : SVG_CHAT;
     els.btn.appendChild(els.badge);
     els.label.classList.toggle('off', open);
     if (open) {
@@ -517,18 +906,87 @@
     var body = el('div', 'sl-asst-body');
     var quick = el('div', 'sl-quick');
     var foot = el('div', 'sl-asst-foot');
-    var input = el('input');
-    input.type = 'text';
+
+    // Product context chip (auto-detected or picked by the buyer)
+    var ctx = el('div', 'sl-asst-ctx');
+    var ctxImg = el('img');
+    ctxImg.alt = '';
+    var ctxText = el('div', 'ct');
+    var ctxModel = el('b', null, '');
+    var ctxName = el('span', null, '');
+    ctxText.appendChild(ctxModel);
+    ctxText.appendChild(ctxName);
+    var ctxX = el('button', 'x', '×');
+    ctxX.type = 'button';
+    ctxX.setAttribute('aria-label', 'Clear selected model');
+    ctxX.onclick = function () { setProduct(null); };
+    ctx.appendChild(ctxImg);
+    ctx.appendChild(ctxText);
+    ctx.appendChild(ctxX);
+
+    // Toolbar: attach file / paste screenshot / select model
+    var tools = el('div', 'sl-asst-tools');
+    var fileInput = el('input', 'sl-file-input');
+    fileInput.type = 'file';
+    fileInput.multiple = true;
+    fileInput.setAttribute('accept', 'image/*,.pdf,.ies,.dwg,.dxf,.skp,.rvt,.zip,.rar,.7z,.xlsx,.xls,.csv,.ods,.doc,.docx,.odt,.ppt,.pptx,.txt,.rtf');
+    fileInput.onchange = function () {
+      addFiles(fileInput.files);
+      fileInput.value = '';
+    };
+    var attachBtn = el('button', 'sl-tool-btn');
+    attachBtn.type = 'button';
+    attachBtn.innerHTML = SVG_CLIP + '<span>' + T.attach.split(' / ')[0] + '</span>';
+    attachBtn.title = T.attach;
+    attachBtn.onclick = function () { fileInput.click(); };
+    var prodBtn = el('button', 'sl-tool-btn');
+    prodBtn.type = 'button';
+    prodBtn.innerHTML = SVG_BOX + '<span>' + T.product + '</span>';
+    prodBtn.title = T.product;
+    prodBtn.onclick = function () { showPicker(!pickerOpen); };
+    tools.appendChild(attachBtn);
+    tools.appendChild(prodBtn);
+    tools.appendChild(fileInput);
+
+    var files = el('div', 'sl-asst-files');
+
+    // Model picker (uses the same 812-SKU catalog as the site)
+    var picker = el('div', 'sl-picker');
+    var pickerHead = el('div', 'sl-picker-head');
+    var pickerInput = el('input');
+    pickerInput.type = 'search';
+    pickerInput.placeholder = T.searchModel;
+    pickerInput.setAttribute('aria-label', T.searchModel);
+    var pickerClose = el('button', null, '×');
+    pickerClose.type = 'button';
+    pickerClose.setAttribute('aria-label', 'Close model picker');
+    pickerClose.onclick = function () { showPicker(false); };
+    pickerHead.appendChild(pickerInput);
+    pickerHead.appendChild(pickerClose);
+    var pickerList = el('div', 'sl-picker-list');
+    picker.appendChild(pickerHead);
+    picker.appendChild(pickerList);
+    pickerInput.oninput = function () { renderPickerResults(pickerInput.value); };
+
+    var row = el('div', 'sl-asst-row');
+    var input = el('textarea', 'sl-asst-input');
+    input.rows = 2;
     input.placeholder = T.offlinePlaceholder;
     input.setAttribute('aria-label', 'Your question');
+    input.title = T.enterHint;
     var send = el('button', 'sl-send', 'Send');
     send.type = 'button';
+    row.appendChild(input);
+    row.appendChild(send);
 
-    foot.appendChild(input);
-    foot.appendChild(send);
+    foot.appendChild(ctx);
+    foot.appendChild(tools);
+    foot.appendChild(files);
+    foot.appendChild(row);
 
     panel.appendChild(head);
     panel.appendChild(body);
+    panel.appendChild(picker);
     panel.appendChild(quick);
     panel.appendChild(foot);
 
@@ -552,31 +1010,39 @@
 
     els = {
       panel: panel, body: body, input: input, send: send, btn: btn,
-      label: label, led: led, statusText: statusText, badge: badge, expand: expand
+      label: label, led: led, statusText: statusText, badge: badge, expand: expand,
+      quick: quick, ctx: ctx, ctxImg: ctxImg, ctxModel: ctxModel, ctxName: ctxName,
+      files: files, fileInput: fileInput, picker: picker, pickerInput: pickerInput,
+      pickerList: pickerList
     };
     expanded = rememberedExpand;
 
-    QUICK.forEach(function (q) {
-      var c = el('button', 'sl-chip', q);
-      c.type = 'button';
-      c.onclick = function () { ask(q); };
-      quick.appendChild(c);
-    });
-
+    renderQuick();
     send.onclick = function () { ask(input.value); };
     input.onkeydown = function (e) {
-      if (e.key === 'Enter') { e.preventDefault(); ask(input.value); }
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(input.value); }
     };
+    input.addEventListener('paste', function (e) {
+      var f = e.clipboardData && e.clipboardData.files;
+      if (f && f.length) { e.preventDefault(); addFiles(f); }
+    });
 
     installEntries();
     startPolling();
     refreshPresence();
+    detectProductContext();
   }
 
   window.RiGeBaChat = {
     open: openChat,
     ask: ask,
-    getStatus: function () { return { online: online, handledBy: handledBy, sessionId: sessionId }; }
+    selectProduct: setProduct,
+    addFiles: addFiles,
+    getStatus: function () {
+      return { online: online, handledBy: handledBy, sessionId: sessionId,
+        product: activeProduct ? (activeProduct.model || activeProduct.id) : '',
+        attachments: pendingFiles.length };
+    }
   };
 
   if (document.readyState === 'loading') {
