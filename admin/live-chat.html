@@ -12,7 +12,7 @@
     --green:#16a34a; --red:#e5484d; --amber:#f5a524;
   }
   *{box-sizing:border-box}
-  body{margin:0;padding:14px 22px 18px;min-height:100vh;display:flex;flex-direction:column;
+  body{margin:0;padding:14px 22px 18px;height:100vh;overflow:hidden;display:flex;flex-direction:column;
        background:var(--bg);color:var(--txt);
        font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
   a{color:var(--cyan);text-decoration:none}
@@ -41,11 +41,12 @@
   .dot.off{background:#64748b}
   .badge{font-size:11px;padding:3px 8px;border-radius:99px;background:#1c2536;color:var(--dim);border:1px solid var(--line)}
   .spacer{flex:1}
-  .layout{flex:1;display:grid;grid-template-columns:340px 1fr;gap:14px;min-height:480px}
-  .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+  .layout{flex:1;min-height:0;display:grid;grid-template-columns:340px 1fr;gap:14px}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;
+       min-height:0;overflow:hidden}
   .boxhead{padding:11px 14px;border-bottom:1px solid var(--line);background:var(--panel2);font-size:12px;
            text-transform:uppercase;letter-spacing:.6px;color:var(--dim);display:flex;align-items:center;gap:8px}
-  .queue{overflow-y:auto;flex:1}
+  .queue{overflow-y:auto;flex:1;min-height:0;scrollbar-gutter:stable}
   .qitem{padding:11px 14px;border-bottom:1px solid var(--line);cursor:pointer}
   .qitem:hover{background:#151b28}
   .qitem.sel{background:rgba(255,107,0,.10);border-left:3px solid var(--brand);padding-left:11px}
@@ -59,7 +60,11 @@
   .pill.human{color:#6ee7a0;border-color:var(--green)}
   .unread{background:var(--brand);color:#fff;border-radius:99px;padding:0 6px;font-size:10px;font-weight:700}
   .chatmeta{padding:10px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--dim);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-  .thread{flex:1;overflow-y:auto;padding:16px;background:#0e131d}
+  .thread{flex:1;min-height:0;overflow-y:auto;padding:16px;background:#0e131d;scrollbar-gutter:stable}
+  .queue::-webkit-scrollbar,.thread::-webkit-scrollbar{width:10px}
+  .queue::-webkit-scrollbar-track,.thread::-webkit-scrollbar-track{background:#0b0e14}
+  .queue::-webkit-scrollbar-thumb,.thread::-webkit-scrollbar-thumb{background:#38435c;border-radius:6px;border:2px solid #0b0e14}
+  .queue::-webkit-scrollbar-thumb:hover,.thread::-webkit-scrollbar-thumb:hover{background:#536082}
   .turn{max-width:72%;padding:9px 12px;border-radius:11px;margin-bottom:10px;font-size:13px;white-space:pre-wrap;word-break:break-word}
   .turn.visitor{background:#1c2536;border:1px solid var(--line);margin-right:auto}
   .turn.human{background:rgba(255,107,0,.16);border:1px solid rgba(255,107,0,.4);margin-left:auto}
@@ -89,7 +94,11 @@
   .composer{padding:10px 12px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:flex-end;background:var(--panel2)}
   .composer textarea{flex:1;min-height:40px;max-height:110px;resize:vertical}
   .empty{padding:40px;text-align:center;color:var(--dim)}
-  @media(max-width:860px){ .layout{grid-template-columns:1fr;height:auto} .queue{max-height:260px} .thread{min-height:320px} }
+  @media(max-width:860px){
+    body{height:auto;min-height:100vh;overflow:auto}
+    .layout{flex:none;grid-template-columns:1fr;height:auto;min-height:0}
+    .queue{max-height:260px} .thread{min-height:320px;height:60vh}
+  }
 </style>
 </head>
 <body>
