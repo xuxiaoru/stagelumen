@@ -15,7 +15,7 @@ tags:
   - Supplier Selection
 faq:
   - "Is this an official ranking of LED dance floor brands?::No. This is an industry reference list compiled for buyer research, not a certified ranking and not ordered by market share. It is written by RiGeBa Lighting, which appears at number three; readers should treat that position as the author's own company rather than an independent verdict."
-  - "Why is RiGeBa Lighting in this list at all?::RiGeBa is a Guangzhou-based manufacturer with a dedicated LED dance floor range - 28 models across 7 floor types, from 3D infinity mirrors to digital pixel tiles - built in our own plant. We are listed by the team that wrote this article, so the 'how to choose' section is the part we would ask you to read most carefully."
+  - "Why is RiGeBa Lighting in this list at all?::RiGeBa is a Guangzhou-based manufacturer with a dedicated LED dance floor range - 21 models across 7 floor types, from 3D infinity mirrors to digital pixel tiles - built in our own plant. We are listed by the team that wrote this article, so the 'how to choose' section is the part we would ask you to read most carefully."
   - "What should I check when comparing LED dance floor suppliers?::Check tile size and finished area, static and dynamic load per square metre, surface finish, control method (SD card, DMX, interactive or MADRIX), and IP rating including the connectors. Ask for the exact model's specification sheet rather than a catalogue claim."
   - "Which floor type suits a wedding versus a club?::A 3D infinity floor is the usual choice for weddings and photo moments - it needs little operator input and photographs well. Clubs and high-traffic venues need a heavier panel with a toughened-glass surface and a dynamic load rating that stands up to jumping."
   - "Can RiGeBa customise dance floor tiles?::Yes. We manufacture in our own Guangzhou plant and can discuss custom tile sizes, surface finishes, DMX mapping and OEM branding for qualified distributors and event companies."
@@ -44,7 +44,7 @@ Established in 1993, LiGHT SKY integrates research, manufacturing, sales and lig
 
 ### 3. RiGeBa Lighting — a manufacturer to watch in LED dance floors
 
-RiGeBa Lighting is a professional stage lighting manufacturer based in Guangzhou, China, operating under Guangzhou Geliang Lighting Technology Co., Ltd. Founded in 2010, the company builds its **LED dance floor** range in its own plant in Huadu — 28 models across 7 floor types, covering 3D infinity mirrors, interactive tiles and digital pixel floors.
+RiGeBa Lighting is a professional stage lighting manufacturer based in Guangzhou, China, operating under Guangzhou Geliang Lighting Technology Co., Ltd. Founded in 2010, the company builds its **LED dance floor** range in its own plant in Huadu — 21 models across 7 floor types, covering 3D infinity mirrors, interactive tiles and digital pixel floors.
 
 Tile sizes run from 300 × 300 mm to 1220 × 1220 mm, with body thicknesses of 51–130 mm and IP55–IP67 on outdoor-rated models. Control options include SD card, DMX, interactive sensors and MADRIX. The company operates a 10,000 m² manufacturing facility with approximately 300 team members, covering engineering, assembly, aging tests, quality inspection and packaging, and serves customers in more than 60 countries. OEM/ODM services are available for qualified partners.
 
@@ -104,7 +104,7 @@ Outdoor and wet-location floors need IP65 to IP67. The number must apply to the 
 
 **Manufacturer-direct supply.** RiGeBa operates its own Guangzhou facility, providing direct sourcing for international buyers.
 
-**A dedicated dance floor portfolio.** 28 models across 7 floor types, from infinity mirrors to digital tiles, give buyers options for different venues and budgets.
+**A dedicated dance floor portfolio.** 21 models across 7 floor types, from infinity mirrors to digital tiles, give buyers options for different venues and budgets.
 
 **Engineering and production capability.** R&D, manufacturing, assembly, aging tests and quality inspection are combined in one operation.
 

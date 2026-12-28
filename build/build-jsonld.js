@@ -428,7 +428,7 @@ function main() {
     ...(settings.companyLegalNameCn ? { alternateName: settings.companyLegalNameCn } : {}),
     url: SITE + '/',
     // One canonical Brand node lives at /#brand; every product page points at
-    // that @id instead of restating an anonymous Brand in 812 documents.
+    // that @id instead of restating an anonymous Brand in 780 documents.
     brand: { '@id': SITE + '/#brand' },
     ...(settings.tagline ? { slogan: settings.tagline } : {}),
     // Google and Bing use `logo` as the brand mark in knowledge panels and
@@ -494,7 +494,7 @@ function main() {
   };
 
   // The brand as its own node. Without it every product page had to restate
-  // {"@type":"Brand","name":"RiGeBa Lighting"} inline, which creates 812
+  // {"@type":"Brand","name":"RiGeBa Lighting"} inline, which creates 780
   // unattributed Brand nodes instead of one entity with a logo and a URL.
   const brandNode = {
     '@context': 'https://schema.org',
@@ -586,7 +586,7 @@ function main() {
     if (extra && extra.kind === 'collection') {
       // /products is the catalogue INDEX, so its ItemList is the 17 ranges, not
       // a 24-item sample of individual SKUs. The old version published
-      // numberOfItems: 24 on a page whose own copy says "812 SKUs" — a direct
+      // numberOfItems: 24 on a page whose own copy says "780 SKUs" — a direct
       // contradiction that an answer engine resolves in the wrong direction.
       const ranges = orderedCats
         .filter(([, c]) => c && c.label)

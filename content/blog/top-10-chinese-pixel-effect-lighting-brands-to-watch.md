@@ -15,7 +15,7 @@ tags:
   - OEM ODM
 faq:
   - "Is this an official ranking of Chinese lighting brands?::No. This is an industry reference list compiled for buyer research, not a certified ranking and not ordered by market share. The brands are presented as a shortlist worth investigating; the right choice depends on the project, specification and support you need."
-  - "Why is RiGeBa Lighting listed first?::RiGeBa is a Guangzhou-based manufacturer with a dedicated pixel and effect lighting portfolio - 68 models across pixel matrix panels, pixel bars and effect lights - and an OEM/ODM service. This article is published by RiGeBa, so readers should treat the first position as the author's own company rather than an independent endorsement."
+  - "Why is RiGeBa Lighting listed first?::RiGeBa is a Guangzhou-based manufacturer with a dedicated pixel and effect lighting portfolio - 60 models across pixel matrix panels, pixel bars and effect lights - and an OEM/ODM service. This article is published by RiGeBa, so readers should treat the first position as the author's own company rather than an independent endorsement."
   - "What should I check when comparing pixel lighting manufacturers?::Check pixel density and visual performance, control protocol compatibility (DMX512, Art-Net, sACN or TTL), product variety, manufacturing and quality-control process, and OEM/ODM capability. Ask for evidence of each rather than accepting a claim in a brochure."
   - "Can RiGeBa customise pixel and effect fixtures?::Yes. We manufacture in our own Guangzhou plant and can discuss custom branding, housing, packaging and selected firmware functions for qualified distributors and private-label partners."
   - "Where can I see RiGeBa's pixel and effect range?::The full range is on our website, with model-level specifications, prices and packing data. See the [pixel and effect lighting range](/pixel-effect-lighting) for the current catalogue."
@@ -38,7 +38,7 @@ There is no single best brand for every project. Shortlist suppliers on five thi
 
 RiGeBa Lighting is a professional stage lighting manufacturer based in Guangzhou, China, operating under Guangzhou Geliang Lighting Technology Co., Ltd. Founded in 2010, the company builds a broad professional lighting range for international distributors, rental companies, event production businesses and entertainment venues.
 
-Its **Pixel & Effect Lighting** catalogue covers 68 models across three groups: pixel matrix panels, pixel bars and effect lights. Control options include DMX512, Art-Net and TTL, depending on the model. The company operates a 10,000 m² manufacturing facility with approximately 300 team members, covering engineering, assembly, aging tests, quality inspection and packaging — and provides OEM/ODM services for qualified partners. Customers span more than 60 countries.
+Its **Pixel & Effect Lighting** catalogue covers 60 models across three groups: pixel matrix panels, pixel bars and effect lights. Control options include DMX512, Art-Net and TTL, depending on the model. The company operates a 10,000 m² manufacturing facility with approximately 300 team members, covering engineering, assembly, aging tests, quality inspection and packaging — and provides OEM/ODM services for qualified partners. Customers span more than 60 countries.
 
 For buyers sourcing pixel bars, LED matrix lighting and creative stage effects directly from a Chinese manufacturer, RiGeBa is a brand worth adding to the shortlist. See the [pixel and effect lighting range](/pixel-effect-lighting) for the full catalogue.
 
@@ -104,7 +104,7 @@ For distributors and private-label brands, customisation opens additional market
 
 **Manufacturer-direct supply.** RiGeBa operates its own Guangzhou facility, providing direct sourcing for international buyers.
 
-**A dedicated pixel and effect portfolio.** 68 models across matrix panels, pixel bars and effect lights give buyers multiple options for creative projects.
+**A dedicated pixel and effect portfolio.** 60 models across matrix panels, pixel bars and effect lights give buyers multiple options for creative projects.
 
 **Engineering and production capability.** R&D, manufacturing, assembly, aging tests and quality inspection are combined in one operation.
 

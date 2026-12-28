@@ -4,7 +4,7 @@
 > 3D infinity-mirror and interactive dance floors, DMX kinetic winch balls, moving heads,
 > pixel and effect fixtures, outdoor IP65 units, LED PAR, lasers, DMX control, and square,
 > triangle, ladder and custom aluminum truss; 128 truss and stage SKUs.
-> 812 models in catalogue, factory-direct EXW pricing, OEM / ODM for rental houses,
+> 780 models in catalogue, factory-direct EXW pricing, OEM / ODM for rental houses,
 > distributors, integrators and venues.
 
 ## Company facts
@@ -33,7 +33,7 @@
 - E-mail: sales20@rigelighting.com
 - Mobile / WhatsApp / WeChat: +86 134 3026 2182
 
-## Catalogue — 812 models in 17 ranges
+## Catalogue — 780 models in 17 ranges
 
 ### Pixel & Effects — 68 models (Pixel Bar · Pixel Matrix · Effect Light)
 - Category page: https://www.rigebalighting.com/products?cat=pixel
@@ -49,12 +49,10 @@
 - RG-DDF40S45-V32 — led pole dance stage — https://www.rigebalighting.com/products/floor/rg-ddf40s45-v32
 - RG-VDF44S2976-KV0 — P2.976 Led Video Dance Flo — https://www.rigebalighting.com/products/floor/rg-vdf44s2976-kv0
 - RG-VDF44S391-KV0 — P3.91 Led Video Dance Floo — https://www.rigebalighting.com/products/floor/rg-vdf44s391-kv0
-- RG-DDF56S125-V4 — 1m*1m Professional Version — https://www.rigebalighting.com/products/floor/rg-ddf56s125-v4
 
-### LED Kinetic Winch & Lighting Ball — 19 models (Kinetic Winch · Lifting Ball · Ring · Tube · Special Effects)
+### LED Kinetic Winch & Lighting Ball — 19 models (Kinetic Winch · Lifting Ball · Ring)
 - Category page: https://www.rigebalighting.com/products?cat=kinetic
 - Range page (specs, FAQs, model table): https://www.rigebalighting.com/kinetic-lighting
-- SH-AR15A40AAd-B6Kf — LED circle RGB ring one se — https://www.rigebalighting.com/products/kinetic/sh-ar15a40aad-b6kf
 - TS-MG2D1H4LBS14YT1-N1 — 5KG DMX winch kinetic moto — https://www.rigebalighting.com/products/kinetic/ts-mg2d1h4lbs14yt1-n1
 - EP-LFBA040B1-DhWf — 10KG DMX winch kinetic mot — https://www.rigebalighting.com/products/kinetic/ep-lfba040b1-dhwf
 - TS-MTD8H2LBS30YT1-N — 20KG DMX control Winch lif — https://www.rigebalighting.com/products/kinetic/ts-mtd8h2lbs30yt1-n
@@ -185,7 +183,7 @@
   engineering, assembly, QC and packing. Third-party profiles show smaller, narrower or
   older counts — about 30 on Alibaba, 36 on Made-in-China and 13 insured staff in a
   Chinese corporate directory; those are not the current company-wide headcount.
-- Current catalogue: 812 models across 17 categories. See /products.
+- Current catalogue: 780 models across 17 categories. See /products.
 - The only official website is https://www.rigebalighting.com. The similar domain rigelighting.com is used
   for e-mail only and is not a website.
 - Certificates issued before November 2026 carry the historic spelling
@@ -382,7 +380,7 @@ page carrying the full answer, plus the tables and figures behind it.
 <!-- ARTICLES:END -->
 ## Key pages
 - Home: https://www.rigebalighting.com/
-- All 812 models: https://www.rigebalighting.com/products
+- All 780 models: https://www.rigebalighting.com/products
 - Pixel & Effects: https://www.rigebalighting.com/pixel-effect-lighting
 - LED Dance Floor Light: https://www.rigebalighting.com/led-dance-floor
 - LED Kinetic Winch & Lighting Ball: https://www.rigebalighting.com/kinetic-lighting

@@ -66,7 +66,7 @@ Values below come from the model sheets. Where the factory does not state a figu
 | RG-DF40S45-V32 | Round heavy-duty floor | 720 mm diameter | — | — | US$1,490 |
 | RG-VDF44S391-KV0 | Fine-pitch video floor | 3.91 mm pitch | — | Video processor | US$645 |
 
-Full specifications, prices and packing data live on the product pages. The [LED dance floor range](/led-dance-floor) lists all 28 models; a closer look at pricing is in our guide to [LED dance floor cost per square metre](/content/blog/led-dance-floor-cost-price-per-square-metre).
+Full specifications, prices and packing data live on the product pages. The [LED dance floor range](/led-dance-floor) lists all 21 models; a closer look at pricing is in our guide to [LED dance floor cost per square metre](/content/blog/led-dance-floor-cost-price-per-square-metre).
 
 ## Matching the floor to the room
 

@@ -70,7 +70,7 @@ The table below is taken from the RiGeBa model sheets. Where the factory does no
 | RG-EL0001FL-3e106 | Halo hexagon effect light | — | 250 W | AC110–240 V | 7/15 CH | IP20 | — |
 | RG-PDS24S71IC-V0 | Matrix/blinder effect | — | 50 W | AC90–260 V | DMX512 / master-slave / voice | IP56 | — |
 
-Full specifications, prices and packing data live on the product pages. The [pixel and effect lighting range page](/pixel-effect-lighting) lists all 68 models in this family.
+Full specifications, prices and packing data live on the product pages. The [pixel and effect lighting range page](/pixel-effect-lighting) lists all 60 models in this family.
 
 ## Control: DMX, Art-Net or TTL
 
