@@ -35,7 +35,7 @@
 
 ## Catalogue — 780 models in 17 ranges
 
-### Pixel & Effects — 68 models (Pixel Bar · Pixel Matrix · Effect Light)
+### Pixel & Effects — 60 models (Pixel Bar · Pixel Matrix · Effect Light)
 - Category page: https://www.rigebalighting.com/products?cat=pixel
 - Range page (specs, FAQs, model table): https://www.rigebalighting.com/pixel-effect-lighting
 - RG-TB120S28D-8 — IP65 Outdoor 360 degree ve — https://www.rigebalighting.com/products/pixel/rg-tb120s28d-8
@@ -43,14 +43,14 @@
 - RG-EL0001FL-3e844 — 7 Halo Hexagon LED Pixel L — https://www.rigebalighting.com/products/pixel/rg-el0001fl-3e844
 - RG-TB120S28D-2 — IP65 Outdoor 360 degree ve — https://www.rigebalighting.com/products/pixel/rg-tb120s28d-2
 
-### LED Dance Floor Light — 28 models (3D Mirror · Interactive · Magnetic · Starry · Video · Digital dance floors)
+### LED Dance Floor Light — 21 models (3D Mirror · Interactive · Magnetic · Starry · Video · Digital dance floors)
 - Category page: https://www.rigebalighting.com/products?cat=floor
 - Range page (specs, FAQs, model table): https://www.rigebalighting.com/led-dance-floor
 - RG-DDF40S45-V32 — led pole dance stage — https://www.rigebalighting.com/products/floor/rg-ddf40s45-v32
 - RG-VDF44S2976-KV0 — P2.976 Led Video Dance Flo — https://www.rigebalighting.com/products/floor/rg-vdf44s2976-kv0
 - RG-VDF44S391-KV0 — P3.91 Led Video Dance Floo — https://www.rigebalighting.com/products/floor/rg-vdf44s391-kv0
 
-### LED Kinetic Winch & Lighting Ball — 19 models (Kinetic Winch · Lifting Ball · Ring)
+### LED Kinetic Winch & Lighting Ball — 11 models (Kinetic Winch · Lifting Ball · Ring)
 - Category page: https://www.rigebalighting.com/products?cat=kinetic
 - Range page (specs, FAQs, model table): https://www.rigebalighting.com/kinetic-lighting
 - TS-MG2D1H4LBS14YT1-N1 — 5KG DMX winch kinetic moto — https://www.rigebalighting.com/products/kinetic/ts-mg2d1h4lbs14yt1-n1
@@ -65,7 +65,7 @@
 - RG-M380B-KOH16 — 380W Outdoor Beam spot was — https://www.rigebalighting.com/products/moving/rg-m380b-koh16
 - RG-M380B-KOH20 — 380W Waterproof New outdoo — https://www.rigebalighting.com/products/moving/rg-m380b-koh20
 
-### LED PAR & Uplights — 62 models (LED PAR · Battery / Wireless Uplight · Wall Washer & City Color)
+### LED PAR & Uplights — 55 models (LED PAR · Battery / Wireless Uplight · Wall Washer & City Color)
 - Category page: https://www.rigebalighting.com/products?cat=par
 - Range page (specs, FAQs, model table): https://www.rigebalighting.com/led-par-uplights
 - RG-W25TB10-Ke120A — 120*10W RGBW 4in1 LED City — https://www.rigebalighting.com/products/par/rg-w25tb10-ke120a
@@ -89,7 +89,7 @@
 - RG-TH8B600S — Eight eyes audience light — https://www.rigebalighting.com/products/theatre/rg-th8b600s
 - RG-TH8B800S — 8eyes audience light — https://www.rigebalighting.com/products/theatre/rg-th8b800s
 
-### Lasers — 37 models (RGB Laser Systems)
+### Lasers — 36 models (RGB Laser Systems)
 - Category page: https://www.rigebalighting.com/products?cat=laser
 - Range page (specs, FAQs, model table): https://www.rigebalighting.com/laser-lights
 - RG-LL60000f1LN — Laser — https://www.rigebalighting.com/products/laser/rg-ll60000f1ln
@@ -97,7 +97,7 @@
 - 30W Color landmarks — 30W Color landmarks — https://www.rigebalighting.com/products/laser/30w-color-landmarks
 - RG-LL30000G1LN — Laser — https://www.rigebalighting.com/products/laser/rg-ll30000g1ln
 
-### LED Gobo & Logo Projector Light — 37 models (Logo & Gobo · Water Wave & Ripple · Aurora & Water Pattern · Multi-Pattern DMX)
+### LED Gobo & Logo Projector Light — 36 models (Logo & Gobo · Water Wave & Ripple · Aurora & Water Pattern · Multi-Pattern DMX)
 - Category page: https://www.rigebalighting.com/products?cat=gobo
 - Range page (specs, FAQs, model table): https://www.rigebalighting.com/led-gobo-projector
 - RG-GB750L4C0-BK — IP65 High power 700W outdo — https://www.rigebalighting.com/products/gobo/rg-gb750l4c0-bk
