@@ -3,7 +3,7 @@
 > Guangzhou manufacturer of LED dance floors, kinetic pixel lighting and stage truss:
 > 3D infinity-mirror and interactive dance floors, DMX kinetic winch balls, moving heads,
 > pixel and effect fixtures, outdoor IP65 units, LED PAR, lasers, DMX control, and square,
-> triangle, ladder and custom aluminum truss; 128 truss and stage SKUs.
+> triangle, ladder and custom aluminum truss; 127 truss and stage SKUs.
 > 780 models in catalogue, factory-direct EXW pricing, OEM / ODM for rental houses,
 > distributors, integrators and venues.
 
@@ -16,7 +16,7 @@
 - Compliance documents: CE test reports (EMC and LVD) for listed models (see /certificates); 
   SGS-conducted onsite supplier assessment (Alibaba Gold Plus 498917075_P+T, 
   valid to 21 Oct 2027); destination-market documentation on request
-- Stage truss: 128 SKUs — square, triangle, ladder, circle and custom truss, stage platforms and accessories; see /products?cat=truss
+- Stage truss: 127 SKUs — square, triangle, ladder, circle and custom truss, stage platforms and accessories; see /products?cat=truss
 - Buyers in 60+ countries
 - Trade terms: EXW Guangzhou by default; FOB, CIF and DDP available
 - MOQ: stated in the order confirmation; no fixed minimum is published on this site
