@@ -66,3 +66,21 @@
 /products/par/flycase  /led-par-uplights  301
 /products/laser/rg-ll30000m1l  /laser-lights  301
 /products/gobo/rg-pj404s2n5-ad  /led-gobo-projector  301
+
+# Retired draft homepage variants (stale 632-model data)
+/blue-v1  /  301
+/blue-v1.html  /  301
+/home-v2  /  301
+/home-v2.html  /  301
+/home-v3  /  301
+/home-v3.html  /  301
+/home-v4  /  301
+/home-v4.html  /  301
+/home-v5  /  301
+/home-v5.html  /  301
+/home-v6  /  301
+/home-v6.html  /  301
+/home-v7  /  301
+/home-v7.html  /  301
+/home-v7-video  /  301
+/home-v7-video.html  /  301
