@@ -31,7 +31,10 @@ social:
   youtube: "https://www.youtube.com/channel/UCArxB5BVihHp1RtcS9vqpyQ"
   # The handle is kept for display links and stays readable to a human.
   youtubeHandle: "https://www.youtube.com/@RiGeBalighting"
-  instagram: ""
+  # Official company Instagram, verified 2026-12-31: bio links back to
+  # www.rigebalighting.com, so this is a two-way entity anchor and belongs in
+  # Organization.sameAs.
+  instagram: "https://www.instagram.com/rigeba_lighting/"
   # Company Facebook Page, confirmed 2026-11-05 via /me/accounts. The Graph
   # Page ID is 103654045148031; the /p/ profile id 100065320667158 is NOT
   # the same thing. This value becomes sameAs in the Organization entity,
