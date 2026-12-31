@@ -22,6 +22,9 @@
     .lsm-menu a{display:block;padding:7px 10px;border-radius:7px;color:var(--text-1,#e8eaee);text-decoration:none;font-size:13px;white-space:nowrap}
     .lsm-menu a:hover{background:rgba(255,255,255,.08)}
     .lsm-menu a.cur{opacity:.55;pointer-events:none}
+    a.hv2-chip{display:inline-flex;align-items:center;gap:6px;text-decoration:none;transition:border-color .18s,background .18s,color .18s}
+    a.hv2-chip.on:hover,a.hv2-chip.on:focus-visible{border-color:rgba(255,107,0,.9);background:rgba(255,107,0,.16);color:#ffd0aa;outline:none}
+    a.hv2-chip .chip-arrow{font-size:.78em;opacity:.75}
   </style>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="RiGeBa Lighting" />
@@ -574,9 +577,9 @@
       <div class="hv2-stat"><b>24<i>h</i></b><span>Quote turnaround</span></div>
     </div>
     <div class="hv2-chips">
-      <span class="hv2-chip on">CE EMC / LVD reports</span>
-      <span class="hv2-chip on">SGS onsite assessment</span>
-      <span class="hv2-chip on">Business licence on file</span>
+      <a class="hv2-chip on" href="certificates.html#ce-emc-lvd" data-cta="hero-proof-ce">CE EMC / LVD reports <span class="chip-arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="hv2-chip on" href="certificates.html#sgs-assessment" data-cta="hero-proof-sgs">SGS onsite assessment <span class="chip-arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="hv2-chip on" href="certificates.html#business-licence" data-cta="hero-proof-licence">Business licence on file <span class="chip-arrow" aria-hidden="true">&rarr;</span></a>
       <span class="hv2-chip">EXW Guangzhou</span>
       <span class="hv2-chip">FOB / CIF / DDP</span>
       <span class="hv2-chip">SMT + aging test line</span>
