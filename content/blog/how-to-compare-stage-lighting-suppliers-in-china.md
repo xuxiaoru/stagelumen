@@ -17,7 +17,7 @@ faq:
   - "What is the fastest way to verify a Chinese supplier?::Ask for the business licence, the factory address and a live video call at that address. Then match the address on the licence with the address on the CE test report. A supplier that cannot show all three is not yet verified."
   - "Should I compare EXW or FOB prices?::Compare EXW first, because it isolates the product and packaging cost from freight. Convert to FOB only after you have chosen the model and confirmed the carton dimensions and gross weight."
   - "Do certificates cover every model in a catalogue?::No. A CE report lists the models it was tested with. Ask for the report that names the exact model you are buying, not a generic certificate for the brand."
-  - "What MOQ should I expect for a first order?::Across our 780 SKUs the median MOQ is 30 pieces for moving heads, dance floors and pixel products, and 1 piece for kinetic, profile and laser categories. Treat those as catalogue benchmarks, then confirm the MOQ for the exact model."
+  - "What MOQ should I expect for a first order?::Across our 741 SKUs the median MOQ is 30 pieces for moving heads, dance floors and pixel products, and 1 piece for kinetic, profile and laser categories. Treat those as catalogue benchmarks, then confirm the MOQ for the exact model."
 ---
 
 Most supplier comparisons start with a price list and end with a sample. The problem is that the price list rarely states which model, which certificate and which MOQ the number belongs to, so two quotes that look comparable are often not comparable at all.

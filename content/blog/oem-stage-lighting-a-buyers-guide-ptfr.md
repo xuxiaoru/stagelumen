@@ -14,7 +14,7 @@ tags:
   - Sourcing
 faq:
   - "What is the difference between OEM and ODM?::OEM means the manufacturer builds an existing product and puts your brand on it. ODM means the manufacturer designs the product and you sell it under your name. OEM is faster and cheaper because the tooling, the certification and the firmware already exist."
-  - "What MOQ should I expect on OEM stage lighting?::Across our 780 SKUs the median minimum order quantity is 30 pieces, with a range from 6 to 512 depending on the category. Fixtures with custom mouldings sit at the high end; standard catalogue items with a printed logo sit at the low end."
+  - "What MOQ should I expect on OEM stage lighting?::Across our 741 SKUs the median minimum order quantity is 30 pieces, with a range from 6 to 512 depending on the category. Fixtures with custom mouldings sit at the high end; standard catalogue items with a printed logo sit at the low end."
   - "Does OEM change the certification?::Usually it does not. If the destination market requires a conformity file, check which documents exist for that exact model — we publish the CE EMC/LVD reports we can show, with certificate numbers and covered models, on /certificates. Changing the electrical design is what triggers re-certification, not changing the logo."
   - "Can I OEM a single container of mixed models?::Yes, and this is the most common first order. The MOQ applies per model, so a container might carry three models at 30 pieces each rather than one model at 90."
   - "How long does an OEM order take?::Longer than a catalogue order, because the brand elements — silkscreen, manual, carton print, label artwork — have to be produced and approved before the run starts. Budget for artwork approval as a separate step with its own timeline."
@@ -63,7 +63,7 @@ MOQ is set per model, and it varies by how much of the product is custom.
 | Kinetic | 19 | — | — |
 | Truss | 128 | — | — |
 
-Across all 780 SKUs the median MOQ is 30 pieces. The categories with no MOQ — truss and kinetic winches — are sold by the piece or by the project, because they are made to length rather than to a production run.
+Across all 741 SKUs the median MOQ is 30 pieces. The categories with no MOQ — truss and kinetic winches — are sold by the piece or by the project, because they are made to length rather than to a production run.
 
 ## Does volume pricing stack with OEM?
 
@@ -127,11 +127,11 @@ The ones with the widest market and the simplest brand work: a zoom wash, a beam
 | Model | Why distributors start here | EXW, 1 unit |
 |---|---|---|
 | RG-ML350WR-KOSe4H58 | Zoom wash — fits almost every venue | US$186 |
-| RG-M200BN-KPH16 | The most-requested beam price point | US$180 |
+| RG-M200BN-KPH16 | The most-requested beam price point | US$159 |
 | RG-ML240WD-KTXe6AH3 | One fixture doing wash, beam and pixel | US$192 |
 | RG-ML300BR-KN1H17 | 3-in-1 BSW with a gobo wheel | US$315 |
 
-[The zoom wash](/products/moving/rg-ml350wr-kose4h58) is the single most common first OEM choice, because zoom removes the need to stock two wash angles and the price point works in most markets. The [beam at US$180](/products/moving/rg-m200bn-kph16) is the one distributors add when their customers ask for a single tight look per fixture rather than a wash.
+[The zoom wash](/products/moving/rg-ml350wr-kose4h58) is the single most common first OEM choice, because zoom removes the need to stock two wash angles and the price point works in most markets. The [beam at US$159](/products/moving/rg-m200bn-kph16) is the one distributors add when their customers ask for a single tight look per fixture rather than a wash.
 
 ## What to send us
 

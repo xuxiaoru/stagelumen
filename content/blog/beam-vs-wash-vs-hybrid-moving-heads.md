@@ -19,7 +19,7 @@ faq:
   - "How many wash fixtures does a rig need compared to beams?::More washes. Coverage scales with area, so a 12 m stage needs roughly one wash per 1.5 to 2 m of width, while four to eight beams are usually enough for aerial work. A common split on a mid-size rental rig is two-thirds wash and one-third beam."
   - "Does a wash need a zoom?::A zoom is worth paying for if the trim height changes between jobs. A fixed 25-degree wash is fine at one distance and wrong at every other. Our zoom washes start at US$186, against US$139 for the fixed-angle version of the same fixture family."
   - "Which moving head should a small venue buy first?::A wash, then a beam. A wash covers the room and makes the space look lit; a beam makes a moment. Buying four beams and no wash leaves a room with dramatic shafts of light and dark walls."
-  - "Are outdoor beam fixtures much more expensive?::Roughly double. Sealing a moving head against weather adds housing, gasketed connectors and a drainage path, and our IP65 beams start at US$409 against US$180 for a comparable indoor unit."
+  - "Are outdoor beam fixtures much more expensive?::Roughly double. Sealing a moving head against weather adds housing, gasketed connectors and a drainage path, and our IP65 beams start at US$409 against US$159 for a comparable indoor unit."
 ---
 
 Beam, wash and hybrid are not three grades of the same product — they are three different jobs. A beam draws a visible shaft of light in the air. A wash puts an even field of colour onto a surface or a crowd. A hybrid does both plus a pattern, at a premium, with a little less of each. Buying the wrong one is the single most common reason a rig looks underpowered despite costing plenty.
@@ -50,7 +50,7 @@ Beams also carry furthest. A narrow beam holds its intensity over a long throw, 
 | Model | Type | EXW, 1 unit |
 |---|---|---|
 | RG-M230BN-KMH16 | Mini 230W beam | US$179 |
-| RG-M200BN-KPH16 | 200W 5R beam | US$180 |
+| RG-M200BN-KPH16 | 200W 5R beam | US$159 |
 | RG-M300BH-KYH16M | 300W 16-channel beam | US$205 |
 | RG-M280BH | 280W beam | US$269 |
 | New 295W 10R beam moving head | 295W 10R beam | US$332 |
@@ -104,7 +104,7 @@ Count washes first, because coverage is a number you can work out. Take the stag
 | Touring rig, 12 m stage | 16 | 8 | 6 | Enough height for beams; hybrids cover specials |
 | Festival stage, IP65 | 10 | 6 | 4 | Outdoor units cost roughly double, so the count stays lean |
 
-The outdoor row is worth dwelling on. Because a weatherproof moving head costs roughly twice its indoor equivalent, outdoor rigs are nearly always built with fewer, better fixtures. Sealing the housing, gasketing every connector and giving the enclosure a drainage path costs real money, and the price ladder shows it: indoor beams start at US$180 while the IP65 range starts at US$409.
+The outdoor row is worth dwelling on. Because a weatherproof moving head costs roughly twice its indoor equivalent, outdoor rigs are nearly always built with fewer, better fixtures. Sealing the housing, gasketing every connector and giving the enclosure a drainage path costs real money, and the price ladder shows it: indoor beams start at US$159 while the IP65 range starts at US$409.
 
 ## Which should you buy first?
 

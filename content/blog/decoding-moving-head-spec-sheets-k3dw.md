@@ -46,7 +46,7 @@ The reverse trap is also real. A 200W discharge (5R) Sharpy-style beam and a 200
 
 | Model | Light source | EXW, 1 unit |
 |---|---|---|
-| RG-M200BN-KPH16 | 200W 5R discharge, beam | US$180 |
+| RG-M200BN-KPH16 | 200W 5R discharge, beam | US$159 |
 | RG-M230BN-KMH16 | 230W LED, mini beam | US$179 |
 
 ## Lumens or lux — which one should I ask for?
@@ -95,7 +95,7 @@ These are real prices from our current catalogue — EXW Guangzhou in USD, singl
 | RG-ML150BR-KNNW1H13 | Mini beam | 1×150W | US$96 | — |
 | RG-ML100BP-KNNW1H13 | Beam | 1×100W | US$105 | — |
 | RG-M230BN-KMH16 | Mini beam | 230W | US$179 | — |
-| RG-M200BN-KPH16 | Beam (5R) | 200W discharge | US$180 | — |
+| RG-M200BN-KPH16 | Beam (5R) | 200W discharge | US$159 | — |
 | RG-ML340WC-KCH37 | Outdoor pixel (IP65) | 6×40W RGBW | US$185 | US$175 over 20 pcs |
 | RG-ML400BR-KCRe10AH49 | Pixel bar | 10×40W RGBW 4-in-1 | US$199 | US$186 over 30 pcs |
 | RG-ML150BR-KNNW1H16 | White beam | 1×150W | US$258 | — |

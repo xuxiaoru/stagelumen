@@ -2,10 +2,10 @@
  * RiGeBa Lighting — Product Finder (快速选型器)
  *
  * Three questions — application / effect / budget — mapped onto fields that
- * already exist on all 780 products in data/products.json:
- *   application -> p.applications (11 real tags, 780/780 populated)
+ * already exist on all 741 products in data/products.json:
+ *   application -> p.applications (11 real tags, 741/741 populated)
  *   effect      -> p.category    (17 real categories)
- *   budget      -> p.price       (EXW USD per fixture, 780/780 populated)
+ *   budget      -> p.price       (EXW USD per fixture, 741/741 populated)
  *
  * No backend, no new data. Matching runs in the browser from the same
  * products.json the catalogue uses. Results reuse the quote cart via
@@ -103,7 +103,7 @@
     if (scene && hits(p, scene.apps)) bits.push('used in ' + scene.label.toLowerCase());
     if (effect && effect.cats.indexOf(p.category) !== -1) bits.push(effect.label.toLowerCase());
     if (budget && p.price >= budget.min && p.price < budget.max) bits.push('in your budget');
-    if (!bits.length) return 'A popular factory-direct model from our 780-product catalogue';
+    if (!bits.length) return 'A popular factory-direct model from our 741-product catalogue';
     return 'Matches ' + bits.join(' · ');
   }
 
@@ -212,7 +212,7 @@
           options(BUDGETS, 'budget', 'Any budget') + '</div></section>' +
       '</div>' +
       '<div class="fr-go"><button type="button" class="fr-submit" id="frSubmit">Show my 4 matches →</button>' +
-        '<span class="fr-go-note">780 models · factory-direct EXW · no email needed to see matches</span></div>' +
+        '<span class="fr-go-note">741 models · factory-direct EXW · no email needed to see matches</span></div>' +
       '<div class="fr-out" id="frOut" aria-live="polite"></div>';
 
     root.querySelectorAll('.fr-opt').forEach(function (btn) {
@@ -251,12 +251,12 @@
 
   function run(root) {
     var out = document.getElementById('frOut');
-    out.innerHTML = '<p class="fr-loading">Matching your brief against 780 real products…</p>';
+    out.innerHTML = '<p class="fr-loading">Matching your brief against 741 real products…</p>';
     catalogue().then(function (data) {
       if (!data || !data.products) throw new Error('catalogue unavailable');
       var list = match(data);
       if (!list.length) {
-        out.innerHTML = '<p class="fr-empty">No matches with those filters. <a href="products.html">Browse all 780 products →</a></p>';
+        out.innerHTML = '<p class="fr-empty">No matches with those filters. <a href="products.html">Browse all 741 products →</a></p>';
         return;
       }
       out.innerHTML = '' +

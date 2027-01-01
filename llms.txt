@@ -4,7 +4,7 @@
 > 3D infinity-mirror and interactive dance floors, DMX kinetic winch balls, moving heads,
 > pixel and effect fixtures, outdoor IP65 units, LED PAR, lasers, DMX control, and square,
 > triangle, ladder and custom aluminum truss; 127 truss and stage SKUs.
-> 780 models in catalogue, factory-direct EXW pricing, OEM / ODM for rental houses,
+> 741 models in catalogue, factory-direct EXW pricing, OEM / ODM for rental houses,
 > distributors, integrators and venues.
 
 ## Company facts
@@ -33,7 +33,7 @@
 - E-mail: sales20@rigelighting.com
 - Mobile / WhatsApp / WeChat: +86 134 3026 2182
 
-## Catalogue — 780 models in 17 ranges
+## Catalogue — 741 models in 17 ranges
 
 ### Pixel & Effects — 60 models (Pixel Bar · Pixel Matrix · Effect Light)
 - Category page: https://www.rigebalighting.com/products?cat=pixel
@@ -50,22 +50,21 @@
 - RG-VDF44S2976-KV0 — P2.976 Led Video Dance Flo — https://www.rigebalighting.com/products/floor/rg-vdf44s2976-kv0
 - RG-VDF44S391-KV0 — P3.91 Led Video Dance Floo — https://www.rigebalighting.com/products/floor/rg-vdf44s391-kv0
 
-### LED Kinetic Winch & Lighting Ball — 11 models (Kinetic Winch · Lifting Ball · Ring)
+### LED Kinetic Winch & Lighting Ball — 10 models (Kinetic Winch · Lifting Ball · Ring)
 - Category page: https://www.rigebalighting.com/products?cat=kinetic
 - Range page (specs, FAQs, model table): https://www.rigebalighting.com/kinetic-lighting
 - TS-MG2D1H4LBS14YT1-N1 — 5KG DMX winch kinetic moto — https://www.rigebalighting.com/products/kinetic/ts-mg2d1h4lbs14yt1-n1
 - EP-LFBA040B1-DhWf — 10KG DMX winch kinetic mot — https://www.rigebalighting.com/products/kinetic/ep-lfba040b1-dhwf
 - TS-MTD8H2LBS30YT1-N — 20KG DMX control Winch lif — https://www.rigebalighting.com/products/kinetic/ts-mtd8h2lbs30yt1-n
 
-### Moving Heads — 64 models (Beam · Spot · Wash · Hybrid · Outdoor IP65)
+### Moving Heads — 52 models (Beam · Spot · Wash · Hybrid · Outdoor IP65)
 - Category page: https://www.rigebalighting.com/products?cat=moving
 - Range page (specs, FAQs, model table): https://www.rigebalighting.com/moving-heads
 - RG-M420BN-KH24 — NEW 420W IP65 Outdoor beam — https://www.rigebalighting.com/products/moving/rg-m420bn-kh24
-- 380W Indoor Beam Light Indoor — 380W Indoor Beam Light Ind — https://www.rigebalighting.com/products/moving/380w-indoor-beam-light-indoor
 - RG-M380B-KOH16 — 380W Outdoor Beam spot was — https://www.rigebalighting.com/products/moving/rg-m380b-koh16
 - RG-M380B-KOH20 — 380W Waterproof New outdoo — https://www.rigebalighting.com/products/moving/rg-m380b-koh20
 
-### LED PAR & Uplights — 55 models (LED PAR · Battery / Wireless Uplight · Wall Washer & City Color)
+### LED PAR & Uplights — 51 models (LED PAR · Battery / Wireless Uplight · Wall Washer & City Color)
 - Category page: https://www.rigebalighting.com/products?cat=par
 - Range page (specs, FAQs, model table): https://www.rigebalighting.com/led-par-uplights
 - RG-W25TB10-Ke120A — 120*10W RGBW 4in1 LED City — https://www.rigebalighting.com/products/par/rg-w25tb10-ke120a
@@ -97,7 +96,7 @@
 - 30W Color landmarks — 30W Color landmarks — https://www.rigebalighting.com/products/laser/30w-color-landmarks
 - RG-LL30000G1LN — Laser — https://www.rigebalighting.com/products/laser/rg-ll30000g1ln
 
-### LED Gobo & Logo Projector Light — 36 models (Logo & Gobo · Water Wave & Ripple · Aurora & Water Pattern · Multi-Pattern DMX)
+### LED Gobo & Logo Projector Light — 33 models (Logo & Gobo · Water Wave & Ripple · Aurora & Water Pattern · Multi-Pattern DMX)
 - Category page: https://www.rigebalighting.com/products?cat=gobo
 - Range page (specs, FAQs, model table): https://www.rigebalighting.com/led-gobo-projector
 - RG-GB750L4C0-BK — IP65 High power 700W outdo — https://www.rigebalighting.com/products/gobo/rg-gb750l4c0-bk
@@ -113,13 +112,11 @@
 - MA2 — MA2 — https://www.rigebalighting.com/products/controller/ma2
 - MA LAPTOP — MA LAPTOP — https://www.rigebalighting.com/products/controller/ma-laptop
 
-### Stage Effect Machines — 59 models (Spark & Flame · CO2 · Fog & Haze · Snow · Bubble & Foam · Dry Ice · Confetti)
+### Stage Effect Machines — 43 models (Spark & Flame · CO2 · Fog & Haze · Snow · Bubble & Foam · Dry Ice · Confetti)
 - Category page: https://www.rigebalighting.com/products?cat=effect
 - Range page (specs, FAQs, model table): https://www.rigebalighting.com/stage-effect-machines
-- RG-FR2400H8S-D — Spark Fog Machine — https://www.rigebalighting.com/products/effect/rg-fr2400h8s-d
 - RG-FO800V250DP-K — strong CO2 jet — https://www.rigebalighting.com/products/effect/rg-fo800v250dp-k
 - RG-FR750H5-D8 — New high quality moving he — https://www.rigebalighting.com/products/effect/rg-fr750h5-d8
-- RG-BM1200C500H-K — hang foam machine — https://www.rigebalighting.com/products/effect/rg-bm1200c500h-k
 
 ### Aluminum Truss and Stage — 127 models (Square · Triangle · Ladder · Circle truss, truss accessories, stage platform & stairs)
 - Category page: https://www.rigebalighting.com/products?cat=truss
@@ -129,9 +126,8 @@
 - YJ-L1FMY303030T30-W2H — bolt truss — https://www.rigebalighting.com/products/truss/yj-l1fmy303030t30-w2h
 - HJ-L1FCY6010010T50-W — 600x1000mm Pipe diameter: — https://www.rigebalighting.com/products/truss/hj-l1fcy6010010t50-w
 
-### Wireless Battery LED Light — 17 models (Battery uplights · Wireless DMX · Battery wall washers)
+### Wireless Battery LED Light — 14 models (Battery uplights · Wireless DMX · Battery wall washers)
 - Category page: https://www.rigebalighting.com/products?cat=wireless-battery
-- Rechargeable flight case and — Rechargeable flight case a — https://www.rigebalighting.com/products/wireless-battery/rechargeable-flight-case-and-charger
 - RG-W18IA20-Ke18 — 18leds 20w RGBWAUV 6in1 ou — https://www.rigebalighting.com/products/wireless-battery/rg-w18ia20-ke18
 - RG-W25IA20-Ke9 — 9leds 18W 6in1 outdoor IP6 — https://www.rigebalighting.com/products/wireless-battery/rg-w25ia20-ke9
 - RG-P38IB18N-Kg12A — outdoor IP65 12pcx18W RGBW — https://www.rigebalighting.com/products/wireless-battery/rg-p38ib18n-kg12a
@@ -183,7 +179,7 @@
   engineering, assembly, QC and packing. Third-party profiles show smaller, narrower or
   older counts — about 30 on Alibaba, 36 on Made-in-China and 13 insured staff in a
   Chinese corporate directory; those are not the current company-wide headcount.
-- Current catalogue: 780 models across 17 categories. See /products.
+- Current catalogue: 741 models across 17 categories. See /products.
 - The only official website is https://www.rigebalighting.com. The similar domain rigelighting.com is used
   for e-mail only and is not a website.
 - Certificates issued before November 2026 carry the historic spelling
@@ -334,7 +330,6 @@ page carrying the full answer, plus the tables and figures behind it.
 - [Choosing the Right Gobo Projector for Retail and Brand Logos](https://www.rigebalighting.com/content/blog/choosing-the-right-gobo-projector-for-retail-and-brand-logos-4jk6): The typical throw distance for a gobo projector can range from 10M to 100M, depending on the model and its specifications.
 - [RGBW vs RGBA vs RGBAL: Which Emitter Mix Is Worth the Extra Cost?](https://www.rigebalighting.com/content/blog/rgbw-vs-rgba-vs-rgbal-what-the-extra-emitter-actually-buys-you-h1ck): RGBW, RGBA and RGBAL add different emitters to RGB. Compare real catalogue prices, beam angles and IP ratings before you specify an emitter mix.
 - [LED Wall Washers for Facades and Ballrooms: A Practical Guide](https://www.rigebalighting.com/content/blog/led-wall-washers-for-facades-and-ballrooms-a-practical-guide-ajya): The RG-W38TB30-Ke14 is an example of a 4-in-1 LED wall washer. Yes, some LED wall washers are designed for both indoor and outdoor use.
-- [Choosing the Right Battery Uplights for Weddings and Corporate Events](https://www.rigebalighting.com/content/blog/choosing-the-right-battery-uplights-for-weddings-and-corporate-events-sxpg): The RG-W18IB8-Ke8AM, for example, has a beam angle of 30 degrees and is suitable for small to medium-sized events.
 - [Choosing the Right LED Strobes and Audience Blinders for Live Music](https://www.rigebalighting.com/content/blog/choosing-the-right-led-strobes-and-audience-blinders-for-live-music-7w5q): For live music applications, consider the RG-TH8B600S, which offers 600W of output and a flash rate of up to 25 times per second.
 - [Pixel Mapping a Wall of LED Fixtures Without a Media Server](https://www.rigebalighting.com/content/blog/pixel-mapping-a-wall-of-led-fixtures-without-a-media-server-qp9f): Fixtures like the 24pcs 1.5W RGB Outdoor LED bar are suitable for pixel mapping. They have a high resolution and can display a wide range of colors.
 - [Choosing Effect Fixtures for a Streamed Set: Pixel Bars vs LED Matrix Panels](https://www.rigebalighting.com/content/blog/choosing-effect-fixtures-for-a-streamed-set-pixel-bars-vs-led-matrix-p-qf23): The RG-EL004FL-3e42 3D Corn Pixel Matrix light, for example, has a size of 500X500X205MM and can create a wide range of effects.
@@ -380,7 +375,7 @@ page carrying the full answer, plus the tables and figures behind it.
 <!-- ARTICLES:END -->
 ## Key pages
 - Home: https://www.rigebalighting.com/
-- All 780 models: https://www.rigebalighting.com/products
+- All 741 models: https://www.rigebalighting.com/products
 - Pixel & Effects: https://www.rigebalighting.com/pixel-effect-lighting
 - LED Dance Floor Light: https://www.rigebalighting.com/led-dance-floor
 - LED Kinetic Winch & Lighting Ball: https://www.rigebalighting.com/kinetic-lighting

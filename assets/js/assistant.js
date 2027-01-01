@@ -28,7 +28,7 @@
  *   - two-line auto-scrollable composer (Enter sends, Shift+Enter new line)
  *   - screenshot paste + file picker via the existing R2 /api/upload endpoint
  *   - product-aware consultation: auto-detects the current product page,
- *     lets the buyer pick any of the 780 models, attaches product context to
+ *     lets the buyer pick any of the 741 models, attaches product context to
  *     every message, and offers one-click quote-basket consultation
  *
  * Entry points (all wired automatically by this file, on every page that
@@ -1308,7 +1308,7 @@
 
     var files = el('div', 'sl-asst-files');
 
-    // Model picker (uses the same 780-SKU catalog as the site)
+    // Model picker (uses the same 741-SKU catalog as the site)
     var picker = el('div', 'sl-picker');
     var pickerHead = el('div', 'sl-picker-head');
     var pickerInput = el('input');

@@ -32,28 +32,28 @@ Judge a supplier on three things: whether they control a production line, whethe
 
 Ask any supplier for their full catalogue and look at its *structure*, not its size.
 
-A real manufacturer's catalogue has internal logic: shared components across model families, coherent sub-categories (outdoor vs indoor lines, beam vs wash vs hybrid within moving heads), and consistent spec-sheet formats across hundreds of models. Ours, for example, spans [17 product categories and 780 SKUs](../../products.html) — moving heads, pixel bars, controllers, PARs, lasers, profiles, theatre fixtures, effect machines, kinetic lighting, gobo projectors, dance floors and trussing — and the reason is engineering reuse: the same power supply and LED engine platforms serve multiple families, the way any real factory's do.
+A real manufacturer's catalogue has internal logic: shared components across model families, coherent sub-categories (outdoor vs indoor lines, beam vs wash vs hybrid within moving heads), and consistent spec-sheet formats across hundreds of models. Ours, for example, spans [17 product categories and 741 SKUs](../../products.html) — moving heads, pixel bars, controllers, PARs, lasers, profiles, theatre fixtures, effect machines, kinetic lighting, gobo projectors, dance floors and trussing — and the reason is engineering reuse: the same power supply and LED engine platforms serve multiple families, the way any real factory's do.
 
 | Category | SKUs |
 |---|---|
 | Truss | 127 |
 | Follow Spot | 122 |
 | Controller | 67 |
-| Moving head | 64 |
+| Moving head | 52 |
 | Pixel | 60 |
-| Effect | 59 |
-| PAR | 55 |
+| Effect | 43 |
+| PAR | 51 |
 | Laser | 36 |
-| Gobo projector | 36 |
+| Gobo projector | 33 |
 | Profile | 33 |
 | Hook & Clamp | 29 |
 | Floor | 21 |
 | Truss Lift | 19 |
 | Theatre | 17 |
-| Wireless Battery | 17 |
-| Kinetic | 11 |
+| Wireless Battery | 14 |
+| Kinetic | 10 |
 | DJ Booth | 7 |
-| **Total** | **780** |
+| **Total** | **741** |
 
 A trading company's catalogue, by contrast, tends to be a flat collage: inconsistent photo styles, spec formats that change between models, and categories that jump around because they mirror whatever different upstream factories happened to offer this quarter.
 
