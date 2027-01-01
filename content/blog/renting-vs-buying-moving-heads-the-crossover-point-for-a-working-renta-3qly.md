@@ -5,7 +5,7 @@ date: "2026-11-03T21:13:10.732Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "The decision depends on various factors, including the frequency and duration of events, the type of events, and the budget."
-image: "assets/images/products/6w-moving-head-full-color.jpg"
+image: "assets/images/products/hd/6w-moving-head-full-color.jpg"
 imageAlt: "New 295W 10R beam moving head"
 tags:
   - moving heads

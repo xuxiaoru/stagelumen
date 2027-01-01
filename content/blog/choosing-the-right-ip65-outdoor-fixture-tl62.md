@@ -5,7 +5,7 @@ date: "2026-09-12T14:01:53.575Z"
 updated: "2026-09-29"
 author: "RiGeBa Lighting Team"
 category: "How-To"
-image: "assets/images/products/rg-ml420wc-kch93.jpg"
+image: "assets/images/products/hd/rg-ml420wc-kch93.jpg"
 imageAlt: "RG-ML420WC-KCH93 IP65 outdoor LED moving head wash light"
 excerpt: "IP65 covers dust-tight and water jets, not immersion; the second digit of the rating is the one that matters outdoors."
 tags:

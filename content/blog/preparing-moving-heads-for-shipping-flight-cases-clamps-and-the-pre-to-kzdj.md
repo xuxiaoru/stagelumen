@@ -4,7 +4,7 @@ slug: "preparing-moving-heads-for-shipping-flight-cases-clamps-and-the-pre-to-kz
 date: "2026-09-19T18:09:22.331Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
-image: "assets/images/products/rg-m250s-knh20.jpg"
+image: "assets/images/products/hd/rg-m250s-knh20.jpg"
 imageAlt: "250W 8R moving head spot light"
 excerpt: "Most tour damage happens in the case, not on the road. How to prep, pack and document a moving head so it arrives working."
 tags:

@@ -5,7 +5,7 @@ date: "2026-10-27T20:12:31.693Z"
 author: "RiGeBa Lighting Team"
 category: "Application"
 excerpt: "School and community theatres often face the challenge of lighting their spaces on a limited budget."
-image: "assets/images/products/rg-m300bh-kyh16m.jpg"
+image: "assets/images/products/hd/rg-m300bh-kyh16m.jpg"
 imageAlt: "RG-M300BH-KYH16M beam moving head light"
 tags:
   - theatre lighting

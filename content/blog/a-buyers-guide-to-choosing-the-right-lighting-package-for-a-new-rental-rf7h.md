@@ -5,7 +5,7 @@ date: "2026-11-12T21:53:02.287Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "Buying a first 30-fixture lighting package for a new rental company can be a daunting task, especially with the numerous options available in the market."
-image: "assets/images/products/rg-m300bh-kyh16.jpg"
+image: "assets/images/products/hd/rg-m300bh-kyh16.jpg"
 imageAlt: "RG-M300BH-KYH16 beam moving head light"
 tags:
   - lighting

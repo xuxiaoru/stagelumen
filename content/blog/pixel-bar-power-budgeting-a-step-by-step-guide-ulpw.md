@@ -5,7 +5,7 @@ date: "2026-11-24T23:59:29.140Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "Pixel bar power budgeting is a critical aspect of designing and installing a reliable and efficient lighting system."
-image: "assets/images/products/rg-tb100s20d-f60.jpg"
+image: "assets/images/products/hd/rg-tb100s20d-f60.jpg"
 imageAlt: "Pixel bar tube"
 tags:
   - pixel bar

@@ -5,7 +5,7 @@ date: "2026-11-20T22:17:34.577Z"
 author: "RiGeBa Lighting Team"
 category: "Application"
 excerpt: "RG-TH4B400-W4 Outdoor led Blinder White OR WW CW 2 in 1 has 24500lux illumination"
-image: "assets/images/products/rg-th4b400-w4.jpg"
+image: "assets/images/products/hd/rg-th4b400-w4.jpg"
 imageAlt: "Outdoor LED blinder fixture"
 tags:
   - stadium lighting

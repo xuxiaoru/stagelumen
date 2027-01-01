@@ -5,7 +5,7 @@ date: "2026-09-23T19:09:08.243Z"
 updated: "2026-09-29"
 author: "RiGeBa Lighting Team"
 category: "How-To"
-image: "assets/images/products/rg-m420bn-kh24.jpg"
+image: "assets/images/products/hd/rg-m420bn-kh24.jpg"
 imageAlt: "RG-M420BN-KH24 420W IP65 outdoor beam moving head light"
 excerpt: "Six things to verify in writing before ordering IP-rated moving heads — from how the IP test was done to whether the yoke bearing can be serviced."
 tags:

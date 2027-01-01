@@ -4,7 +4,7 @@ slug: "led-profile-spotlight-specifications-and-applications"
 date: "2026-12-02T16:20:00.000Z"
 author: "RiGeBa Lighting Team"
 category: "Technical Guide"
-image: "assets/images/products/rg-ps300a17t50-w.jpg"
+image: "assets/images/products/hd/rg-ps300a17t50-w.jpg"
 imageAlt: "RiGeBa RG-PS300A17T50-W 300 W LED zoom profile"
 excerpt: "Beam angle, CRI, zoom range and gobo options: how to specify an LED profile spotlight for theatre, studio and corporate work."
 tags:

@@ -5,7 +5,7 @@ date: "2026-10-09T20:12:42.171Z"
 author: "RiGeBa Lighting Team"
 category: "Application"
 excerpt: "RGBW, RGBA and RGBAL add different emitters to RGB. Compare real catalogue prices, beam angles and IP ratings before you specify an emitter mix."
-image: "assets/images/products/300az-rgbal.jpg"
+image: "assets/images/products/hd/300az-rgbal.jpg"
 imageAlt: "300AZ-RGBAL fixture"
 tags:
   - stage lighting

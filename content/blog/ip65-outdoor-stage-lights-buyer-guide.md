@@ -4,7 +4,7 @@ slug: "ip65-outdoor-stage-lights-buyer-guide"
 date: "2026-09-11T09:00:00.000Z"
 author: "RiGeBa Lighting Team"
 category: "Buyer's Guide"
-image: "assets/images/products/rg-p47tc10-we7a.jpg"
+image: "assets/images/products/hd/rg-p47tc10-we7a.jpg"
 imageAlt: "IP65 outdoor high power LED par light"
 excerpt: "Festivals and coastal venues fail fixtures two different ways. What to specify for each, with real outdoor models and prices."
 tags:

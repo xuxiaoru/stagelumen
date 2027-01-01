@@ -5,7 +5,7 @@ date: "2026-11-26T23:58:11.122Z"
 author: "RiGeBa Lighting Team"
 category: "Application"
 excerpt: "RGB and RGBW pixel tubes are two popular options for lighting applications, each with its own strengths and weaknesses."
-image: "assets/images/products/rg-tb200s24t-336.jpg"
+image: "assets/images/products/hd/rg-tb200s24t-336.jpg"
 imageAlt: "360-degree RGB light tube"
 tags:
   - pixel tubes

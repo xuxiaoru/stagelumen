@@ -5,7 +5,7 @@ date: "2026-10-29T20:26:02.687Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "Some moving heads, like the RG-ML400RS-KNNW1H21, have a high IP rating and can withstand outdoor use."
-image: "assets/images/products/rg-ml500rs-knnw1h20.jpg"
+image: "assets/images/products/hd/rg-ml500rs-knnw1h20.jpg"
 imageAlt: "500W LED moving head"
 tags:
   - colour mixing

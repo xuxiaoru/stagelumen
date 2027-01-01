@@ -5,7 +5,7 @@ date: "2026-12-02T13:12:54.548Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "The 6W Moving head full color laser has a pan range of 540 degrees"
-image: "assets/images/products/6w-moving-head-full-color.jpg"
+image: "assets/images/products/hd/6w-moving-head-full-color.jpg"
 imageAlt: "6W moving head full color laser"
 tags:
   - moving heads

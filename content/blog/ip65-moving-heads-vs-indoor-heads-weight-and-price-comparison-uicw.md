@@ -5,7 +5,7 @@ date: "2026-12-01T06:00:03.329Z"
 author: "RiGeBa Lighting Team"
 category: "Application"
 excerpt: "IP65 moving heads and indoor heads are two types of stage lighting fixtures that differ in their rating and suitability for outdoor or indoor use."
-image: "assets/images/products/rg-ml760wc-kch99.jpg"
+image: "assets/images/products/hd/rg-ml760wc-kch99.jpg"
 imageAlt: "IP65 moving head light"
 tags:
   - stage lighting

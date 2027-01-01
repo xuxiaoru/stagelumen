@@ -5,7 +5,7 @@ date: "2026-09-17T19:09:33.504Z"
 updated: "2026-09-29"
 author: "RiGeBa Lighting Team"
 category: "How-To"
-image: "assets/images/products/rg-ps200a20t50-k.jpg"
+image: "assets/images/products/hd/rg-ps200a20t50-k.jpg"
 imageAlt: "200W LED zoom profile light used for theatre front light"
 excerpt: "Noise, colour temperature and a clean beam edge matter more than output in a theatre."
 tags:

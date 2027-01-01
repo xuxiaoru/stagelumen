@@ -4,7 +4,7 @@ slug: "practical-uses-of-gobo-and-prism-effects-in-moving-heads-8wan"
 date: "2026-09-15T19:08:26.406Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
-image: "assets/images/products/rg-gb750l4c0-bk.jpg"
+image: "assets/images/products/hd/rg-gb750l4c0-bk.jpg"
 imageAlt: "700W IP65 outdoor rotating gobo projector"
 excerpt: "Gobos put a pattern on a surface; prisms split a beam to fill air. Buy the effect that matches the job and avoid fixtures whose effects you never run."
 tags:

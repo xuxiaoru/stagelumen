@@ -4,7 +4,7 @@ slug: "professional-led-pixel-bar-buying-guide"
 date: "2026-12-02T16:15:00.000Z"
 author: "RiGeBa Lighting Team"
 category: "Buyer's Guide"
-image: "assets/images/products/rg-tb120s28d-f60.jpg"
+image: "assets/images/products/hd/rg-tb120s28d-f60.jpg"
 imageAlt: "RiGeBa RG-TB120S28D-F60 IP65 outdoor pixel tube"
 excerpt: "Pixel density, IP rating, power and data budgeting, control protocols and mounting: how to specify an LED pixel bar that works on site."
 tags:

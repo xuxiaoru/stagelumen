@@ -5,7 +5,7 @@ date: "2026-11-17T23:02:29.170Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "The 6W Moving head full color laser has a beam range of 540 degrees on the X axis"
-image: "assets/images/products/6w-moving-head-full-color.jpg"
+image: "assets/images/products/hd/6w-moving-head-full-color.jpg"
 imageAlt: "6W moving head full color laser"
 tags:
   - DMX addressing

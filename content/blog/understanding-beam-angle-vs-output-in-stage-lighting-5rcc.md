@@ -5,7 +5,7 @@ date: "2026-10-21T19:29:28.581Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "The RG-M230BN-KMH16, for example, is a beam moving head light that can produce a brighter light than a 400W wash light with a wider beam angle."
-image: "assets/images/products/rg-m230bn-kmh16.jpg"
+image: "assets/images/products/hd/rg-m230bn-kmh16.jpg"
 imageAlt: "230W beam moving head light"
 tags:
   - stage lighting

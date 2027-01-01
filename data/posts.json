@@ -100,7 +100,7 @@
         "Gobo"
       ],
       "url": "content/blog/led-profile-spotlight-specifications-and-applications.html",
-      "image": "assets/images/products/rg-ps300a17t50-w.jpg"
+      "image": "assets/images/products/hd/rg-ps300a17t50-w.jpg"
     },
     {
       "title": "Professional LED Pixel Bar Buying Guide",
@@ -116,7 +116,7 @@
         "Art-Net"
       ],
       "url": "content/blog/professional-led-pixel-bar-buying-guide.html",
-      "image": "assets/images/products/rg-tb120s28d-f60.jpg"
+      "image": "assets/images/products/hd/rg-tb120s28d-f60.jpg"
     },
     {
       "title": "Kinetic Lighting Systems: Technology, Safety and Buying Checklist",
@@ -179,7 +179,7 @@
         "stage lighting"
       ],
       "url": "content/blog/avoiding-cable-wrap-with-moving-heads-a-technicians-guide-rad6.html",
-      "image": "assets/images/products/6w-moving-head-full-color.jpg"
+      "image": "assets/images/products/hd/6w-moving-head-full-color.jpg"
     },
     {
       "title": "19x40 W versus 7x60 W LED Engines in Outdoor Moving Washes",
@@ -194,7 +194,7 @@
         "moving washes"
       ],
       "url": "content/blog/19x40-w-versus-7x60-w-led-engines-in-outdoor-moving-washes-g9dt.html",
-      "image": "assets/images/products/rg-ml760wc-kch99.jpg"
+      "image": "assets/images/products/hd/rg-ml760wc-kch99.jpg"
     },
     {
       "title": "IP65 Moving Heads vs Indoor Heads: Weight and Price Comparison",
@@ -209,7 +209,7 @@
         "IP65 rating"
       ],
       "url": "content/blog/ip65-moving-heads-vs-indoor-heads-weight-and-price-comparison-uicw.html",
-      "image": "assets/images/products/rg-ml760wc-kch99.jpg"
+      "image": "assets/images/products/hd/rg-ml760wc-kch99.jpg"
     },
     {
       "title": "Calculating Beam Diameter at a 12m Throw: A Step-by-Step Guide",
@@ -224,7 +224,7 @@
         "zoom range"
       ],
       "url": "content/blog/calculating-beam-diameter-at-a-12m-throw-a-step-by-step-guide-pheu.html",
-      "image": "assets/images/products/rg-w25tb10-ke120a.jpg"
+      "image": "assets/images/products/hd/rg-w25tb10-ke120a.jpg"
     },
     {
       "title": "Simple LED Controllers vs DMX Consoles for One-Room Installs",
@@ -239,7 +239,7 @@
         "Lighting Installation"
       ],
       "url": "content/blog/simple-led-controllers-vs-dmx-consoles-for-one-room-installs-ino8.html",
-      "image": "assets/images/products/ep-lfba020l-dhwf.jpg"
+      "image": "assets/images/products/hd/ep-lfba020l-dhwf.jpg"
     },
     {
       "title": "Diagnosing Random Fixture Flicker: A Step-by-Step Guide to DMX Termination and Cable Topology",
@@ -254,7 +254,7 @@
         "fixture flicker"
       ],
       "url": "content/blog/diagnosing-random-fixture-flicker-a-step-by-step-guide-to-dmx-terminat-c943.html",
-      "image": "assets/images/products/ep-lfba067l-dhwf.jpg"
+      "image": "assets/images/products/hd/ep-lfba067l-dhwf.jpg"
     },
     {
       "title": "Lighting Desk Backup: A Step-by-Step Guide",
@@ -359,7 +359,7 @@
         "grid layout"
       ],
       "url": "content/blog/laying-out-a-12-by-4-grid-by-hand-for-pixel-mapping-coordinate-systems-vgtx.html",
-      "image": "assets/images/products/rg-tb120s28d-f60.jpg"
+      "image": "assets/images/products/hd/rg-tb120s28d-f60.jpg"
     },
     {
       "title": "RGB versus RGBW Pixel Tubes: Colour Depth and White Point Trade-offs",
@@ -374,7 +374,7 @@
         "white point"
       ],
       "url": "content/blog/rgb-versus-rgbw-pixel-tubes-colour-depth-and-white-point-trade-offs-9z6z.html",
-      "image": "assets/images/products/rg-tb200s24t-336.jpg"
+      "image": "assets/images/products/hd/rg-tb200s24t-336.jpg"
     },
     {
       "title": "LED Matrix Panels vs Pixel Tubes: Coverage per Square Meter",
@@ -405,7 +405,7 @@
         "high-speed camera"
       ],
       "url": "content/blog/pixel-fixture-pwm-and-refresh-rates-for-high-speed-camera-shooting-2a36.html",
-      "image": "assets/images/products/rgws100a-36p3w.jpg"
+      "image": "assets/images/products/hd/rgws100a-36p3w.jpg"
     },
     {
       "title": "Configuring Art-Net Universes for Pixel Tubes: A Step-by-Step Guide",
@@ -420,7 +420,7 @@
         "lighting configuration"
       ],
       "url": "content/blog/configuring-art-net-universes-for-pixel-tubes-a-step-by-step-guide-pmpi.html",
-      "image": "assets/images/products/rg-tb100s20d-f60.jpg"
+      "image": "assets/images/products/hd/rg-tb100s20d-f60.jpg"
     },
     {
       "title": "A Practical Guide to Pixel-Controlled LED Strips on Set",
@@ -451,7 +451,7 @@
         "pixel fixtures"
       ],
       "url": "content/blog/building-a-low-resolution-video-wall-for-a-club-with-retro-hexagonal-p-477y.html",
-      "image": "assets/images/products/rgel004fl-3e60.jpg"
+      "image": "assets/images/products/hd/rgel004fl-3e60.jpg"
     },
     {
       "title": "Pixel Bar Power Budgeting: A Step-by-Step Guide",
@@ -466,7 +466,7 @@
         "daisy-chain limits"
       ],
       "url": "content/blog/pixel-bar-power-budgeting-a-step-by-step-guide-ulpw.html",
-      "image": "assets/images/products/rg-tb100s20d-f60.jpg"
+      "image": "assets/images/products/hd/rg-tb100s20d-f60.jpg"
     },
     {
       "title": "Calculating Pixel Tube Spacing and Pitch for a 6m Backdrop",
@@ -481,7 +481,7 @@
         "backdrop design"
       ],
       "url": "content/blog/calculating-pixel-tube-spacing-and-pitch-for-a-6m-backdrop-ar3u.html",
-      "image": "assets/images/products/rg-w39ib1-kf48a.jpg"
+      "image": "assets/images/products/hd/rg-w39ib1-kf48a.jpg"
     },
     {
       "title": "Truss Transport Planning for a 20m Span: A Step-by-Step Guide",
@@ -586,7 +586,7 @@
         "zoom lens"
       ],
       "url": "content/blog/profile-spot-zoom-lens-ranges-15-to-30-degrees-versus-25-to-50-degrees-mbrl.html",
-      "image": "assets/images/products/rg-ps300a17t50-w.jpg"
+      "image": "assets/images/products/hd/rg-ps300a17t50-w.jpg"
     },
     {
       "title": "A Buyer's Guide to Outdoor LED Blinder Fixtures for Stadium Audience Lighting",
@@ -601,7 +601,7 @@
         "audience lighting"
       ],
       "url": "content/blog/a-buyers-guide-to-outdoor-led-blinder-fixtures-for-stadium-audience-li-2mkp.html",
-      "image": "assets/images/products/rg-th4b400-w4.jpg"
+      "image": "assets/images/products/hd/rg-th4b400-w4.jpg"
     },
     {
       "title": "Lighting a Concert Climax with 1000 W RGB Strobe and Four-Lens Blinder Cues",
@@ -616,7 +616,7 @@
         "RGB Strobe"
       ],
       "url": "content/blog/lighting-a-concert-climax-with-1000-w-rgb-strobe-and-four-lens-blinder-zu9o.html",
-      "image": "assets/images/products/rg-st1000b-s30f1000a.jpg"
+      "image": "assets/images/products/hd/rg-st1000b-s30f1000a.jpg"
     },
     {
       "title": "Spark Flame Machine Positioning and Safe Distances on a Stage",
@@ -631,7 +631,7 @@
         "safe distances"
       ],
       "url": "content/blog/spark-flame-machine-positioning-and-safe-distances-on-a-stage-th0z.html",
-      "image": "assets/images/products/rg-fr350h3-d3.jpg"
+      "image": "assets/images/products/hd/rg-fr350h3-d3.jpg"
     },
     {
       "title": "Snow Machine and Bubble Machine Combinations for a Winter Themed Party",
@@ -691,7 +691,7 @@
         "Halogen Replacement"
       ],
       "url": "content/blog/replacing-halogen-par-cans-with-rgbw-led-pars-in-a-club-0psc.html",
-      "image": "assets/images/products/rg-p47ob10-kf18.jpg"
+      "image": "assets/images/products/hd/rg-p47ob10-kf18.jpg"
     },
     {
       "title": "A Step-by-Step Guide to DMX Patching Moving Heads and Pixel Bars on One Console",
@@ -706,7 +706,7 @@
         "pixel bars"
       ],
       "url": "content/blog/a-step-by-step-guide-to-dmx-patching-moving-heads-and-pixel-bars-on-on-rw2z.html",
-      "image": "assets/images/products/6w-moving-head-full-color.jpg"
+      "image": "assets/images/products/hd/6w-moving-head-full-color.jpg"
     },
     {
       "title": "Choosing Silent LED Profile Spots for Lecture Theatres: A Buyer's Guide",
@@ -721,7 +721,7 @@
         "silent fixtures"
       ],
       "url": "content/blog/choosing-silent-led-profile-spots-for-lecture-theatres-a-buyers-guide-2ihs.html",
-      "image": "assets/images/products/rg-ps200a20t50-w.jpg"
+      "image": "assets/images/products/hd/rg-ps200a20t50-w.jpg"
     },
     {
       "title": "DMX Addressing for Mixed Rigs: A Step-by-Step Guide",
@@ -736,7 +736,7 @@
         "LED par cans"
       ],
       "url": "content/blog/dmx-addressing-for-mixed-rigs-a-step-by-step-guide-gr8h.html",
-      "image": "assets/images/products/6w-moving-head-full-color.jpg"
+      "image": "assets/images/products/hd/6w-moving-head-full-color.jpg"
     },
     {
       "title": "A Practical Guide to Glass and Metal Gobo Holders for LED Logo Projectors",
@@ -751,7 +751,7 @@
         "heat limits"
       ],
       "url": "content/blog/a-practical-guide-to-glass-and-metal-gobo-holders-for-led-logo-project-0n50.html",
-      "image": "assets/images/products/rg-gb200l6c0-zk.jpg"
+      "image": "assets/images/products/hd/rg-gb200l6c0-zk.jpg"
     },
     {
       "title": "Outdoor LED Par Wall Washer Spacing for an Even Marquee Wall",
@@ -781,7 +781,7 @@
         "colour macros"
       ],
       "url": "content/blog/matching-a-gel-palette-on-a-rental-rig-with-rgbw-moving-head-colour-ma-w4nx.html",
-      "image": "assets/images/products/rg-el00db-8e2a.jpg"
+      "image": "assets/images/products/hd/rg-el00db-8e2a.jpg"
     },
     {
       "title": "A Step-by-Step Guide to Six-Side Spigot Connectors for Hexagonal and Octagon Truss Structures",
@@ -841,7 +841,7 @@
         "touring"
       ],
       "url": "content/blog/calculating-flight-case-counts-and-trailer-space-for-a-40-fixture-movi-fmp0.html",
-      "image": "assets/images/products/rg-ml400br-kcre10ah49.jpg"
+      "image": "assets/images/products/hd/rg-ml400br-kcre10ah49.jpg"
     },
     {
       "title": "Voltage and Plug Standards for Touring LED Fixtures",
@@ -916,7 +916,7 @@
         "lighting equipment"
       ],
       "url": "content/blog/a-buyers-guide-to-spare-parts-for-moving-heads-59kg.html",
-      "image": "assets/images/products/rg-ml500rs-knnw1h20.jpg"
+      "image": "assets/images/products/hd/rg-ml500rs-knnw1h20.jpg"
     },
     {
       "title": "A Buyer's Guide to Sample Approval for Bulk Moving Head Orders",
@@ -931,7 +931,7 @@
         "bulk orders"
       ],
       "url": "content/blog/a-buyers-guide-to-sample-approval-for-bulk-moving-head-orders-lyy4.html",
-      "image": "assets/images/products/6w-moving-head-full-color.jpg"
+      "image": "assets/images/products/hd/6w-moving-head-full-color.jpg"
     },
     {
       "title": "A Buyer's Guide to Choosing the Right Lighting Package for a New Rental Company",
@@ -946,7 +946,7 @@
         "fixtures"
       ],
       "url": "content/blog/a-buyers-guide-to-choosing-the-right-lighting-package-for-a-new-rental-rf7h.html",
-      "image": "assets/images/products/rg-m300bh-kyh16.jpg"
+      "image": "assets/images/products/hd/rg-m300bh-kyh16.jpg"
     },
     {
       "title": "Lighting for Livestream Worship: Camera-Safe Dimming and Fan Noise",
@@ -976,7 +976,7 @@
         "LED mixing"
       ],
       "url": "content/blog/stage-lighting-for-product-launches-matching-brand-colors-with-led-mix-auwb.html",
-      "image": "assets/images/products/rg-st112a-s20f336a.jpg"
+      "image": "assets/images/products/hd/rg-st112a-s20f336a.jpg"
     },
     {
       "title": "Retrofitting a Tungsten Rig to LED: A Step-by-Step Guide",
@@ -1051,7 +1051,7 @@
         "salt air resistance"
       ],
       "url": "content/blog/lighting-a-cruise-ship-lounge-a-guide-to-salt-air-vibration-and-ip-rat-ciao.html",
-      "image": "assets/images/products/rg-m300bh-kyh16m.jpg"
+      "image": "assets/images/products/hd/rg-m300bh-kyh16m.jpg"
     },
     {
       "title": "Lighting a Fashion Runway: A Guide to Front Light, Side Light, and Camera Positions",
@@ -1143,7 +1143,7 @@
         "load capacity"
       ],
       "url": "content/blog/ground-support-and-stage-platforms-a-buyers-guide-mjbw.html",
-      "image": "assets/images/products/rg-ddf40s45-v32.jpg",
+      "image": "assets/images/products/hd/rg-ddf40s45-v32.jpg",
       "noindex": true,
       "canonicalTo": "ground-support-and-stage-platforms-a-buyers-guide-95ce"
     },
@@ -1194,7 +1194,7 @@
         "LED fixtures"
       ],
       "url": "content/blog/planning-power-and-phase-balance-for-a-stage-full-of-led-fixtures-g9jn.html",
-      "image": "assets/images/products/6w-moving-head-full-color.jpg",
+      "image": "assets/images/products/hd/6w-moving-head-full-color.jpg",
       "noindex": true,
       "canonicalTo": "planning-power-and-phase-balance-for-a-stage-full-of-led-fixtures-2fty"
     },
@@ -1329,7 +1329,7 @@
         "lighting fixtures"
       ],
       "url": "content/blog/renting-vs-buying-moving-heads-the-crossover-point-for-a-working-renta-3qly.html",
-      "image": "assets/images/products/6w-moving-head-full-color.jpg",
+      "image": "assets/images/products/hd/6w-moving-head-full-color.jpg",
       "noindex": true,
       "canonicalTo": "renting-vs-buying-moving-heads-the-crossover-point-for-a-working-renta-m63m"
     },
@@ -1363,7 +1363,7 @@
         "storage"
       ],
       "url": "content/blog/moving-head-service-intervals-a-practical-guide-au04.html",
-      "image": "assets/images/products/6w-moving-head-full-color.jpg",
+      "image": "assets/images/products/hd/6w-moving-head-full-color.jpg",
       "noindex": true,
       "canonicalTo": "moving-head-service-intervals-a-practical-guide-23b4"
     },
@@ -1380,7 +1380,7 @@
         "macros"
       ],
       "url": "content/blog/creating-intentional-movement-macros-on-moving-heads-1aws.html",
-      "image": "assets/images/products/6w-moving-head-full-color.jpg",
+      "image": "assets/images/products/hd/6w-moving-head-full-color.jpg",
       "noindex": true,
       "canonicalTo": "creating-intentional-movement-macros-on-moving-heads-yzsn"
     },
@@ -1397,7 +1397,7 @@
         "lighting"
       ],
       "url": "content/blog/beam-angle-vs-output-understanding-the-relationship-6dfz.html",
-      "image": "assets/images/products/rg-m230b-koh20.jpg"
+      "image": "assets/images/products/hd/rg-m230b-koh20.jpg"
     },
     {
       "title": "Profile Spot vs Fresnel: Choosing the Right Lens for a Small Theatre",
@@ -1412,7 +1412,7 @@
         "stage lighting"
       ],
       "url": "content/blog/profile-spot-vs-fresnel-choosing-the-right-lens-for-a-small-theatre-qhlu.html",
-      "image": "assets/images/products/rg-ps200a20t50-w.jpg",
+      "image": "assets/images/products/hd/rg-ps200a20t50-w.jpg",
       "noindex": true,
       "canonicalTo": "profile-spot-vs-fresnel-choosing-the-right-lens-for-a-small-theatre-gqpv"
     },
@@ -1429,7 +1429,7 @@
         "brand logos"
       ],
       "url": "content/blog/choosing-the-right-gobo-projector-for-retail-and-brand-logos-pz40.html",
-      "image": "assets/images/products/rg-pj600bl1s0n1-wk.jpg",
+      "image": "assets/images/products/hd/rg-pj600bl1s0n1-wk.jpg",
       "noindex": true,
       "canonicalTo": "choosing-the-right-gobo-projector-for-retail-and-brand-logos-4jk6"
     },
@@ -1463,7 +1463,7 @@
         "corporate events"
       ],
       "url": "content/blog/choosing-the-right-battery-uplights-for-weddings-and-corporate-events-udu7.html",
-      "image": "assets/images/products/rg-w18ib8-ke8am.jpg",
+      "image": "assets/images/products/hd/rg-w18ib8-ke8am-2.jpg",
       "noindex": true,
       "canonicalTo": "choosing-the-right-battery-uplights-for-weddings-and-corporate-events-sxpg"
     },
@@ -1563,7 +1563,7 @@
         "lighting"
       ],
       "url": "content/blog/colour-mixing-in-moving-heads-cmy-vs-rgb-and-the-importance-of-clean-w-3e6j.html",
-      "image": "assets/images/products/rg-ml500rs-knnw1h20.jpg"
+      "image": "assets/images/products/hd/rg-ml500rs-knnw1h20.jpg"
     },
     {
       "title": "Laser Safety for Live Events: A Comprehensive Guide",
@@ -1613,7 +1613,7 @@
         "community theatre"
       ],
       "url": "content/blog/lighting-a-school-or-community-theatre-on-a-fixed-budget-0uip.html",
-      "image": "assets/images/products/rg-m300bh-kyh16m.jpg",
+      "image": "assets/images/products/hd/rg-m300bh-kyh16m.jpg",
       "noindex": true,
       "canonicalTo": "lighting-a-school-or-community-theatre-on-a-fixed-budget-irru"
     },
@@ -1630,7 +1630,7 @@
         "stage lighting"
       ],
       "url": "content/blog/lighting-a-corporate-conference-a-guide-to-front-light-screen-wash-and-jn00.html",
-      "image": "assets/images/products/rg-m300bh-kyh16m.jpg",
+      "image": "assets/images/products/hd/rg-m300bh-kyh16m.jpg",
       "noindex": true,
       "canonicalTo": "lighting-a-corporate-conference-a-guide-to-front-light-screen-wash-and-tzp6"
     },
@@ -1647,7 +1647,7 @@
         "colour temperature"
       ],
       "url": "content/blog/lighting-a-live-streamed-set-colour-temperature-flicker-and-camera-saf-rhez.html",
-      "image": "assets/images/products/rg-st112a-s20f336a.jpg",
+      "image": "assets/images/products/hd/rg-st112a-s20f336a.jpg",
       "noindex": true,
       "canonicalTo": "lighting-a-live-streamed-set-colour-temperature-flicker-and-camera-saf-l9vn"
     },
@@ -1878,7 +1878,7 @@
         "output"
       ],
       "url": "content/blog/understanding-beam-angle-vs-output-in-stage-lighting-5rcc.html",
-      "image": "assets/images/products/rg-m230bn-kmh16.jpg",
+      "image": "assets/images/products/hd/rg-m230bn-kmh16.jpg",
       "noindex": true,
       "canonicalTo": "understanding-beam-angle-vs-output-in-stage-lighting-h47s"
     },
@@ -1895,7 +1895,7 @@
         "lens selection"
       ],
       "url": "content/blog/profile-spot-vs-fresnel-choosing-the-right-lens-for-a-small-theatre-hxrl.html",
-      "image": "assets/images/products/rg-ps200a20t50-k.jpg",
+      "image": "assets/images/products/hd/rg-ps200a20t50-k.jpg",
       "noindex": true,
       "canonicalTo": "profile-spot-vs-fresnel-choosing-the-right-lens-for-a-small-theatre-gqpv"
     },
@@ -1912,7 +1912,7 @@
         "brand logos"
       ],
       "url": "content/blog/choosing-the-right-gobo-projector-for-retail-and-brand-logos-w8tv.html",
-      "image": "assets/images/products/rg-gb750l4c0-bk.jpg",
+      "image": "assets/images/products/hd/rg-gb750l4c0-bk.jpg",
       "noindex": true,
       "canonicalTo": "choosing-the-right-gobo-projector-for-retail-and-brand-logos-4jk6"
     },
@@ -1929,7 +1929,7 @@
         "color mixing"
       ],
       "url": "content/blog/rgbw-vs-rgba-vs-rgbal-understanding-the-impact-of-extra-emitters-4brf.html",
-      "image": "assets/images/products/300az-rgbal.jpg",
+      "image": "assets/images/products/hd/300az-rgbal.jpg",
       "noindex": true,
       "canonicalTo": "rgbw-vs-rgba-vs-rgbal-what-the-extra-emitter-actually-buys-you-h1ck"
     },
@@ -1946,7 +1946,7 @@
         "ballroom lighting"
       ],
       "url": "content/blog/led-wall-washers-for-facades-and-ballrooms-a-practical-guide-pmpq.html",
-      "image": "assets/images/products/rg-w38tb30-ke14.jpg",
+      "image": "assets/images/products/hd/rg-w38tb30-ke14.jpg",
       "noindex": true,
       "canonicalTo": "led-wall-washers-for-facades-and-ballrooms-a-practical-guide-ajya"
     },
@@ -1963,7 +1963,7 @@
         "corporate events"
       ],
       "url": "content/blog/choosing-the-right-battery-uplights-for-weddings-and-corporate-events-h9h8.html",
-      "image": "assets/images/products/rg-w18ib8-ke8am.jpg",
+      "image": "assets/images/products/hd/rg-w18ib8-ke8am-2.jpg",
       "noindex": true,
       "canonicalTo": "choosing-the-right-battery-uplights-for-weddings-and-corporate-events-sxpg"
     },
@@ -1997,7 +1997,7 @@
         "audience blinders"
       ],
       "url": "content/blog/choosing-the-right-led-strobes-and-audience-blinders-for-live-music-e0pi.html",
-      "image": "assets/images/products/rg-th2b250-w2.jpg",
+      "image": "assets/images/products/hd/rg-th2b250-w2.jpg",
       "noindex": true,
       "canonicalTo": "choosing-the-right-led-strobes-and-audience-blinders-for-live-music-7w5q"
     },
@@ -2081,7 +2081,7 @@
         "Class 4"
       ],
       "url": "content/blog/laser-safety-for-live-events-a-comprehensive-guide-a879.html",
-      "image": "assets/images/products/6-heads-full-color-swinging-laser.jpg",
+      "image": "assets/images/products/hd/6-heads-full-color-swinging-laser.jpg",
       "noindex": true,
       "canonicalTo": "laser-safety-for-live-events-a-comprehensive-guide-dgan"
     },
@@ -2098,7 +2098,7 @@
         "Venue Requirements"
       ],
       "url": "content/blog/laser-safety-for-live-events-a-comprehensive-guide-nt11.html",
-      "image": "assets/images/products/6-heads-full-color-swinging-laser.jpg",
+      "image": "assets/images/products/hd/6-heads-full-color-swinging-laser.jpg",
       "noindex": true,
       "canonicalTo": "laser-safety-for-live-events-a-comprehensive-guide-dgan"
     },
@@ -2130,7 +2130,7 @@
         "stage lighting"
       ],
       "url": "content/blog/lighting-a-school-or-community-theatre-on-a-fixed-budget-e805.html",
-      "image": "assets/images/products/rg-m300bh-kyh16m.jpg",
+      "image": "assets/images/products/hd/rg-m300bh-kyh16m.jpg",
       "noindex": true,
       "canonicalTo": "lighting-a-school-or-community-theatre-on-a-fixed-budget-irru"
     },
@@ -2376,7 +2376,7 @@
         "macros"
       ],
       "url": "content/blog/creating-intentional-movement-macros-on-moving-heads-yzsn.html",
-      "image": "assets/images/products/6w-moving-head-full-color.jpg"
+      "image": "assets/images/products/hd/6w-moving-head-full-color.jpg"
     },
     {
       "title": "Understanding Beam Angle vs Output in Stage Lighting",
@@ -2391,7 +2391,7 @@
         "output"
       ],
       "url": "content/blog/understanding-beam-angle-vs-output-in-stage-lighting-h47s.html",
-      "image": "assets/images/products/rg-m230bn-kmh16.jpg"
+      "image": "assets/images/products/hd/rg-m230bn-kmh16.jpg"
     },
     {
       "title": "Profile Spot vs Fresnel: Choosing the Right Lens for a Small Theatre",
@@ -2406,7 +2406,7 @@
         "fresnel"
       ],
       "url": "content/blog/profile-spot-vs-fresnel-choosing-the-right-lens-for-a-small-theatre-7p5d.html",
-      "image": "assets/images/products/rg-ps200a20t50-k.jpg",
+      "image": "assets/images/products/hd/rg-ps200a20t50-k.jpg",
       "noindex": true,
       "canonicalTo": "profile-spot-vs-fresnel-choosing-the-right-lens-for-a-small-theatre-gqpv"
     },
@@ -2423,7 +2423,7 @@
         "brand logos"
       ],
       "url": "content/blog/choosing-the-right-gobo-projector-for-retail-and-brand-logos-4jk6.html",
-      "image": "assets/images/products/rg-pj60le4r1y1-bk.jpg"
+      "image": "assets/images/products/hd/rg-pj60le4r1y1-bk.jpg"
     },
     {
       "title": "RGBW vs RGBA vs RGBAL: Which Emitter Mix Is Worth the Extra Cost?",
@@ -2438,7 +2438,7 @@
         "color changing"
       ],
       "url": "content/blog/rgbw-vs-rgba-vs-rgbal-what-the-extra-emitter-actually-buys-you-h1ck.html",
-      "image": "assets/images/products/300az-rgbal.jpg"
+      "image": "assets/images/products/hd/300az-rgbal.jpg"
     },
     {
       "title": "LED Wall Washers for Facades and Ballrooms: A Practical Guide",
@@ -2468,7 +2468,7 @@
         "corporate events"
       ],
       "url": "content/blog/choosing-the-right-battery-uplights-for-weddings-and-corporate-events-sxpg.html",
-      "image": "assets/images/products/rg-w18ib8-ke8am.jpg"
+      "image": "assets/images/products/hd/rg-w18ib8-ke8am-2.jpg"
     },
     {
       "title": "Choosing the Right Atmospheric Machine for Your Venue",
@@ -2545,7 +2545,7 @@
         "stage lighting"
       ],
       "url": "content/blog/laser-vs-moving-head-beam-effects-where-each-one-earns-its-place-on-a-02s0.html",
-      "image": "assets/images/products/6w-moving-head-full-color.jpg"
+      "image": "assets/images/products/hd/6w-moving-head-full-color.jpg"
     },
     {
       "title": "Choosing the Right RGB Laser for a Nightclub",
@@ -2576,7 +2576,7 @@
         "Class 4"
       ],
       "url": "content/blog/laser-safety-for-live-events-a-comprehensive-guide-dgan.html",
-      "image": "assets/images/products/6w-moving-head-full-color.jpg"
+      "image": "assets/images/products/hd/6w-moving-head-full-color.jpg"
     },
     {
       "title": "Choosing the Right Atmospheric Machine for Your Venue",
@@ -2591,7 +2591,7 @@
         "spark effects"
       ],
       "url": "content/blog/choosing-the-right-atmospheric-machine-for-your-venue-ko84.html",
-      "image": "assets/images/products/rg-fo600v17dw.jpg"
+      "image": "assets/images/products/hd/rg-fo600v17dw.jpg"
     },
     {
       "title": "LED Strobes and Audience Blinders for Live Music: A Buyer's Guide",
@@ -2651,7 +2651,7 @@
         "lens selection"
       ],
       "url": "content/blog/profile-spot-vs-fresnel-choosing-the-right-lens-for-a-small-theatre-gqpv.html",
-      "image": "assets/images/products/rg-ps200a20t50-w.jpg"
+      "image": "assets/images/products/hd/rg-ps200a20t50-w.jpg"
     },
     {
       "title": "Sound-Activated vs DMX Control for Small Venues: A Guide",
@@ -2681,7 +2681,7 @@
         "stage lighting"
       ],
       "url": "content/blog/lighting-a-school-or-community-theatre-on-a-fixed-budget-irru.html",
-      "image": "assets/images/products/rg-m300bh-kyh16m.jpg"
+      "image": "assets/images/products/hd/rg-m300bh-kyh16m.jpg"
     },
     {
       "title": "Lighting a Corporate Conference: A Guide to Front Light, Screen Wash, and Presenter Isolation",
@@ -2745,7 +2745,7 @@
         "lux"
       ],
       "url": "content/blog/decoding-moving-head-spec-sheets-k3dw.html",
-      "image": "assets/images/products/rg-ml400rs-knnw1h21.jpg"
+      "image": "assets/images/products/hd/rg-ml400rs-knnw1h21.jpg"
     },
     {
       "title": "DMX Addressing Explained: A Practical Guide for Rental Houses",
@@ -2779,7 +2779,7 @@
         "guangzhou"
       ],
       "url": "content/blog/how-to-choose-a-stage-lighting-manufacturer-in-china.html",
-      "image": "assets/images/products/rg-ml760wc-kch99.jpg"
+      "image": "assets/images/products/hd/rg-ml760wc-kch99.jpg"
     },
     {
       "title": "How to Choose Moving Head Lights for Small Venues",
@@ -2796,7 +2796,7 @@
         "mobile DJ"
       ],
       "url": "content/blog/moving-head-lights-for-small-venues-buyers-guide.html",
-      "image": "assets/images/products/rg-ml150br-knnw1h13.jpg"
+      "image": "assets/images/products/hd/rg-ml150br-knnw1h13.jpg"
     },
     {
       "title": "Moving Head vs LED PAR vs Wall Washer: 2026 Buyer's Guide",
@@ -2813,7 +2813,7 @@
         "fixture comparison"
       ],
       "url": "content/blog/moving-head-vs-led-par-vs-wall-washer-guide.html",
-      "image": "assets/images/products/rg-w12ib10-ke6a.jpg"
+      "image": "assets/images/products/hd/rg-w12ib10-ke6a.jpg"
     },
     {
       "title": "DMX vs Art-Net vs sACN: which control protocol to specify for a touring rig",
@@ -2846,7 +2846,7 @@
         "Installation"
       ],
       "url": "content/blog/step-by-step-guide-to-rigging-and-aiming-moving-heads-safely-5p0x.html",
-      "image": "assets/images/products/rg-m300bh-kyh16.jpg"
+      "image": "assets/images/products/hd/rg-m300bh-kyh16.jpg"
     },
     {
       "title": "Choosing a Moving Head for a Small Club",
@@ -2862,7 +2862,7 @@
         "Buyer's Guide"
       ],
       "url": "content/blog/choosing-a-moving-head-for-a-small-club-2k65.html",
-      "image": "assets/images/products/rg-ml250br-kn1h18.jpg"
+      "image": "assets/images/products/hd/rg-ml250br-kn1h18.jpg"
     },
     {
       "title": "What to Verify Before Buying IP-Rated Moving Heads for Permanent Outdoor Installs",
@@ -2878,7 +2878,7 @@
         "quality control"
       ],
       "url": "content/blog/what-to-verify-before-buying-ip-rated-moving-heads-for-permanent-outdo-2sy7.html",
-      "image": "assets/images/products/rg-m420bn-kh24.jpg"
+      "image": "assets/images/products/hd/rg-m420bn-kh24.jpg"
     },
     {
       "title": "Pan/Tilt Speed vs Repeatability in Moving Heads: What Cameras See",
@@ -2894,7 +2894,7 @@
         "Camera"
       ],
       "url": "content/blog/pantilt-speed-and-accuracy-in-moving-heads-why-it-matters-for-broadcas-z5qa.html",
-      "image": "assets/images/products/rg-ml500rs-knnw1h20.jpg"
+      "image": "assets/images/products/hd/rg-ml500rs-knnw1h20.jpg"
     },
     {
       "title": "Zoom Range in Moving Heads: Tight Spots vs Wide Washes, and How to Use Both",
@@ -2926,7 +2926,7 @@
         "Lifespan"
       ],
       "url": "content/blog/moving-head-faq-lifespan-service-spare-parts-and-what-to-ask-your-supp-3oz3.html",
-      "image": "assets/images/products/rg-m230bn-kmh16.jpg"
+      "image": "assets/images/products/hd/rg-m230bn-kmh16.jpg"
     },
     {
       "title": "Preparing Moving Heads for Shipping: Flight Cases, Clamps, and the Pre-Tour Checklist",
@@ -2942,7 +2942,7 @@
         "Touring"
       ],
       "url": "content/blog/preparing-moving-heads-for-shipping-flight-cases-clamps-and-the-pre-to-kzdj.html",
-      "image": "assets/images/products/rg-m250s-knh20.jpg"
+      "image": "assets/images/products/hd/rg-m250s-knh20.jpg"
     },
     {
       "title": "Power, Cabling and Daisy-Chaining Moving Heads: Avoiding the Field-Day Disasters",
@@ -2974,7 +2974,7 @@
         "Noise"
       ],
       "url": "content/blog/choosing-the-right-moving-head-for-theatre-1r28.html",
-      "image": "assets/images/products/rg-ps200a20t50-k.jpg"
+      "image": "assets/images/products/hd/rg-ps200a20t50-k.jpg"
     },
     {
       "title": "RDM and Remote Fixture Management: Less Ladder Time, Fewer Surprises on Show Day",
@@ -3006,7 +3006,7 @@
         "Effects"
       ],
       "url": "content/blog/practical-uses-of-gobo-and-prism-effects-in-moving-heads-8wan.html",
-      "image": "assets/images/products/rg-gb750l4c0-bk.jpg"
+      "image": "assets/images/products/hd/rg-gb750l4c0-bk.jpg"
     },
     {
       "title": "Building a Rental-House Moving Head Inventory: Scaling from 10 to 60 Fixtures",
@@ -3022,7 +3022,7 @@
         "Fleet"
       ],
       "url": "content/blog/building-a-rental-house-moving-head-inventory-1mrl.html",
-      "image": "assets/images/products/rg-ml500bl-kcre12ah194.jpg"
+      "image": "assets/images/products/hd/rg-ml500bl-kcre12ah194.jpg"
     },
     {
       "title": "Building a Rental-House Moving Head Inventory: The First Ten Fixtures",
@@ -3038,7 +3038,7 @@
         "Rental stock"
       ],
       "url": "content/blog/building-a-rental-house-moving-head-inventory-5qva.html",
-      "image": "assets/images/products/rg-el00db-8e2a.jpg"
+      "image": "assets/images/products/hd/rg-el00db-8e2a.jpg"
     },
     {
       "title": "Choosing the Right IP65 Outdoor Fixture",
@@ -3054,7 +3054,7 @@
         "moving heads"
       ],
       "url": "content/blog/choosing-the-right-ip65-outdoor-fixture-tl62.html",
-      "image": "assets/images/products/rg-ml420wc-kch93.jpg"
+      "image": "assets/images/products/hd/rg-ml420wc-kch93.jpg"
     },
     {
       "title": "Choosing the Right Fixture Type for Your Venue",
@@ -3070,7 +3070,7 @@
         "LED PAR"
       ],
       "url": "content/blog/choosing-the-right-fixture-type-for-your-venue-08je.html",
-      "image": "assets/images/products/rg-ml150bp-knnw1h16.jpg"
+      "image": "assets/images/products/hd/rg-ml150bp-knnw1h16.jpg"
     },
     {
       "title": "DMX Channel Planning for a 200-Fixture Stage",
@@ -3103,7 +3103,7 @@
         "Buyer's Guide"
       ],
       "url": "content/blog/beam-vs-wash-vs-hybrid-moving-heads.html",
-      "image": "assets/images/products/rg-ml240wd-ktxe6ah3.jpg"
+      "image": "assets/images/products/hd/rg-ml240wd-ktxe6ah3.jpg"
     },
     {
       "title": "OEM Stage Lighting: A Buyer's Guide",
@@ -3136,7 +3136,7 @@
         "Buyer's Guide"
       ],
       "url": "content/blog/ip65-outdoor-stage-lights-buyer-guide.html",
-      "image": "assets/images/products/rg-p47tc10-we7a.jpg"
+      "image": "assets/images/products/hd/rg-p47tc10-we7a.jpg"
     },
     {
       "title": "How to Set Up DMX Lighting for a Small Venue (Step-by-Step)",

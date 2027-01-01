@@ -5,7 +5,7 @@ date: "2026-12-01T05:57:59.167Z"
 author: "RiGeBa Lighting Team"
 category: "Application"
 excerpt: "Simple LED controllers and DMX consoles are two different approaches to controlling lighting in a one-room install."
-image: "assets/images/products/ep-lfba020l-dhwf.jpg"
+image: "assets/images/products/hd/ep-lfba020l-dhwf.jpg"
 imageAlt: "DMX 3KG Controller led lifting football light"
 tags:
   - LED Controllers

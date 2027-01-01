@@ -5,7 +5,7 @@ date: "2026-11-12T21:54:05.042Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "New 295W 10R beam moving head light has a life of 2200 hours"
-image: "assets/images/products/6w-moving-head-full-color.jpg"
+image: "assets/images/products/hd/6w-moving-head-full-color.jpg"
 imageAlt: "New 295W 10R beam moving head light"
 tags:
   - moving heads

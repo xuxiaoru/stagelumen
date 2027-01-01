@@ -5,7 +5,7 @@ date: "2026-10-16T18:53:54.442Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "School and community theatres often face the challenge of providing high-quality lighting on a limited budget."
-image: "assets/images/products/rg-m300bh-kyh16m.jpg"
+image: "assets/images/products/hd/rg-m300bh-kyh16m.jpg"
 imageAlt: "Moving head light strip"
 tags:
   - theatre lighting

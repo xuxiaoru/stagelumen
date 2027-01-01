@@ -4,7 +4,7 @@ slug: "building-a-rental-house-moving-head-inventory-1mrl"
 date: "2026-09-14T19:54:22.039Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
-image: "assets/images/products/rg-ml500bl-kcre12ah194.jpg"
+image: "assets/images/products/hd/rg-ml500bl-kcre12ah194.jpg"
 imageAlt: "12 × 40W zoom LED moving head with an integrated LED strip"
 excerpt: "Past ten fixtures, a rental fleet stops being a shopping list and becomes a utilisation problem. How to tier it, spare it and buy it in quantity."
 tags:

@@ -5,7 +5,7 @@ date: "2026-11-18T22:39:35.275Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "When selecting RGBW LED pars, consider factors such as LED configuration, voltage, and price."
-image: "assets/images/products/rg-p47ob10-kf18.jpg"
+image: "assets/images/products/hd/rg-p47ob10-kf18.jpg"
 imageAlt: "RGBWA+UV 6 IN 1 LED Par Light"
 tags:
   - LED Pars

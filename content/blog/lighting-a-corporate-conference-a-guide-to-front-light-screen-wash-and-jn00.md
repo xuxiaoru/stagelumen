@@ -5,7 +5,7 @@ date: "2026-10-27T20:11:21.041Z"
 author: "RiGeBa Lighting Team"
 category: "Application"
 excerpt: "Use a 300W LED Panel light for front light, with a beam angle of 2º to 8 meters, and consider a separate screen wash fixture to reduce glare."
-image: "assets/images/products/rg-m300bh-kyh16m.jpg"
+image: "assets/images/products/hd/rg-m300bh-kyh16m.jpg"
 imageAlt: "300W LED Panel light"
 tags:
   - corporate conference

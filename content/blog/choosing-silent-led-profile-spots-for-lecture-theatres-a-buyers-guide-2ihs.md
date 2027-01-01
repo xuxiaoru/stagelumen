@@ -5,7 +5,7 @@ date: "2026-11-17T23:03:31.456Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "Silent LED profile spots are a crucial component of lecture theatre lighting, providing a quiet and efficient way to illuminate the stage."
-image: "assets/images/products/rg-ps200a20t50-w.jpg"
+image: "assets/images/products/hd/rg-ps200a20t50-w.jpg"
 imageAlt: "RG-PS200A20T50-W LED profile spot"
 tags:
   - LED profile spots

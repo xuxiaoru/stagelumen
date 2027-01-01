@@ -5,7 +5,7 @@ date: "2026-11-20T22:19:39.310Z"
 author: "RiGeBa Lighting Team"
 category: "Application"
 excerpt: "Profile spot zoom lens ranges are a critical factor in stage lighting, as they determine the precision and control of the light beam."
-image: "assets/images/products/rg-ps300a17t50-w.jpg"
+image: "assets/images/products/hd/rg-ps300a17t50-w.jpg"
 imageAlt: "RG-PS300A17T50-W profile spot light"
 tags:
   - stage lighting

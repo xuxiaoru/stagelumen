@@ -5,7 +5,7 @@ date: "2026-10-09T20:14:20.639Z"
 author: "RiGeBa Lighting Team"
 category: "Application"
 excerpt: "The typical throw distance for a gobo projector can range from 10M to 100M, depending on the model and its specifications."
-image: "assets/images/products/rg-pj60le4r1y1-bk.jpg"
+image: "assets/images/products/hd/rg-pj60le4r1y1-bk.jpg"
 imageAlt: "Gobo projector"
 tags:
   - gobo projectors

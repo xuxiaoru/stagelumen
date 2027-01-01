@@ -4,7 +4,7 @@ slug: "choosing-a-moving-head-for-a-small-club-2k65"
 date: "2026-09-24T19:22:28.219Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
-image: "assets/images/products/rg-ml250br-kn1h18.jpg"
+image: "assets/images/products/hd/rg-ml250br-kn1h18.jpg"
 imageAlt: "250W LED zoom moving head with 3-in-1 beam, spot and wash modes"
 excerpt: "A 3.5 m ceiling changes everything. What to buy for a small club, what to skip, and the four fixtures that cover a 40 m² room."
 tags:

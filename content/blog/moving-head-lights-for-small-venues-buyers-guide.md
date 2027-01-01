@@ -5,7 +5,7 @@ date: 2026-09-27
 author: RiGeBa Lighting Team
 category: Buyer's Guide
 excerpt: How to size beams and washes to a low ceiling, what to check before you buy, and three budget packages built from real factory pricing.
-image: assets/images/products/rg-ml150br-knnw1h13.jpg
+image: assets/images/products/hd/rg-ml150br-knnw1h13.jpg
 imageAlt: RG-ML150BR mini 150W beam moving head light
 tags:
 - moving head

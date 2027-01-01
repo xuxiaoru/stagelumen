@@ -5,7 +5,7 @@ date: "2026-11-26T23:56:21.720Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "The RGWS100A-36P3W has a 10KHz dimming refresh PWM strobe, making it suitable for high-speed camera shooting."
-image: "assets/images/products/rgws100a-36p3w.jpg"
+image: "assets/images/products/hd/rgws100a-36p3w.jpg"
 imageAlt: "RGWS100A-36P3W pixel fixture"
 tags:
   - pixel fixtures

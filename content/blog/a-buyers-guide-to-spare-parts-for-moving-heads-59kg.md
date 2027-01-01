@@ -5,7 +5,7 @@ date: "2026-11-12T21:55:15.271Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "50 moving heads require specific spare parts like fans and drivers"
-image: "assets/images/products/rg-ml500rs-knnw1h20.jpg"
+image: "assets/images/products/hd/rg-ml500rs-knnw1h20.jpg"
 imageAlt: "Moving head light"
 tags:
   - moving heads

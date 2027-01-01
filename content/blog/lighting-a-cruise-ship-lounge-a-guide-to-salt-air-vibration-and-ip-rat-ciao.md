@@ -5,7 +5,7 @@ date: "2026-11-09T23:51:48.366Z"
 author: "RiGeBa Lighting Team"
 category: "Application"
 excerpt: "RG-M300BH-KYH16M 300W 16CH Beam moving head light strip auxiliary lighting"
-image: "assets/images/products/rg-m300bh-kyh16m.jpg"
+image: "assets/images/products/hd/rg-m300bh-kyh16m.jpg"
 imageAlt: "RG-M300BH-KYH16M moving head light"
 tags:
   - cruise ship lighting

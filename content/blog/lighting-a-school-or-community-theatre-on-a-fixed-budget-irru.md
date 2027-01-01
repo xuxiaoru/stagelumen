@@ -5,7 +5,7 @@ date: "2026-10-04T18:43:55.476Z"
 author: "RiGeBa Lighting Team"
 category: "Application"
 excerpt: "School and community theatres often have limited budgets, which can make it difficult to create a high-quality lighting system."
-image: "assets/images/products/rg-m300bh-kyh16m.jpg"
+image: "assets/images/products/hd/rg-m300bh-kyh16m.jpg"
 imageAlt: "300W 16CH Beam moving head light"
 tags:
   - theatre lighting

@@ -5,7 +5,7 @@ date: "2026-11-25T23:43:57.053Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "Art-Net universes are a crucial aspect of configuring pixel tubes for large-scale lighting installations."
-image: "assets/images/products/rg-tb100s20d-f60.jpg"
+image: "assets/images/products/hd/rg-tb100s20d-f60.jpg"
 imageAlt: "RG-TB100S20D-f60 pixel tube"
 tags:
   - Art-Net

@@ -5,7 +5,7 @@ date: "2026-11-19T22:44:29.156Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "The RG-FR350H3-D3 has a height of 2-3.5 meters and should be positioned at a safe distance from flammable materials and the audience."
-image: "assets/images/products/rg-fr350h3-d3.jpg"
+image: "assets/images/products/hd/rg-fr350h3-d3.jpg"
 imageAlt: "Spark flame machine"
 tags:
   - stage lighting

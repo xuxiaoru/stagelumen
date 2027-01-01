@@ -5,7 +5,7 @@ date: "2026-10-08T20:46:35.017Z"
 author: "RiGeBa Lighting Team"
 category: "Application"
 excerpt: "The RG-W18IB8-Ke8AM, for example, has a beam angle of 30 degrees and is suitable for small to medium-sized events."
-image: "assets/images/products/rg-w18ib8-ke8am.jpg"
+image: "assets/images/products/hd/rg-w18ib8-ke8am-2.jpg"
 imageAlt: "Battery uplight"
 tags:
   - uplights

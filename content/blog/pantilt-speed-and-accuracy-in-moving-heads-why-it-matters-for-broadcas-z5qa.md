@@ -4,7 +4,7 @@ slug: "pantilt-speed-and-accuracy-in-moving-heads-why-it-matters-for-broadcas-z5
 date: "2026-09-22T19:01:29.199Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
-image: "assets/images/products/rg-ml500rs-knnw1h20.jpg"
+image: "assets/images/products/hd/rg-ml500rs-knnw1h20.jpg"
 imageAlt: "500W LED CMY 3-in-1 BSW moving head light"
 excerpt: "For broadcast, settle time, repeatability and PWM matter more than headline pan speed. Test these before you buy moving heads for camera work."
 tags:

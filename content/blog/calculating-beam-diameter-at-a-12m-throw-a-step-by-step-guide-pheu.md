@@ -5,7 +5,7 @@ date: "2026-12-01T05:59:07.826Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "To calculate the beam diameter at a 12m throw, use the formula: beam diameter = (throw distance x beam angle) / 2."
-image: "assets/images/products/rg-w25tb10-ke120a.jpg"
+image: "assets/images/products/hd/rg-w25tb10-ke120a.jpg"
 imageAlt: "RG-W25TB10-Ke120A LED par light"
 tags:
   - stage lighting

@@ -6,7 +6,7 @@ updated: "2026-09-29"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "Then ask for the EXW price at your order quantity, because two fixtures with identical wattage can differ in price by more than 2×."
-image: "assets/images/products/rg-ml400rs-knnw1h21.jpg"
+image: "assets/images/products/hd/rg-ml400rs-knnw1h21.jpg"
 imageAlt: "400W LED CMY 3-in-1 BSW moving head light"
 tags:
   - moving heads

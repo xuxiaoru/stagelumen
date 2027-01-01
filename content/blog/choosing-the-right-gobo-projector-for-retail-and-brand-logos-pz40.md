@@ -5,7 +5,7 @@ date: "2026-11-01T19:52:48.133Z"
 author: "RiGeBa Lighting Team"
 category: "Application"
 excerpt: "The RG-GB200L4C0-BK and RG-GB200L6C0-ZK are examples of outdoor gobo projectors. Gobo projectors can be controlled using various protocols, such as DMX."
-image: "assets/images/products/rg-pj600bl1s0n1-wk.jpg"
+image: "assets/images/products/hd/rg-pj600bl1s0n1-wk.jpg"
 imageAlt: "Gobo projector"
 tags:
   - gobo projectors

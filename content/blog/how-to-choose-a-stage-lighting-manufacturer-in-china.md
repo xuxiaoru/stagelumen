@@ -5,7 +5,7 @@ date: 2026-09-27
 author: RiGeBa Lighting Team
 category: Buyer's Guide
 excerpt: How to tell a factory from a trader, which pricing and MOQ signals matter, what OEM/ODM requires, and the QC gates before your shipment leaves.
-image: assets/images/products/rg-ml760wc-kch99.jpg
+image: assets/images/products/hd/rg-ml760wc-kch99.jpg
 imageAlt: RG-ML760WC outdoor IP65 zoom moving head wash light
 tags:
 - manufacturer

@@ -5,7 +5,7 @@ date: "2026-11-11T22:07:11.277Z"
 author: "RiGeBa Lighting Team"
 category: "Application"
 excerpt: "Stage lighting for product launches requires careful consideration of the brand's color scheme and the overall aesthetic of the event."
-image: "assets/images/products/rg-st112a-s20f336a.jpg"
+image: "assets/images/products/hd/rg-st112a-s20f336a.jpg"
 imageAlt: "RGB LED 1008 Colouring Strobe Light"
 tags:
   - stage lighting

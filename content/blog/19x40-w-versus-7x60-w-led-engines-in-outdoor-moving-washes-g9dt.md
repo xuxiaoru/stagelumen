@@ -5,7 +5,7 @@ date: "2026-12-02T13:11:48.335Z"
 author: "RiGeBa Lighting Team"
 category: "Application"
 excerpt: "RiGeBa Lighting offers 19x40 W and 7x60 W LED engines in outdoor moving washes"
-image: "assets/images/products/rg-ml760wc-kch99.jpg"
+image: "assets/images/products/hd/rg-ml760wc-kch99.jpg"
 imageAlt: "Outdoor moving head light"
 tags:
   - outdoor lighting

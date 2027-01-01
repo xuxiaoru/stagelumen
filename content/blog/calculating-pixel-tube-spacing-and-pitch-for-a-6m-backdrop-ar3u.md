@@ -5,7 +5,7 @@ date: "2026-11-24T02:29:08.544Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "A 6m backdrop requires careful consideration of pixel tube spacing and pitch"
-image: "assets/images/products/rg-w39ib1-kf48a.jpg"
+image: "assets/images/products/hd/rg-w39ib1-kf48a.jpg"
 imageAlt: "Pixel LED tube"
 tags:
   - pixel tubes

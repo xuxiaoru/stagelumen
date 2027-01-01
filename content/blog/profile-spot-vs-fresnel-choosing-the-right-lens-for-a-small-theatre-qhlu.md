@@ -5,7 +5,7 @@ date: "2026-11-02T23:11:39.202Z"
 author: "RiGeBa Lighting Team"
 category: "Application"
 excerpt: "A LED profile spot, such as the RG-PS20A19-W, has a fixed beam angle and is designed to create a tight, focused beam of light."
-image: "assets/images/products/rg-ps200a20t50-w.jpg"
+image: "assets/images/products/hd/rg-ps200a20t50-w.jpg"
 imageAlt: "RG-PS200A20T50-W LED Fresnel Zoom Spot light"
 tags:
   - theatre lighting

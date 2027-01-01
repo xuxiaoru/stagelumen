@@ -5,7 +5,7 @@ date: "2026-11-16T23:47:20.129Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "The RG-EL00DB-8e2A model has 230w 410w 210w 268w LED configuration"
-image: "assets/images/products/rg-el00db-8e2a.jpg"
+image: "assets/images/products/hd/rg-el00db-8e2a.jpg"
 imageAlt: "RGBW moving head light"
 tags:
   - stage lighting

@@ -4,7 +4,7 @@ slug: "beam-vs-wash-vs-hybrid-moving-heads"
 date: "2026-09-11T14:20:00.000Z"
 author: "RiGeBa Lighting Team"
 category: "Buyer's Guide"
-image: "assets/images/products/rg-ml240wd-ktxe6ah3.jpg"
+image: "assets/images/products/hd/rg-ml240wd-ktxe6ah3.jpg"
 imageAlt: "Zoom pixel beam wash bar moving head with six 40W RGBW LEDs"
 excerpt: "Beam, wash and hybrid moving heads do three different jobs. Here is what each one buys you, what it costs, and how many of each a working rig needs."
 tags:

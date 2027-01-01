@@ -5,7 +5,7 @@ date: "2026-11-16T23:49:25.470Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "The RG-GB200L6C0-ZK model has a maximum projection distance of 60M"
-image: "assets/images/products/rg-gb200l6c0-zk.jpg"
+image: "assets/images/products/hd/rg-gb200l6c0-zk.jpg"
 imageAlt: "RG-GB200L6C0-ZK LED logo projector"
 tags:
   - gobo holders

@@ -5,7 +5,7 @@ date: "2026-10-06T13:54:24.254Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "Haze, fog, and spark effects can add a lot of depth and atmosphere to a venue, but choosing the right machine can be overwhelming."
-image: "assets/images/products/rg-fo600v17dw.jpg"
+image: "assets/images/products/hd/rg-fo600v17dw.jpg"
 imageAlt: "hazer machine"
 tags:
   - haze

@@ -5,7 +5,7 @@ date: "2026-11-19T22:45:32.682Z"
 author: "RiGeBa Lighting Team"
 category: "Application"
 excerpt: "Concert lighting requires a combination of creativity and technical expertise to create an immersive experience for the audience."
-image: "assets/images/products/rg-st1000b-s30f1000a.jpg"
+image: "assets/images/products/hd/rg-st1000b-s30f1000a.jpg"
 imageAlt: "RG-ST1000B-S30f1000A LED RGB 3In1 1000W Colouring Strobe"
 tags:
   - Concert Lighting

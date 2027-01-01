@@ -5,7 +5,7 @@ date: "2026-11-29T22:15:15.481Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "The EP-LFBA067L-DhWf 3KG DMX winch/lifting football light has 18CH/67CH control modes"
-image: "assets/images/products/ep-lfba067l-dhwf.jpg"
+image: "assets/images/products/hd/ep-lfba067l-dhwf.jpg"
 imageAlt: "EP-LFBA067L-DhWf 3KG DMX winch/lifting football light"
 tags:
   - DMX

@@ -4,7 +4,7 @@ slug: "step-by-step-guide-to-rigging-and-aiming-moving-heads-safely-5p0x"
 date: "2026-09-25T19:23:27.132Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
-image: "assets/images/products/rg-m300bh-kyh16.jpg"
+image: "assets/images/products/hd/rg-m300bh-kyh16.jpg"
 imageAlt: "300W LED beam moving head light"
 excerpt: "The order that keeps a rig safe: structure, primary fixing, secondary, power, address, aim. Plus the hardware that does each job."
 tags:

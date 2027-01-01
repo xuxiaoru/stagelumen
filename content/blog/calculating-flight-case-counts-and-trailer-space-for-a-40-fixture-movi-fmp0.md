@@ -5,7 +5,7 @@ date: "2026-11-14T20:02:20.113Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "A 40-fixture moving head package requires careful planning for flight case counts and trailer space"
-image: "assets/images/products/rg-ml400br-kcre10ah49.jpg"
+image: "assets/images/products/hd/rg-ml400br-kcre10ah49.jpg"
 imageAlt: "Moving head light"
 tags:
   - lighting

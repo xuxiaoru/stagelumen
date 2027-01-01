@@ -5,7 +5,7 @@ date: "2026-11-07T19:32:19.770Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "Ground support and stage platforms are crucial components of any live event or performance."
-image: "assets/images/products/rg-ddf40s45-v32.jpg"
+image: "assets/images/products/hd/rg-ddf40s45-v32.jpg"
 imageAlt: "Led pole dance stage"
 tags:
   - stage platforms

@@ -5,7 +5,7 @@ date: "2026-10-20T19:28:58.040Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "LED Wall Washers for Facades and Ballrooms: A Practical: what to compare, which specifications matter, and the checks to run before you order."
-image: "assets/images/products/rg-w38tb30-ke14.jpg"
+image: "assets/images/products/hd/rg-w38tb30-ke14.jpg"
 imageAlt: "LED wall washer"
 tags:
   - LED wall washers

@@ -5,7 +5,7 @@ date: "2026-09-14T14:23:21.546Z"
 updated: "2026-09-29"
 author: "RiGeBa Lighting Team"
 category: "How-To"
-image: "assets/images/products/rg-el00db-8e2a.jpg"
+image: "assets/images/products/hd/rg-el00db-8e2a.jpg"
 imageAlt: "LED moving head wash light used as rental stock"
 excerpt: "Buy two fixture types in quantity rather than five types in pairs: a small beam and a zoom wash, eight to twelve units in total."
 tags:

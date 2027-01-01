@@ -4,7 +4,7 @@ slug: "moving-head-faq-lifespan-service-spare-parts-and-what-to-ask-your-supp-3o
 date: "2026-09-20T18:15:08.690Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
-image: "assets/images/products/rg-m230bn-kmh16.jpg"
+image: "assets/images/products/hd/rg-m230bn-kmh16.jpg"
 imageAlt: "230W LED beam moving head light"
 excerpt: "The LED is rarely what fails. What actually ends a moving head's life, which spares to stock, and the questions to put to a supplier."
 tags:

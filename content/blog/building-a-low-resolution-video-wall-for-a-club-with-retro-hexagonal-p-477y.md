@@ -5,7 +5,7 @@ date: "2026-11-25T00:01:06.757Z"
 author: "RiGeBa Lighting Team"
 category: "Application"
 excerpt: "Retro hexagonal pixel fixtures are a popular choice for building low-resolution video walls in clubs due to their unique appearance and versatility."
-image: "assets/images/products/rgel004fl-3e60.jpg"
+image: "assets/images/products/hd/rgel004fl-3e60.jpg"
 imageAlt: "Retro hexagonal pixel fixture"
 tags:
   - club lighting

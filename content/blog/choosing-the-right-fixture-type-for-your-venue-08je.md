@@ -5,7 +5,7 @@ date: "2026-09-12T13:59:03.947Z"
 updated: "2026-09-29"
 author: "RiGeBa Lighting Team"
 category: "How-To"
-image: "assets/images/products/rg-ml150bp-knnw1h16.jpg"
+image: "assets/images/products/hd/rg-ml150bp-knnw1h16.jpg"
 imageAlt: "150W LED beam moving head light for venue installation"
 excerpt: "Fixed PAR, LED bar, profile, moving head or wash: which fixture family does which job, and how to choose for a venue."
 tags:

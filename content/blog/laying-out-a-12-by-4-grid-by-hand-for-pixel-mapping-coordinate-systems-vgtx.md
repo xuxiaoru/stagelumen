@@ -5,7 +5,7 @@ date: "2026-11-27T23:38:09.353Z"
 author: "RiGeBa Lighting Team"
 category: "How-To"
 excerpt: "The RG-TB120S28D-f60, with its 96PCS 5050 RGB 3in 1 LED, is a popular choice for such applications."
-image: "assets/images/products/rg-tb120s28d-f60.jpg"
+image: "assets/images/products/hd/rg-tb120s28d-f60.jpg"
 imageAlt: "RG-TB120S28D-f60 pixel light tube"
 tags:
   - pixel mapping
