@@ -395,6 +395,7 @@ function main() {
                      : host.endsWith('facebook.com') ? 'facebook'
                      : host.endsWith('linkedin.com') ? 'linkedin'
                      : host.endsWith('instagram.com') ? 'instagram'
+                     : host.endsWith('tiktok.com') ? 'tiktok'
                      : u;
       if (seen.has(platform)) return false;
       seen.add(platform);

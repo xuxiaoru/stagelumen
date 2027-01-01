@@ -49,7 +49,10 @@ social:
   # sameAs -> https://www.rigebalighting.com. Filling this key adds
   # our side of the two-way entity link to Organization.sameAs.
   linkedin: "https://www.linkedin.com/company/rigeba-lighting"
-  tiktok: ""
+  # Official TikTok, verified 2027-01-01: display name "RiGeBa Stage Lighting
+  # Factory", bio links back to www.rigebalighting.com. Handle only, no query
+  # string, so the same URL stays canonical.
+  tiktok: "https://www.tiktok.com/@rigebavivian"
 
 
 # ---------------------------------------------------------------- homepage
