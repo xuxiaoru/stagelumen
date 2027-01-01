@@ -469,6 +469,19 @@
     const playBadge = document.getElementById('pmPlayBadge');
     const videoModal = document.getElementById('pmVideoModal');
     const videoPlayer = document.getElementById('pmVideoPlayer');
+    const openVideo = (ev) => {
+      const trigger = ev && ev.currentTarget && ev.currentTarget.dataset ? ev.currentTarget.dataset.video : '';
+      const src = trigger || (videoBtn && videoBtn.dataset.video);
+      if (!src || !videoModal || !videoPlayer) return;
+      if (videoPlayer.getAttribute('src') !== src) {
+        videoPlayer.setAttribute('src', src);
+        videoPlayer.load();
+      }
+      videoModal.classList.add('open');
+      videoModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      videoPlayer.play().catch(() => {});
+    };
     const videoList = (p.videos && p.videos.length) ? p.videos : (p.video ? [p.video] : []);
     if (videoList.length && videoBtn) {
       videoBtn.dataset.video = videoList[0];
@@ -486,19 +499,6 @@
         b.addEventListener('click', openVideo);
       });
     }
-    const openVideo = (ev) => {
-      const trigger = ev && ev.currentTarget && ev.currentTarget.dataset ? ev.currentTarget.dataset.video : '';
-      const src = trigger || (videoBtn && videoBtn.dataset.video);
-      if (!src || !videoModal || !videoPlayer) return;
-      if (videoPlayer.getAttribute('src') !== src) {
-        videoPlayer.setAttribute('src', src);
-        videoPlayer.load();
-      }
-      videoModal.classList.add('open');
-      videoModal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-      videoPlayer.play().catch(() => {});
-    };
     const closeVideo = () => {
       if (!videoModal || !videoPlayer) return;
       videoModal.classList.remove('open');
