@@ -4889,9 +4889,11 @@
       "phase": "Launch",
       "hero": false,
       "oem": true,
-      "image": "assets/images/products/rg-ml150bd-kee1h16.jpg",
+      "image": "assets/images/products/hd/rg-ml150bd-kee1h16.jpg",
       "images": [
-        "assets/images/products/rg-ml150bd-kee1h16.jpg"
+        "assets/images/products/hd/rg-ml150bd-kee1h16.jpg",
+        "assets/images/products/hd/rg-ml150bd-kee1h16-2.jpg",
+        "assets/images/products/hd/rg-ml150bd-kee1h16-3.jpg"
       ],
       "imageCredit": "RIGE Lighting",
       "priceSource": "factory-exw",
@@ -4900,7 +4902,8 @@
       "incoterm": "EXW",
       "moq": 1,
       "sourceRow": 16,
-      "sourceFile": "Led Moving Head Light摇头灯_RIGEBA.xlsx"
+      "sourceFile": "Led Moving Head Light摇头灯_RIGEBA.xlsx",
+      "video": "assets/videos/rg-ml150bd-kee1h16.mp4"
     },
     {
       "id": "rg-ml250br-kn1h18",
