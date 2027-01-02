@@ -135,6 +135,22 @@ export async function onRequest(context) {
     analyticsCount = await scalar(env, 'SELECT COUNT(*) AS c FROM analytics');
   }
 
+  // Temporary D1 diagnostics: /api/health?dbg=1 returns the raw D1 error.
+  let dbg = null;
+  if (hasDb(env) && new URL(request.url).searchParams.get('dbg') === '1') {
+    dbg = {};
+    try {
+      dbg.read = await env.DB.prepare('SELECT COUNT(*) AS c FROM sqlite_master').first();
+    } catch (e) {
+      dbg.read_err = String((e && e.message) || e).slice(0, 500);
+    }
+    try {
+      dbg.write = await env.DB.prepare('CREATE TABLE IF NOT EXISTS _diag_probe (x INTEGER)').run();
+    } catch (e) {
+      dbg.write_err = String((e && e.message) || e).slice(0, 500);
+    }
+  }
+
   // Opt-in smoke test: `?ai=1` spends a handful of tokens to prove the AI
   // binding actually answers, and surfaces the real error when it does not.
   // Off by default so plain health checks stay free.
@@ -232,5 +248,6 @@ export async function onRequest(context) {
     ai_smoke: smoke,
     gh_probe: gh,
     notify_test: notifyTest,
+    dbg,
   });
 }
