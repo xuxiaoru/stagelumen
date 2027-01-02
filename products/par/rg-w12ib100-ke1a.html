@@ -20,7 +20,7 @@
   <meta name="twitter:image" content="https://www.rigebalighting.com/assets/images/products/hd/rg-w12ib100-ke1a.jpg" />
   <script type="application/ld+json" data-jsonld="product-static">{"@context": "https://schema.org", "@type": "Product", "@id": "https://www.rigebalighting.com/products/par/rg-w12ib100-ke1a#product", "name": "RG-W12IB100-Ke1A Outdoor waterproof 100W purple uv light", "brand": {"@type": "Brand", "@id": "https://www.rigebalighting.com/#brand", "name": "RiGeBa Lighting"}, "manufacturer": {"@type": "Organization", "@id": "https://www.rigebalighting.com/#organization", "name": "RiGeBa Lighting"}, "isPartOf": {"@type": "CollectionPage", "@id": "https://www.rigebalighting.com/led-par-uplights#collection", "name": "LED PAR & Uplights", "url": "https://www.rigebalighting.com/led-par-uplights"}, "url": "https://www.rigebalighting.com/products/par/rg-w12ib100-ke1a", "description": "RG-W12IB100-Ke1A is part of the RIGE Wall Washer & City Color range built in our own Guangzhou plant. COB light source, UV light Lamp body size: 29 * 8.8 * 29cm led chip: 45 * 45MIN large chip Power: 100W Voltage: AC85V~26 Every unit is assembled on our own line, run for 48 hours before packing and shipped with an individual QC card and DMX chart, so rental houses and distributors can put it straight into stock. OEM / ODM branding and custom configurations are available on request.", "sku": "RG-W12IB100-Ke1A", "mpn": "RG-W12IB100-Ke1A", "category": "LED PAR & Uplights", "image": ["https://www.rigebalighting.com/assets/images/products/hd/rg-w12ib100-ke1a.jpg", "https://www.rigebalighting.com/assets/images/products/hd/rg-w12ib100-ke1a-2.jpg", "https://www.rigebalighting.com/assets/images/products/hd/rg-w12ib100-ke1a-3.jpg", "https://www.rigebalighting.com/assets/images/products/hd/rg-w12ib100-ke1a-4.jpg"], "offers": {"@type": "Offer", "url": "https://www.rigebalighting.com/products/par/rg-w12ib100-ke1a", "price": 68, "priceCurrency": "USD", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/InStock", "seller": {"@id": "https://www.rigebalighting.com/#organization", "name": "RiGeBa Lighting"}}, "additionalProperty": [{"@type": "PropertyValue", "name": "body size", "value": "29 * 8.8 * 29cm"}, {"@type": "PropertyValue", "name": "EXW Price", "value": "US$68 / unit"}, {"@type": "PropertyValue", "name": "EXW Price (RMB)", "value": "￥480"}, {"@type": "PropertyValue", "name": "Volume Price", "value": "US$59 (over 100 pcs)"}, {"@type": "PropertyValue", "name": "Price Terms", "value": "EXW Guangzhou · T/T · tax & delivery excluded · volume discount available"}], "subjectOf": {"@type": "VideoObject", "name": "RG-W12IB100-Ke1A Outdoor waterproof 100W purple uv light demonstration video", "contentUrl": "https://www.rigebalighting.com/assets/videos/rg-w12ib100-ke1a.mp4", "thumbnailUrl": "https://www.rigebalighting.com/assets/images/products/hd/rg-w12ib100-ke1a.jpg"}}</script>
   <script type="application/ld+json" data-jsonld="breadcrumb-static">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.rigebalighting.com/"}, {"@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.rigebalighting.com/products"}, {"@type": "ListItem", "position": 3, "name": "LED PAR & Uplights", "item": "https://www.rigebalighting.com/led-par-uplights"}, {"@type": "ListItem", "position": 4, "name": "RG-W12IB100-Ke1A Outdoor waterproof 100W purple uv light", "item": "https://www.rigebalighting.com/products/par/rg-w12ib100-ke1a"}]}</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20" />
+  <link rel="stylesheet" href="assets/css/style.css?v=21" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/brand/favicon-32.png" />
   <style>
@@ -359,7 +359,7 @@
 
 <script src="assets/js/cookie-consent.js"></script>
 <script src="assets/js/quote-cart.js?v=1"></script>
-<script src="assets/js/products.js?v=11"></script>
+<script src="assets/js/products.js?v=13"></script>
 <script src="assets/js/main.js?v=9"></script>
 <script src="assets/js/inquiry.js?v=14"></script>
 <script src="assets/js/assistant.js?v=19"></script>
@@ -483,16 +483,18 @@
       videoBtn.style.display = 'inline-flex';
       if (videoList.length > 1) videoBtn.textContent = '▶ Watch Product Video 1';
       if (playBadge) playBadge.style.display = 'inline-block';
-      videoList.slice(1).forEach((src, idx) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'btn btn-ghost pm-video-btn';
-        b.dataset.video = src;
-        b.style.cssText = 'display:inline-flex;width:100%;margin-top:10px;';
-        b.textContent = '▶ Watch Product Video ' + (idx + 2);
-        videoBtn.parentNode.insertBefore(b, videoBtn.nextSibling);
-        b.addEventListener('click', openVideo);
-      });
+      const vThumbs = document.getElementById('galleryThumbs');
+      if (vThumbs) {
+        videoBtn.style.display = 'none';
+        videoList.forEach((src, i) => {
+          const t = document.createElement('div');
+          t.className = 'gallery-thumb gallery-thumb-video';
+          t.title = 'Play product video ' + (i + 1);
+          t.innerHTML = '<img src="/assets/videos/posters/' + src.split('/').pop().replace(/\.mp4$/, '.jpg') + '" alt="Product video ' + (i + 1) + '" loading="lazy" /><span class="video-play-overlay">&#9654;</span>';
+          vThumbs.appendChild(t);
+          t.addEventListener('click', () => openVideo({ currentTarget: { dataset: { video: src } } }));
+        });
+      }
     }
     const closeVideo = () => {
       if (!videoModal || !videoPlayer) return;
