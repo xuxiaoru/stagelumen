@@ -15,11 +15,11 @@
   Cache-Control: public, max-age=0, must-revalidate
 
 # --- CSS / JS: never cache without revalidating (no more sitewide ?v= bumps) ---
-/*.css
+/assets/css/*
   ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
 
-/*.js
+/assets/js/*
   ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
 
