@@ -812,7 +812,7 @@ footer {
 
 /* ========== PAGES: Products / Detail / RFQ / About ========== */
 .page-hero {
-  padding: 80px 0 60px;
+  padding: 40px 0 30px;
   text-align: center;
   border-bottom: 1px solid var(--border);
   background:
@@ -820,10 +820,10 @@ footer {
     var(--bg-2);
 }
 .page-hero h1 {
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
   font-weight: 800;
   letter-spacing: -1px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 .breadcrumb {
   font-size: 0.85rem;
@@ -831,7 +831,7 @@ footer {
   display: flex;
   justify-content: center;
   gap: 8px;
-  margin-bottom: 24px;
+  margin-bottom: 10px;
 }
 .breadcrumb a:hover { color: var(--primary); }
 .breadcrumb span { color: var(--text-3); }
@@ -888,6 +888,8 @@ footer {
 }
 .gallery-main {
   aspect-ratio: 1/1;
+  max-width: min(100%, 440px);
+  margin: 0 auto;
   border-radius: var(--radius-lg);
   background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
   display: grid;
@@ -905,13 +907,16 @@ footer {
   pointer-events: none;
 }
 .gallery-thumbs {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  justify-content: center;
 }
 .gallery-thumb {
-  aspect-ratio: 1/1;
+  width: 72px;
+  height: 72px;
+  flex: 0 0 auto;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -943,6 +948,29 @@ footer {
   height: 100%;
   object-fit: cover;
   border-radius: 4px;
+}
+/* video entry inside the gallery thumbnail strip */
+.gallery-thumb.gallery-thumb-video { position: relative; background: #000; padding: 0; }
+.gallery-thumb.gallery-thumb-video img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+}
+.video-play-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: 4px;
+  transition: var(--transition);
+}
+.gallery-thumb.gallery-thumb-video:hover .video-play-overlay {
+  background: rgba(255, 107, 0, 0.5);
 }
 
 .detail-info h1 {
@@ -2573,6 +2601,21 @@ footer {
   color: var(--text); padding: 7px 12px; border-radius: 6px;
   font-family: inherit; font-size: 0.88rem; cursor: pointer;
 }
+.main-toolbar .search-box { display: flex; align-items: center; gap: 8px; flex: 1; max-width: 380px; }
+.main-toolbar .search-box input {
+  width: 100%;
+  background: var(--bg-2); border: 1px solid var(--border);
+  color: var(--text); padding: 8px 14px; border-radius: 100px;
+  font-family: inherit; font-size: 0.88rem; outline: none;
+  transition: border-color 0.2s ease;
+}
+.main-toolbar .search-box input:focus { border-color: var(--primary); }
+.main-toolbar .search-box input::placeholder { color: var(--text-3); }
+.main-toolbar .search-box .search-clear {
+  display: none; border: none; background: none; color: var(--text-3);
+  cursor: pointer; font-size: 1rem; padding: 0 2px; line-height: 1;
+}
+.main-toolbar .search-box.has-value .search-clear { display: inline; }
 .sub-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; min-height: 1px; }
 .sub-chips .chip {
   padding: 6px 14px; font-size: 0.82rem;

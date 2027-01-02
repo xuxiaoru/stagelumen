@@ -61,7 +61,7 @@ function renderProductCard(p, cats) {
 }
 
 // 渲染完整产品列表（用于 products.html）
-async function renderProductGrid(targetId = 'productGrid', filter = 'all', sort = 'featured', sub = 'all') {
+async function renderProductGrid(targetId = 'productGrid', filter = 'all', sort = 'featured', sub = 'all', opts = {}) {
   const grid = document.getElementById(targetId);
   if (!grid) return;
   const data = await loadProducts();
@@ -69,6 +69,16 @@ async function renderProductGrid(targetId = 'productGrid', filter = 'all', sort 
 
   if (filter && filter !== 'all') list = list.filter(p => p.category === filter);
   if (sub && sub !== 'all') list = list.filter(p => p.sub === sub);
+  if (opts.search) {
+    const q = String(opts.search).trim().toLowerCase();
+    if (q) {
+      list = list.filter(p => [p.name, p.model, p.id, p.shortDesc, p.tagline, (p.features || []).join(' ')]
+        .join(' ').toLowerCase().includes(q));
+    }
+  }
+  if (opts.size && opts.size !== 'all') {
+    list = list.filter(p => matchSize(p, opts.size));
+  }
 
   switch (sort) {
     case 'price-asc':  list.sort((a, b) => a.price - b.price); break;
@@ -132,6 +142,45 @@ async function getProduct(id) {
   return data.products.find(p => p.id === id);
 }
 
+// 估算灯具功率（W），作为“大小”档位依据：优先型号/名称里的 380W / 7x60W 等，
+// 其次 specs 里的 Power / Total power 字段。取不到时返回 null。
+function productWatts(p) {
+  if (p._watts !== undefined) return p._watts;
+  let best = 0;
+  const text = [p.name || '', p.model || '', p.tagline || ''].join(' ');
+  const reTotal = /(\d{1,3})\s*[x×*]\s*(\d{2,4})\s*w(?![a-z0-9])/gi;
+  const reSingle = /(\d{2,4})\s*w(?![a-z0-9])/gi;
+  let m2;
+  while ((m2 = reTotal.exec(text)) !== null) {
+    const total = parseInt(m2[1], 10) * parseInt(m2[2], 10);
+    if (total >= 5 && total <= 5000) best = Math.max(best, total);
+  }
+  while ((m2 = reSingle.exec(text)) !== null) {
+    const w = parseInt(m2[1], 10);
+    if (w >= 5 && w <= 5000) best = Math.max(best, w);
+  }
+  (p.specs || []).forEach(function (s) {
+    const label = (s.label || '').toLowerCase();
+    if (!/^(total )?(maximum |rated |max(imum)? )?power( consumption)?$/.test(label.trim())) return;
+    const mv = /(\d{2,5})\s*w(?![a-z0-9])/i.exec(s.value || '');
+    if (mv) {
+      const w = parseInt(mv[1], 10);
+      if (w >= 5 && w <= 5000) best = Math.max(best, w);
+    }
+  });
+  p._watts = best > 0 ? best : null;
+  return p._watts;
+}
+
+function matchSize(p, size) {
+  const w = productWatts(p);
+  if (w === null) return false;
+  if (size === 'small') return w <= 200;
+  if (size === 'medium') return w > 200 && w <= 450;
+  if (size === 'large') return w > 450;
+  return true;
+}
+
 // 全局暴露
 window.StageLumenProducts = {
   load: loadProducts,
@@ -141,5 +190,6 @@ window.StageLumenProducts = {
   get: getProduct,
   renderCard: renderProductCard,
   renderStars,
-  renderBadge
+  renderBadge,
+  watts: productWatts
 };
