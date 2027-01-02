@@ -18,7 +18,8 @@ import {
 } from '../_lib/util.js';
 import {
   hasDb, getPresence, setPresence, getChatSession, listChatSessions,
-  insertChatMessage, updateChatSession, liveMessages, listChatMessages, scalar,
+  insertChatMessage, updateChatSession, liveMessages, listChatMessages,
+  recallChatMessage, scalar,
 } from '../_lib/db.js';
 import { ensureSchema } from '../_lib/schema.js';
 
@@ -46,6 +47,10 @@ function sanitizeAgentAttachments(raw) {
       name: str(a.name, 120) || 'file',
       size: Math.min(Math.max(parseInt(a.size, 10) || 0, 0), MAX_BYTES),
       type: str(a.type, 80),
+      // Poster frame minted client-side by the console for video attachments,
+      // so the buyer's widget shows a thumbnail instead of a black box.
+      poster: a.poster && String(a.poster).indexOf('uploads/chat/') === 0 &&
+        String(a.poster).indexOf('..') === -1 ? str(a.poster, 300) : '',
     });
   }
   return out;
@@ -187,6 +192,17 @@ async function post_(context) {
     const written = await updateChatSession(env, sid, { status: 'closed' });
     if (!written) return fail('Update failed', 500);
     return ok({ session: await getChatSession(env, sid) });
+  }
+
+  if (action === 'recall') {
+    const sid = str(body.sessionId, 48);
+    const messageId = str(body.messageId, 48);
+    if (!sid || !messageId) return fail('sessionId and messageId are required', 422);
+    const session = await getChatSession(env, sid);
+    if (!session) return fail('Conversation not found', 404);
+    const written = await recallChatMessage(env, sid, messageId);
+    if (!written) return fail('Message not found, already recalled, or not recallable', 404);
+    return ok({ recalled: true, session: await getChatSession(env, sid) });
   }
 
   return fail('Unknown action: ' + (action || '(empty)'), 422);

@@ -406,6 +406,24 @@ export async function listChatMessages(env, sessionId, limit = 200) {
 }
 
 /**
+ * Agent unsend: scrub a message the agent sent (role='human') in this session.
+ * Content, attachments and products are wiped — not just flagged — so the AI
+ * hand-off transcript, email digests and any later export never carry the
+ * recalled text back to the buyer. The visitor turn cannot be recalled: it is
+ * the buyer's own record of what they said.
+ */
+export async function recallChatMessage(env, sessionId, messageId) {
+  if (!hasDb(env)) return false;
+  return run(
+    env,
+    `UPDATE chat_messages
+       SET recalled = 1, content = '[message recalled]', attachments = '', products = ''
+     WHERE id = ? AND session_id = ? AND role = 'human' AND recalled = 0`,
+    [messageId, sessionId]
+  );
+}
+
+/**
  * Count sessions under the same filters the list uses.
  *
  * The transcript search used to be ignored here, so a search that matched one
@@ -491,7 +509,7 @@ export async function liveMessages(env, sessionId, afterSeq = 0, limit = 200) {
   if (!hasDb(env)) return [];
   const after = Math.max(0, parseInt(afterSeq, 10) || 0);
   const cap = Math.min(Math.max(parseInt(limit, 10) || 200, 1), 500);
-  const fields = 'rowid AS seq, id, session_id, role, content, model, degraded, sources, attachments, products, created_at';
+  const fields = 'rowid AS seq, id, session_id, role, content, model, degraded, sources, attachments, products, recalled, created_at';
   if (after > 0) {
     return all(
       env,

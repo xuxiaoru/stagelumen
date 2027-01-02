@@ -469,7 +469,10 @@
           '<img src="' + escHtml(url) + '" alt="' + name + '" loading="lazy" /></a>';
       }
       if (url && isVid) {
-        return '<div class="sl-att-media"><video src="' + escHtml(url) + '" controls preload="metadata" playsinline></video></div>';
+        var poster = f.poster ? attUrl({ key: f.poster }) : '';
+        return '<div class="sl-att-media"><video src="' + escHtml(url) + '"' +
+          (poster ? ' poster="' + escHtml(poster) + '"' : '') +
+          ' controls preload="metadata" playsinline></video></div>';
       }
       var thumb = f._url && isImg ? '<img src="' + escHtml(f._url) + '" alt="" />' : '';
       var chipInner = thumb + '📎 ' + name + size;
@@ -586,7 +589,12 @@
         push('me', text, null, atts, ps, m.created_at);
       } else if (m.role === 'human') {
         gotRealReply = true;
-        push('human', text, (handledBy || 'Sales') + ' · Live', atts, ps, m.created_at);
+        if (m.recalled) {
+          // Scrubbed server-side on recall; render the placeholder only.
+          push('human', '↩ This message was recalled', (handledBy || 'Sales') + ' · Live', null, null, m.created_at);
+        } else {
+          push('human', text, (handledBy || 'Sales') + ' · Live', atts, ps, m.created_at);
+        }
       } else if (m.role === 'assistant') {
         gotRealReply = true;
         var node = push('bot', text, null, atts, ps, m.created_at);

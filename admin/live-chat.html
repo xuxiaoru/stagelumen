@@ -74,6 +74,11 @@
   .turn .who-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:3px}
   .turn .who{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
   .turn .time{font-size:10px;color:var(--dim);opacity:.8;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .turn .recall-btn{display:none;font-size:10px;padding:1px 7px;border-radius:99px;color:var(--red,#e5484d);background:transparent;border:1px solid rgba(229,72,77,.45);cursor:pointer;white-space:nowrap}
+  .turn:hover .recall-btn{display:inline-block}
+  .turn .recall-btn:hover{background:rgba(229,72,77,.12)}
+  .turn.recalled{opacity:.72;border-style:dashed}
+  .recalled-note{font-size:12px;font-style:italic;color:var(--dim,#8b93a1)}
   .prod-row{display:flex;flex-direction:column;gap:5px;margin-top:7px}
   .prod-chip{display:inline-flex;align-items:center;gap:7px;padding:4px 8px;border-radius:7px;
              background:rgba(255,107,0,.10);border:1px solid rgba(255,107,0,.35);color:var(--txt);
@@ -319,7 +324,10 @@
           '<img class="att-img" src="' + esc(url) + '" alt="' + esc(a.name||'image') + '" loading="lazy" /></a>';
       }
       if (isVideo(a)) {
-        return '<div><video class="att-video" src="' + esc(url) + '" controls preload="metadata"></video>' +
+        var poster = a.poster ? attUrl({ key: a.poster }) : '';
+        return '<div><video class="att-video" src="' + esc(url) + '"' +
+          (poster ? ' poster="' + esc(poster) + '"' : '') +
+          ' controls preload="metadata"></video>' +
           '<a class="att" href="' + esc(url) + '" target="_blank" rel="noopener">🎬 ' + esc(a.name||'video') +
           (a.size ? ' (' + esc(fmtSize(a.size)) + ')' : '') + '</a></div>';
       }
@@ -332,9 +340,18 @@
     var cls = m.role === 'visitor' ? 'visitor' : (m.role === 'human' ? 'human' : 'assistant');
     var who = m.role === 'visitor' ? 'Buyer' : (m.role === 'human' ? 'You · Live' : 'AI assistant');
     var time = fmtTime(m.created_at);
+    if (m.recalled) {
+      return '<div class="turn ' + cls + ' recalled">' +
+        '<div class="who-row"><span class="who">' + who + '</span>' +
+        (time ? '<span class="time">' + esc(time) + '</span>' : '') + '</div>' +
+        '<span class="recalled-note">↩ Message recalled</span></div>';
+    }
+    var recallBtn = m.role === 'human' && m.id
+      ? '<button class="recall-btn" data-recall="' + esc(m.id) + '" title="Unsend this message — the buyer will no longer see it">Recall</button>'
+      : '';
     return '<div class="turn ' + cls + '">' +
       '<div class="who-row"><span class="who">' + who + '</span>' +
-      (time ? '<span class="time">' + esc(time) + '</span>' : '') + '</div>' +
+      (time ? '<span class="time">' + esc(time) + '</span>' : '') + recallBtn + '</div>' +
       esc(m.content) + prodHtml(m) + attHtml(m) + '</div>';
   }
 
@@ -454,6 +471,37 @@
     if (atBottom) box.scrollTop = box.scrollHeight;
   }
 
+  // Recall: hover a "You · Live" turn, click Recall, confirm. The scrub is
+  // server-side; the next poll re-renders the turn as "[message recalled]".
+  $('thread').addEventListener('click', function(ev){
+    var btn = ev.target && ev.target.closest ? ev.target.closest('.recall-btn') : null;
+    if (!btn || !current) return;
+    var mid = btn.getAttribute('data-recall');
+    if (!mid || btn.disabled) return;
+    if (!confirm('Recall this message? The buyer will no longer see it.')) return;
+    btn.disabled = true;
+    api('', { method:'POST', body: { action:'recall', sessionId: current.id, messageId: mid } })
+      .then(function(d){
+        if (!d.ok) { fail(d.error || 'Recall failed'); btn.disabled = false; return; }
+        // Update in place: incremental polling (after=seq) never re-delivers
+        // old rows, so waiting for the next poll would never re-render.
+        var turn = btn.closest('.turn');
+        if (turn) {
+          var row = turn.querySelector('.who-row');
+          var old = row && row.querySelector('.recall-btn');
+          if (old) old.remove();
+          turn.innerHTML = '';
+          if (row) turn.appendChild(row);
+          var note = document.createElement('span');
+          note.className = 'recalled-note';
+          note.textContent = '↩ Message recalled';
+          turn.appendChild(note);
+          turn.classList.add('recalled');
+        }
+      })
+      .catch(function(e){ btn.disabled = false; fail(String(e)); });
+  });
+
   function setComposer(enabled){
     ['reply','btnSend','btnClose','btnImg','btnVid','btnFile','btnProd'].forEach(function(id){
       $(id).disabled = !enabled;
@@ -544,6 +592,179 @@
     });
   }
 
+  // ------------------------------------------------- video compression (ffmpeg.wasm)
+  // Agent-sent videos used to go to R2 raw: phone/camera MP4s are often HEVC
+  // (unplayable for many Windows buyers), carry the moov atom at the tail and
+  // weigh 20-60 MB, so the buyer's widget stalls on download. The product
+  // catalog pipeline solves the same problem with ffmpeg; on Workers we cannot
+  // run ffmpeg server-side, so the console transcodes in the browser before
+  // upload: H.264, long edge ≤1280, fps ≤30, AAC 96k, +faststart, ≤~10 MB.
+  // The wasm binary (~3 MB) is fetched from CDN only when a video is picked.
+  var TARGET_BYTES = 8.5 * 1024 * 1024;
+  var ffPromise = null;
+  var ffmpegChain = Promise.resolve();
+
+  function isVideoFile(f){
+    var n = String((f && f.name) || '').toLowerCase();
+    return (f && f.type && f.type.indexOf('video/') === 0) ||
+      /\.(mp4|mov|m4v|webm|avi|mkv|3gp)$/.test(n);
+  }
+
+  function loadFFmpeg(setStatus){
+    if (ffPromise) return ffPromise;
+    // 0.11.x UMD: the library builds its own blob worker and importScripts()
+    // the core straight from the CDN (CORS allows it) — no cross-origin
+    // Worker construction problems like 0.12 had.
+    var SCRIPTS = [
+      'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js',
+      'https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js'
+    ];
+    var CORES = [
+      'https://cdn.jsdelivr.net/npm/@ffmpeg/core-st@0.11.1/dist/ffmpeg-core.js',
+      'https://unpkg.com/@ffmpeg/core-st@0.11.1/dist/ffmpeg-core.js',
+      'https://unpkg.com/@ffmpeg/core-st@0.11.0/dist/ffmpeg-core.js'
+    ];
+    ffPromise = new Promise(function(resolve, reject){
+      function attempt(i){
+        if (i >= SCRIPTS.length) { ffPromise = null; reject(new Error('could not load the video compressor (CDN unreachable)')); return; }
+        var s = document.createElement('script');
+        s.src = SCRIPTS[i]; s.async = true;
+        s.onload = function(){
+          try {
+            var lib = window.FFmpeg;
+            if (!lib || !lib.createFFmpeg) throw new Error('FFmpeg global missing');
+            var ff = lib.createFFmpeg({
+              corePath: CORES[Math.min(i, CORES.length - 1)],
+              // core-st exports plain main (no pthreads proxy entry).
+              mainName: 'main',
+              log: false
+            });
+            ff.setProgress(function(r){
+              var pct = Math.max(0, Math.min(100, Math.round((r || 0) * 100)));
+              if (pct) setStatus('Compressing video… ' + pct + '%');
+            });
+            setStatus('Loading video compressor…');
+            ff.load().then(function(){ resolve(ff); })
+              .catch(function(e){ console.warn('ffmpeg core load failed', e); attempt(i + 1); });
+          } catch(err){ attempt(i + 1); }
+        };
+        s.onerror = function(){ attempt(i + 1); };
+        document.head.appendChild(s);
+      }
+      attempt(0);
+    });
+    return ffPromise;
+  }
+
+  function probeDuration(blob){
+    return new Promise(function(resolve, reject){
+      var v = document.createElement('video');
+      v.preload = 'metadata'; v.muted = true;
+      var url = URL.createObjectURL(blob);
+      v.onloadedmetadata = function(){ URL.revokeObjectURL(url); resolve(isFinite(v.duration) ? v.duration : 0); };
+      v.onerror = function(){ URL.revokeObjectURL(url); reject(new Error('cannot read video metadata')); };
+      v.src = url;
+    });
+  }
+
+
+  /** One ffmpeg run: returns {blob, posterBlob} or throws. Serialized so a
+   *  second video picked while the first is compressing queues behind it. */
+  function transcodeVideo(file, setStatus){
+    return ffmpegChain.then(function(){
+      return loadFFmpeg(setStatus).then(function(ff){
+        return probeDuration(file).catch(function(){ return 0; }).then(function(dur){
+          var kb = dur > 0.5
+            ? Math.min(3000, Math.max(400, Math.round(TARGET_BYTES * 8 / 1024 / dur) - 96))
+            : 1400;
+          // Single run, two outputs: ffmpeg 0.11 (single-thread core) can only
+          // execute one command per load, so the poster frame must ride along
+          // as a second output rather than a follow-up run.
+          var args = ['-i', 'in',
+            '-map', '0:v:0', '-map', '0:a?',
+            '-vf', 'scale=1280:1280:force_original_aspect_ratio=decrease',
+            '-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-b:v', kb + 'k',
+            '-maxrate', Math.round(kb * 1.45) + 'k', '-bufsize', (kb * 2) + 'k',
+            '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k',
+            '-movflags', '+faststart', 'out.mp4',
+            '-map', '0:v:0', '-an', '-ss', '0.6',
+            '-vf', 'scale=720:-2', '-frames:v', '1', '-q:v', '4', 'poster.jpg'];
+          var cleanup = function(){
+            ['in', 'out.mp4', 'poster.jpg'].forEach(function(nm){
+              try { ff.FS('unlink', nm); } catch (e) {}
+            });
+          };
+          setStatus('Compressing video… 0%');
+          return window.FFmpeg.fetchFile(file).then(function(data){
+            ff.FS('writeFile', 'in', data);
+            return ff.run.apply(ff, args);
+          }).then(function(){
+            var out = ff.FS('readFile', 'out.mp4');
+            if (!out || out.length < 8192) throw new Error('transcoder produced no output');
+            var blob = new Blob([out.buffer], { type: 'video/mp4' });
+            var posterBlob = null;
+            // Poster came out of the same run; tolerate a missing frame.
+            try {
+              var p = ff.FS('readFile', 'poster.jpg');
+              if (p && p.length > 512) posterBlob = new Blob([p.buffer], { type: 'image/jpeg' });
+            } catch (e) { console.warn('poster frame skipped:', e && e.message); }
+            cleanup();
+            return { blob: blob, posterBlob: posterBlob };
+          }).catch(function(e){
+            cleanup();
+            throw e;
+          });
+        });
+      });
+    });
+  }
+
+  function compressVideo(file, setStatus){
+    var run = transcodeVideo(file, setStatus);
+    ffmpegChain = run.catch(function(){});
+    return run;
+  }
+
+  function uploadBlob(blob, name, type, posterBlob, posterName){
+    var fd = new FormData();
+    fd.append('scope', 'chat');
+    fd.append('file', blob, name);
+    return fetch('/api/upload', { method:'POST', body: fd })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (!(d && d.ok && d.files && d.files.length)) return { error: (d && d.error) || 'upload failed' };
+        var up = d.files[0];
+        var out = { key: up.key, name: up.name || name, size: up.size || blob.size, type: type || up.type || '' };
+        if (!posterBlob) return out;
+        var fd2 = new FormData();
+        fd2.append('scope', 'chat');
+        fd2.append('file', posterBlob, posterName);
+        return fetch('/api/upload', { method:'POST', body: fd2 })
+          .then(function(r2){ return r2.json(); })
+          .then(function(d2){
+            if (d2 && d2.ok && d2.files && d2.files.length) out.poster = d2.files[0].key;
+            return out;
+          });
+      });
+  }
+
+  /** Compress (if video) then upload one file. Resolves the pendingFiles entry,
+   *  or {error} — never rejects, so the batch counter stays consistent. */
+  function uploadOne(f, setStatus){
+    if (!isVideoFile(f)) return uploadBlob(f, f.name, f.type, null, null);
+    return compressVideo(f, setStatus)
+      .then(function(res){
+        var base = String(f.name || 'video').replace(/\.[^.]+$/, '') || 'video';
+        return uploadBlob(res.blob, base + '.mp4', 'video/mp4',
+          res.posterBlob, base + '-poster.jpg');
+      })
+      .catch(function(e){
+        console.warn('video compress skipped, sending original:', e);
+        setStatus('');
+        return uploadBlob(f, f.name, f.type, null, null);
+      });
+  }
+
   function uploadFiles(fileList){
     var files = Array.prototype.slice.call(fileList || []);
     if (!files.length) return;
@@ -553,33 +774,30 @@
     }
     uploadBusy = true;
     var done = 0;
-    $('upStatus').textContent = 'Uploading 0/' + files.length + '…';
+    var total = files.length;
+    $('upStatus').textContent = 'Uploading 0/' + total + '…';
     files.forEach(function(f){
       var idx = pendingFiles.push({ name: f.name, size: f.size, type: f.type, _uploading: true }) - 1;
       renderPending();
-      var fd = new FormData();
-      fd.append('scope', 'chat');
-      fd.append('file', f, f.name);
-      fetch('/api/upload', { method:'POST', body: fd })
-        .then(function(r){ return r.json(); })
-        .then(function(d){
+      uploadOne(f, function(status){ if (status) $('upStatus').textContent = status; })
+        .then(function(up){
           done++;
-          if (d && d.ok && d.files && d.files.length) {
-            var up = d.files[0];
-            pendingFiles[idx] = { key: up.key, name: up.name || f.name, size: up.size || f.size, type: up.type || f.type };
+          if (up && up.key) {
+            pendingFiles[idx] = { key: up.key, name: up.name || f.name, size: up.size || f.size, type: up.type || f.type, poster: up.poster || '' };
           } else {
-            pendingFiles[idx] = { name: f.name, size: f.size, type: f.type, _error: (d && d.error) || 'upload failed' };
-            fail('Upload failed: ' + f.name + ' — ' + ((d && d.error) || 'unknown'));
+            pendingFiles[idx] = { name: f.name, size: f.size, type: f.type, _error: (up && up.error) || 'upload failed' };
+            fail('Upload failed: ' + f.name + ' — ' + ((up && up.error) || 'unknown'));
           }
-          if (done === files.length) { uploadBusy = false; $('upStatus').textContent = ''; }
-          else $('upStatus').textContent = 'Uploading ' + done + '/' + files.length + '…';
+          $('upStatus').textContent = done === total ? '' : ('Uploading ' + done + '/' + total + '…');
+          if (done === total) uploadBusy = false;
           renderPending();
         })
         .catch(function(e){
           done++;
           pendingFiles[idx] = { name: f.name, size: f.size, type: f.type, _error: String(e) };
           fail('Upload failed: ' + f.name + ' — ' + String(e));
-          if (done === files.length) { uploadBusy = false; $('upStatus').textContent = ''; }
+          $('upStatus').textContent = done === total ? '' : ('Uploading ' + done + '/' + total + '…');
+          if (done === total) uploadBusy = false;
           renderPending();
         });
     });
@@ -711,7 +929,7 @@
       message: text, handledBy: $('agentName').value.trim() || 'Vivian'
     };
     if (files.length) body.attachments = files.map(function(f){
-      return { key: f.key, name: f.name, size: f.size, type: f.type };
+      return { key: f.key, name: f.name, size: f.size, type: f.type, poster: f.poster || '' };
     });
     if (pendingProducts.length) body.products = pendingProducts.map(function(p){
       return { model: p.model, name: p.name, image: p.image, category: p.category, url: p.url };

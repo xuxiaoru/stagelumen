@@ -161,6 +161,9 @@ const COLUMN_MIGRATIONS = [
   { table: 'leads', column: 'attachments', ddl: 'ALTER TABLE leads ADD COLUMN attachments TEXT' },
   // Live chat screenshots / drawings (same R2 bucket, descriptors only).
   { table: 'chat_messages', column: 'attachments', ddl: 'ALTER TABLE chat_messages ADD COLUMN attachments TEXT' },
+  // Message recall (agent unsend). 1 = recalled by the agent; content/attachments
+  // are scrubbed on recall so AI hand-off and email digests never leak them.
+  { table: 'chat_messages', column: 'recalled', ddl: 'ALTER TABLE chat_messages ADD COLUMN recalled INTEGER DEFAULT 0' },
   // Product context so the agent sees which model the buyer is asking about.
   { table: 'chat_sessions', column: 'product_name', ddl: 'ALTER TABLE chat_sessions ADD COLUMN product_name TEXT' },
   { table: 'chat_sessions', column: 'product_image', ddl: 'ALTER TABLE chat_sessions ADD COLUMN product_image TEXT' },
