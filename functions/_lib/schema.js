@@ -143,6 +143,7 @@ const REQUIRED_TABLES = STATEMENTS
   .filter(Boolean);
 
 let ready = false;
+let readyAt = 0;
 let colsChecked = false;
 
 /**
@@ -216,7 +217,10 @@ async function ensureColumns(env) {
 }
 
 export async function ensureSchema(env) {
-  if (ready) return true;
+  // Re-verify every 10 minutes even on a warm isolate: if D1 was erroring
+  // (quota/outage) when this isolate first booted, caching `ready` forever
+  // would skip pending column migrations until the isolate happens to recycle.
+  if (ready && Date.now() - readyAt < 10 * 60000) return true;
   if (!env || !env.DB) return false;
   try {
     // Never short-circuit on a single table: an earlier version returned early
@@ -241,6 +245,7 @@ export async function ensureSchema(env) {
     const colsOk = await ensureColumns(env);
     if (!colsOk) return false;
     ready = true;
+    readyAt = Date.now();
     return true;
   } catch (e) {
     console.error('[schema] ' + (e && e.message ? e.message : String(e)));
