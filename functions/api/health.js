@@ -130,25 +130,13 @@ export async function onRequest(context) {
 
   if (hasDb(env)) {
     schemaOk = await ensureSchema(env);
-    leadCount = await scalar(env, 'SELECT COUNT(*) AS c FROM leads');
+    // MAX(rowid) instead of COUNT(*): health is polled after every deploy, and
+    // COUNT(*) scans the whole table — analytics alone has tens of thousands of
+    // rows, which burned the D1 free-tier daily row-read quota. MAX(rowid) is
+    // an O(1) index lookup and is a good enough "rows so far" diagnostic.
+    leadCount = await scalar(env, 'SELECT MAX(rowid) AS c FROM leads');
     tables = (await all(env, "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")).map((r) => r.name);
-    analyticsCount = await scalar(env, 'SELECT COUNT(*) AS c FROM analytics');
-  }
-
-  // Temporary D1 diagnostics: /api/health?dbg=1 returns the raw D1 error.
-  let dbg = null;
-  if (hasDb(env) && new URL(request.url).searchParams.get('dbg') === '1') {
-    dbg = {};
-    try {
-      dbg.read = await env.DB.prepare('SELECT COUNT(*) AS c FROM sqlite_master').first();
-    } catch (e) {
-      dbg.read_err = String((e && e.message) || e).slice(0, 500);
-    }
-    try {
-      dbg.write = await env.DB.prepare('CREATE TABLE IF NOT EXISTS _diag_probe (x INTEGER)').run();
-    } catch (e) {
-      dbg.write_err = String((e && e.message) || e).slice(0, 500);
-    }
+    analyticsCount = await scalar(env, 'SELECT MAX(rowid) AS c FROM analytics');
   }
 
   // Opt-in smoke test: `?ai=1` spends a handful of tokens to prove the AI
@@ -248,6 +236,5 @@ export async function onRequest(context) {
     ai_smoke: smoke,
     gh_probe: gh,
     notify_test: notifyTest,
-    dbg,
   });
 }

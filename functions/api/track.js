@@ -12,7 +12,7 @@
  */
 
 import { ok, fail, handleOptions, adminAuthorized, uid, nowIso, clientIp, edgeCountry } from '../_lib/util.js';
-import { all, scalar, hitRate, insertEvent } from '../_lib/db.js';
+import { all, one, run, scalar, hitRate, insertEvent } from '../_lib/db.js';
 import { ensureSchema } from '../_lib/schema.js';
 
 export async function onRequest(context) {
@@ -122,6 +122,19 @@ async function adminAggregates(context) {
     ? new Date(Date.parse(drillDate + 'T00:00:00Z') + 86400000).toISOString().slice(0, 10) + ' 00:00:00'
     : '';
 
+  // Aggregates are cached for 5 minutes in D1: a dashboard load scans the
+  // analytics table 5+ times, and repeated refreshes were a major part of the
+  // free-tier row-read usage. One cached row replaces the whole scan.
+  const cacheKey = 'agg:' + days + ':' + (drillDate || '-');
+  let cachedRow = null;
+  try { cachedRow = await one(env, 'SELECT v, updated_at FROM analytics_cache WHERE k = ?', [cacheKey]); } catch (e) {}
+  if (cachedRow && cachedRow.v) {
+    const age = Date.now() - Date.parse(String(cachedRow.updated_at || ''));
+    if (Number.isFinite(age) && age >= 0 && age < 5 * 60000) {
+      try { return ok(JSON.parse(cachedRow.v)); } catch (e) {}
+    }
+  }
+
   // Cloudflare Pages 308-redirects every "/x.html" to "/x", so the pathname the
   // beacon sees is "/rfq" and never "/rfq.html". Matching the raw path found
   // nothing and the whole funnel sat at 0. Normalise first: drop the extension
@@ -129,26 +142,36 @@ async function adminAggregates(context) {
   const NP = "(CASE WHEN RTRIM(REPLACE(LOWER(path), '.html', ''), '/') = '' "
     + "THEN '/' ELSE RTRIM(REPLACE(LOWER(path), '.html', ''), '/') END)";
 
-  const [
-    totalEv, pageviews, uniques, productViews, rfqViews,
-    topPages, topProducts, referrers, daily, dailyEvents,
-  ] = await Promise.all([
-    scalar(env, 'SELECT COUNT(*) AS c FROM analytics WHERE ts > ?', [since]),
-    scalar(env, "SELECT COUNT(*) AS c FROM analytics WHERE type='pageview' AND ts > ?", [since]),
-    scalar(env, "SELECT COUNT(DISTINCT CASE WHEN visitor<>'' THEN visitor END) AS c FROM analytics WHERE ts > ?", [since]),
-    // track.js emits { type:'event', name:'product_view' } — it is never stored
-    // with type='product_view', so filtering on the type always returned 0.
-    scalar(env, "SELECT COUNT(*) AS c FROM analytics WHERE type='event' AND name='product_view' AND ts > ?", [since]),
-    scalar(env, "SELECT COUNT(*) AS c FROM analytics WHERE type='pageview' AND (" + NP + " LIKE '%/rfq' OR " + NP + " LIKE '%/quote') AND ts > ?", [since]),
+  // D1 bills every row scanned. The dashboard used to run five separate
+  // COUNT(*) queries over the same analytics slice plus separate daily
+  // rollups — 11 full scans per page load. Folding the headline numbers into
+  // one aggregate and the two daily series into one GROUP BY cuts that to 5.
+  const [summaryRow, topPages, topProducts, referrers, dailyRows] = await Promise.all([
+    one(env,
+      "SELECT COUNT(*) AS total_events, " +
+      "SUM(CASE WHEN type='pageview' THEN 1 ELSE 0 END) AS pageviews, " +
+      "COUNT(DISTINCT CASE WHEN visitor<>'' THEN visitor END) AS uniques, " +
+      "SUM(CASE WHEN type='event' AND name='product_view' THEN 1 ELSE 0 END) AS product_views, " +
+      "SUM(CASE WHEN type='pageview' AND (" + NP + " LIKE '%/rfq' OR " + NP + " LIKE '%/quote') THEN 1 ELSE 0 END) AS rfq_views " +
+      "FROM analytics WHERE ts > ?", [since]),
     all(env, "SELECT " + NP + " AS k, COUNT(*) AS v FROM analytics WHERE type='pageview' AND ts > ? GROUP BY k ORDER BY v DESC LIMIT 12", [since]),
     all(env, "SELECT model AS k, COUNT(*) AS v FROM analytics WHERE type='event' AND name='product_view' AND model<>'' AND ts > ? GROUP BY model ORDER BY v DESC LIMIT 12", [since]),
     all(env, "SELECT ref AS k, COUNT(*) AS v FROM analytics WHERE ref<>'' AND ts > ? "
       + "AND LOWER(ref) NOT LIKE '%rigebalighting.com%' "
       + "AND LOWER(ref) NOT LIKE '%stagelumen.pages.dev%' "
       + "GROUP BY ref ORDER BY v DESC LIMIT 10", [since]),
-    all(env, "SELECT substr(ts,1,10) AS d, COUNT(*) AS v FROM analytics WHERE type='pageview' AND ts > ? GROUP BY d ORDER BY d", [since]),
-    all(env, "SELECT substr(ts,1,10) AS d, COUNT(*) AS v FROM analytics WHERE ts > ? GROUP BY d ORDER BY d", [since]),
+    all(env, "SELECT substr(ts,1,10) AS d, "
+      + "SUM(CASE WHEN type='pageview' THEN 1 ELSE 0 END) AS pv, COUNT(*) AS v "
+      + "FROM analytics WHERE ts > ? GROUP BY d ORDER BY d", [since]),
   ]);
+  const srow = summaryRow || {};
+  const totalEv = Number(srow.total_events) || 0;
+  const pageviews = Number(srow.pageviews) || 0;
+  const uniques = Number(srow.uniques) || 0;
+  const productViews = Number(srow.product_views) || 0;
+  const rfqViews = Number(srow.rfq_views) || 0;
+  const daily = (dailyRows || []).map((r) => ({ d: r.d, v: Number(r.pv) || 0 }));
+  const dailyEvents = (dailyRows || []).map((r) => ({ d: r.d, v: Number(r.v) || 0 }));
 
   const inquiries = await scalar(env, 'SELECT COUNT(*) AS c FROM leads WHERE created_at > ?', [since]);
   const leadSkus = await all(env, "SELECT DISTINCT sku AS k FROM leads WHERE sku<>'' AND created_at > ?", [since]);
@@ -189,7 +212,7 @@ async function adminAggregates(context) {
     };
   }
 
-  return ok({
+  const payload = {
     days,
     total_events: totalEv,
     pageviews,
@@ -204,5 +227,14 @@ async function adminAggregates(context) {
     daily_events: dailyEvents || [],
     day_detail: dayDetail,
     hot_no_lead: hotNoLead,
-  });
+  };
+  try {
+    await run(
+      env,
+      'INSERT INTO analytics_cache (k, v, updated_at) VALUES (?,?,?) '
+      + 'ON CONFLICT(k) DO UPDATE SET v = excluded.v, updated_at = excluded.updated_at',
+      [cacheKey, JSON.stringify(payload), new Date().toISOString()]
+    );
+  } catch (e) {}
+  return ok(payload);
 }

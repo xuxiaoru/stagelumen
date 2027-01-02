@@ -17,7 +17,7 @@
 import { ok, fail, handleOptions, readBody, str, adminAuthorized } from '../_lib/util.js';
 import {
   listChatSessions, countChatSessions, getChatSession, listChatMessages,
-  updateChatSession, purgeChatSessions, scalar,
+  updateChatSession, purgeChatSessions, scalar, one,
 } from '../_lib/db.js';
 import { ensureSchema } from '../_lib/schema.js';
 
@@ -59,17 +59,21 @@ async function get_(context) {
   // Same filters as the list above, or the header contradicts the rows.
   const total = await countChatSessions(env, status, q);
 
-  // Headline numbers for the board: how much is waiting on us.
-  const open = await countChatSessions(env, 'open');
-  const claimed = await countChatSessions(env, 'claimed');
-  const withEmail = await scalar(
+  // Headline numbers for the board: how much is waiting on us. One scan
+  // instead of four separate COUNT(*) queries over chat_sessions.
+  const cr = (await one(
     env,
-    "SELECT COUNT(*) AS c FROM chat_sessions WHERE email IS NOT NULL AND email != ''"
-  );
-  const cold = await scalar(
-    env,
-    "SELECT COUNT(*) AS c FROM chat_sessions WHERE status = 'open' AND intent IN ('quote','oem','sample')"
-  );
+    "SELECT " +
+    "SUM(CASE WHEN status = 'open' THEN 1 ELSE 0 END) AS open, " +
+    "SUM(CASE WHEN status = 'claimed' THEN 1 ELSE 0 END) AS claimed, " +
+    "SUM(CASE WHEN email IS NOT NULL AND email != '' THEN 1 ELSE 0 END) AS withEmail, " +
+    "SUM(CASE WHEN status = 'open' AND intent IN ('quote','oem','sample') THEN 1 ELSE 0 END) AS hot " +
+    "FROM chat_sessions"
+  )) || {};
+  const open = Number(cr.open) || 0;
+  const claimed = Number(cr.claimed) || 0;
+  const withEmail = Number(cr.withEmail) || 0;
+  const cold = Number(cr.hot) || 0;
 
   return ok({ sessions, total, limit, offset, counts: { open, claimed, withEmail, hot: cold } });
 }

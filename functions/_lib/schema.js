@@ -6,7 +6,7 @@
  * This removes the "remember to run wrangler d1 migrations" step entirely.
  */
 
-import { run, all } from './db.js';
+import { run, all, one } from './db.js';
 
 const STATEMENTS = [
   `CREATE TABLE IF NOT EXISTS customers (
@@ -68,6 +68,15 @@ const STATEMENTS = [
   `CREATE INDEX IF NOT EXISTS idx_an_path   ON analytics(path)`,
   `CREATE INDEX IF NOT EXISTS idx_an_model  ON analytics(model)`,
   `CREATE INDEX IF NOT EXISTS idx_an_vis    ON analytics(visitor)`,
+
+  // Short-lived cache for the admin analytics dashboard aggregates. Each
+  // dashboard load scans the analytics table several times; without this a
+  // few refreshes could consume the whole D1 free-tier daily row-read quota.
+  `CREATE TABLE IF NOT EXISTS analytics_cache (
+     k TEXT PRIMARY KEY,
+     v TEXT,
+     updated_at TEXT
+   )`,
 
   // ---- AI chat transcripts ---------------------------------------------
   // Every visitor conversation is stored, for two reasons: a human can pick
@@ -171,6 +180,9 @@ const COLUMN_MIGRATIONS = [
   // had selected when they sent it, so the transcript stays accurate even if
   // they change products later in the same conversation.
   { table: 'chat_messages', column: 'products', ddl: 'ALTER TABLE chat_messages ADD COLUMN products TEXT' },
+  // Denormalised queue preview: the visitor's opening message, written once
+  // so the agent console can list sessions without scanning chat_messages.
+  { table: 'chat_sessions', column: 'preview', ddl: 'ALTER TABLE chat_sessions ADD COLUMN preview TEXT' },
   // Last self-notification email sent for this chat session, as "<ms>:<token>".
   // Drives first-message alert + per-session cooldown without emailing on
   // every single message.
@@ -184,7 +196,10 @@ async function ensureColumns(env) {
     const existing = {};
     for (const t of tables) {
       const cols = await all(env, 'PRAGMA table_info(' + t + ')');
-      existing[t] = (cols || []).map((c) => c.name);
+      // all() returns [] on error too; a real table always has >=1 column.
+      // Bail out without caching so the migration retries once D1 is healthy.
+      if (!cols || !cols.length) return false;
+      existing[t] = cols.map((c) => c.name);
     }
     for (const m of COLUMN_MIGRATIONS) {
       if (existing[m.table] && existing[m.table].indexOf(m.column) === -1) {
@@ -209,6 +224,13 @@ export async function ensureSchema(env) {
     // later deploy (rate_limits, analytics). Ask which of our tables are
     // actually missing, and only run the DDL when something is absent.
     const existing = await all(env, "SELECT name FROM sqlite_master WHERE type='table'");
+    // all() swallows errors and returns [] — distinguish a genuinely empty DB
+    // from a failing one (D1 quota/outage) so we do not cache ready=true and
+    // skip migrations for the rest of this isolate's life.
+    if (!existing.length) {
+      const probe = await one(env, 'SELECT 1 AS x');
+      if (!probe) return false;
+    }
     const have = {};
     for (const r of (existing || [])) have[r.name] = true;
     const missing = REQUIRED_TABLES.filter((t) => !have[t]);
@@ -216,8 +238,9 @@ export async function ensureSchema(env) {
       for (const sql of STATEMENTS) await run(env, sql);
       console.log('[schema] created missing tables: ' + missing.join(', '));
     }
+    const colsOk = await ensureColumns(env);
+    if (!colsOk) return false;
     ready = true;
-    await ensureColumns(env);
     return true;
   } catch (e) {
     console.error('[schema] ' + (e && e.message ? e.message : String(e)));

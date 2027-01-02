@@ -113,13 +113,9 @@ async function get_(context) {
 
   const limit = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '50', 10) || 50, 1), 100);
   const sessions = await listChatSessions(env, { status: 'all', limit });
-  const last24 = new Date(Date.now() - 86400000).toISOString().replace('T', ' ').slice(0, 19);
-  const active24 = await scalar(
-    env,
-    'SELECT COUNT(*) AS c FROM chat_sessions WHERE updated_at >= ?',
-    [last24]
-  );
-  return ok({ presence, sessions, counts: { active24, total: sessions.length } });
+  // The console polls this endpoint; COUNT(*) over the last 24h used to add a
+  // full chat_sessions scan to every poll for a number the UI never renders.
+  return ok({ presence, sessions, counts: { total: sessions.length } });
 }
 
 async function post_(context) {

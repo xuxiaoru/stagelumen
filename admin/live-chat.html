@@ -1005,6 +1005,7 @@
     if (online) heartbeat({ online:false, keepalive:true });
   });
   document.addEventListener('visibilitychange', function(){
+    if (!document.hidden) { loadQueue(); pollThread(); }
     if (!document.hidden && online) heartbeat({ online:true, manual:false });
   });
 
@@ -1021,7 +1022,11 @@
     beatTimer = setInterval(function(){
       if (online) heartbeat({ online:true, manual:false });
     }, 30000);
-    setInterval(function(){ loadQueue(); pollThread(); }, 3000);
+    // Poll on a relaxed cadence and pause entirely while the tab is hidden.
+    // The console used to hit D1 every 3s around the clock (queue + thread),
+    // which was the single largest consumer of the free-tier row-read quota.
+    setInterval(function(){ if (!document.hidden) loadQueue(); }, 8000);
+    setInterval(function(){ if (!document.hidden) pollThread(); }, 4000);
   }
   start();
 })();

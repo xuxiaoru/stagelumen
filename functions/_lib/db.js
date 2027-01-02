@@ -316,7 +316,7 @@ function nowMs() {
 
 export async function insertChatMessage(env, m) {
   if (!hasDb(env)) return false;
-  return run(
+  const inserted = await run(
     env,
     `INSERT INTO chat_messages
        (id, session_id, role, content, model, degraded, sources, attachments, products, created_at)
@@ -328,6 +328,16 @@ export async function insertChatMessage(env, m) {
       m.products ? JSON.stringify(m.products) : '', nowMs(),
     ]
   );
+  // Keep the queue preview on the session row (one write on the first
+  // visitor message) so listing sessions no longer joins chat_messages.
+  if (inserted && m.role === 'visitor') {
+    await run(
+      env,
+      "UPDATE chat_sessions SET preview = ? WHERE id = ? AND (preview IS NULL OR preview = '')",
+      [String(m.content || '').slice(0, 200), m.session_id]
+    );
+  }
+  return inserted;
 }
 
 /**
@@ -370,14 +380,12 @@ export async function getChatSession(env, id) {
 
 export async function listChatSessions(env, opts = {}) {
   if (!hasDb(env)) return [];
-  // `preview` is the buyer's opening question. Showing it in the list is the
-  // difference between a queue you can triage at a glance and a table of ids.
-  let sql =
-    'SELECT s.*, ' +
-    '(SELECT m.content FROM chat_messages m WHERE m.session_id = s.id ' +
-    " AND m.role = 'visitor' ORDER BY m.created_at ASC, m.rowid ASC LIMIT 1) AS preview, " +
-    "(SELECT COUNT(*) FROM chat_messages m WHERE m.session_id = s.id AND m.attachments IS NOT NULL AND m.attachments != '') AS att_count " +
-    'FROM chat_sessions s WHERE 1=1';
+  // `preview` (the buyer's opening question) is denormalised onto
+  // chat_sessions by insertChatMessage. It used to be a correlated subquery
+  // over chat_messages here, and the console polls this list every few
+  // seconds — that single subquery was scanning every message of every
+  // session on every poll and burning the D1 free-tier row-read quota.
+  let sql = 'SELECT s.* FROM chat_sessions s WHERE 1=1';
   const args = [];
 
   if (opts.status && opts.status !== 'all') { sql += ' AND s.status = ?'; args.push(opts.status); }

@@ -52,7 +52,7 @@
   var EXPAND_KEY = 'sl_chat_expanded';
   var SIZE_KEY = 'sl_chat_size';
   var SESSION_MAX_MS = 24 * 60 * 60 * 1000;
-  var POLL_MS = 3000;
+  var POLL_MS = 5000;
   var MAX_FILES = 5;
   var MAX_PRODUCTS = 8;
   var MAX_BYTES = 10 * 1024 * 1024;
@@ -625,7 +625,9 @@
   }
 
   function poll() {
-    if (!sessionId) return;
+    // Never wake the API for a background tab: chat replies are still fetched
+    // the moment the buyer returns (visibilitychange handler below).
+    if (!sessionId || document.hidden) return;
     fetch(LIVE_ENDPOINT + '?sessionId=' + encodeURIComponent(sessionId) + '&after=' + lastSeq, {
       headers: { 'accept': 'application/json' }
     })
@@ -638,9 +640,22 @@
       .catch(function () { /* transient network error: next tick retries */ });
   }
 
+  // Polling is started only once the visitor opens the widget or sends a
+  // message. Previously every page view polled every 3s forever, which for
+  // hundreds of daily visitors (and robots) burned the D1 row-read quota.
+  function pollDelay() { return open ? POLL_MS : 30000; }
+
   function startPolling() {
     if (pollTimer) return;
-    pollTimer = setInterval(poll, POLL_MS);
+    var tick = function () {
+      poll();
+      pollTimer = setTimeout(tick, pollDelay());
+    };
+    pollTimer = setTimeout(tick, pollDelay());
+  }
+
+  function stopPolling() {
+    if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
   }
 
   function refreshPresence() {
@@ -652,7 +667,6 @@
         if (!d) return;
         setStatus(d.online, d.handledBy);
         renderIncoming(d.messages);
-        startPolling();
       })
       .catch(function () { /* keep last known status; polling retries */ });
   }
@@ -1093,6 +1107,7 @@
     var first = selected[0] || {};
     var prodSku = selected.length ? (first.model || first.id || '') : (sku || currentSku());
 
+    startPolling();
     fetch(LIVE_ENDPOINT, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
@@ -1226,11 +1241,18 @@
       els.badge.className = 'sl-asst-dot';
       if (originalTitle) { document.title = originalTitle; originalTitle = ''; }
       refreshPresence();
+      startPolling();
       setTimeout(function () { els.input.focus(); }, 60);
     }
   }
 
   function toggle() { showPanel(!open); }
+
+  // Return to a backgrounded tab: catch up immediately instead of waiting for
+  // the next poll tick.
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && pollTimer) poll();
+  });
 
   function openChat(prefill) {
     showPanel(true);
@@ -1575,7 +1597,6 @@
     });
 
     installEntries();
-    startPolling();
     refreshPresence();
     detectProductContext();
   }
