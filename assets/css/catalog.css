@@ -257,6 +257,24 @@
   color: var(--primary, #ff6b00);
 }
 
+/* ---- browse-by-category block moved to the bottom of /products ---- */
+.catp-bottom {
+  padding: 34px 0 40px;
+  border-top: 1px solid var(--border, #2a2a2a);
+  background: var(--bg-2, #111);
+  text-align: center;
+}
+.catp-bottom-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #d6d6d6;
+  margin: 0 0 16px;
+}
+.catp-bottom .catp-range-strip { margin-top: 0; }
+.catp-bottom p { color: var(--text-2, #a0a0a0); }
+
 @media (max-width: 720px) {
   .catp-facts { justify-content: flex-start; }
   .catp-actions { justify-content: flex-start; }

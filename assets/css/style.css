@@ -2554,21 +2554,21 @@ footer {
 }
 .cat-sidebar h3 {
   font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1.1px;
-  color: var(--text-3); margin: 2px 6px 8px; font-weight: 700;
+  color: #b8b8b8; margin: 2px 6px 8px; font-weight: 700;
 }
 .cat-list { list-style: none; }
 .cat-list > li { margin-bottom: 0; }
 .cat-a {
   display: flex; align-items: center; justify-content: space-between;
   padding: 5px 9px; border-radius: 6px;
-  color: var(--text-2); font-size: 0.84rem; line-height: 1.3; font-weight: 500;
+  color: #dcdcdc; font-size: 0.84rem; line-height: 1.3; font-weight: 500;
   transition: var(--transition); cursor: pointer;
   background: none; border: none; text-align: left; width: 100%;
   font-family: inherit;
 }
 .cat-a:hover { background: rgba(255, 107, 0, 0.08); color: var(--text); }
 .cat-a.active { background: var(--primary); color: #fff; }
-.cat-a .ct { font-size: 0.66rem; opacity: 0.7; }
+.cat-a .ct { font-size: 0.68rem; opacity: 0.9; }
 .cat-toggle {
   background: none; border: none; color: var(--text-3); cursor: pointer;
   font-size: 0.7rem; padding: 0 4px; transition: transform 0.2s;
@@ -2579,7 +2579,7 @@ footer {
 .cat-list > li.open .sub-list { display: block; }
 .sub-a {
   display: block; padding: 4px 9px; border-radius: 4px;
-  color: var(--text-2); font-size: 0.8rem; line-height: 1.3; cursor: pointer;
+  color: #c4c4c4; font-size: 0.8rem; line-height: 1.3; cursor: pointer;
   background: none; border: none; text-align: left; width: 100%;
   font-family: inherit;
 }

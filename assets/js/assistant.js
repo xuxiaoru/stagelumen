@@ -351,6 +351,12 @@
       '.sl-att-media{display:block;max-width:100%}',
       '.sl-att-media img{display:block;max-width:250px;max-height:210px;border-radius:8px;border:1px solid #e2e5ea;background:#fff;cursor:zoom-in}',
       '.sl-att-media video{display:block;max-width:100%;max-height:300px;width:auto;border-radius:8px;border:1px solid #e2e5ea;background:#000}',
+      '.sl-vidwrap{position:relative;display:inline-block;max-width:100%}',
+      '.sl-vid-fs{position:absolute;top:8px;right:8px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;',
+      'padding:0;border:1px solid rgba(255,255,255,.4);border-radius:8px;background:rgba(10,12,16,.62);color:#fff;cursor:pointer;z-index:2;line-height:0}',
+      '.sl-vid-fs:hover,.sl-vid-fs:focus-visible{background:rgba(255,107,0,.92);border-color:#ff6b00;outline:none}',
+      '.sl-vid-fs svg{display:block}',
+      '.sl-att-media video:fullscreen,.sl-att-media video:-webkit-full-screen{max-width:none;max-height:none;width:100%;height:100%;border:0;border-radius:0;object-fit:contain;background:#000}',
       'a.sl-att-chip{text-decoration:none;color:inherit;cursor:pointer}',
       'a.sl-att-chip:hover{border-color:#ff6b00;color:#ff6b00}',
       '.sl-lightbox{position:fixed;inset:0;z-index:10001;background:rgba(10,12,16,.85);',
@@ -470,9 +476,12 @@
       }
       if (url && isVid) {
         var poster = f.poster ? attUrl({ key: f.poster }) : '';
-        return '<div class="sl-att-media"><video src="' + escHtml(url) + '"' +
+        return '<div class="sl-att-media sl-vidwrap"><video src="' + escHtml(url) + '"' +
           (poster ? ' poster="' + escHtml(poster) + '"' : '') +
-          ' controls preload="metadata" playsinline></video></div>';
+          ' controls preload="metadata" playsinline webkit-playsinline></video>' +
+          '<button type="button" class="sl-vid-fs" aria-label="Fullscreen" title="Fullscreen">' +
+          '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg>' +
+          '</button></div>';
       }
       var thumb = f._url && isImg ? '<img src="' + escHtml(f._url) + '" alt="" />' : '';
       var chipInner = thumb + '📎 ' + name + size;
@@ -1294,6 +1303,32 @@
       return !!(t && t.closest && (t.closest('.sl-asst') || t.closest('[data-chat-open]') ||
         t.closest('.sl-lightbox')));
     }
+    // Fullscreen button for video attachments: the native control-bar button is
+    // hidden or unreachable in several browsers/widths, so expose our own.
+    document.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest && e.target.closest('.sl-vid-fs');
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var wrap = btn.closest('.sl-vidwrap');
+      var v = wrap && wrap.querySelector('video');
+      if (!v) return;
+      try {
+        if (document.fullscreenElement || document.webkitFullscreenElement) {
+          var exit = document.exitFullscreen || document.webkitExitFullscreen;
+          if (exit) exit.call(document);
+          return;
+        }
+        var req = v.requestFullscreen || v.webkitRequestFullscreen || v.msRequestFullscreen;
+        if (req) {
+          var pr = req.call(v);
+          if (pr && pr.catch) pr.catch(function () {});
+        } else if (v.webkitEnterFullscreen) {
+          v.webkitEnterFullscreen();
+        }
+        try { v.play(); } catch (err) {}
+      } catch (err) {}
+    }, true);
     // Full-screen image viewer: opens in place instead of a new browser tab.
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest && e.target.closest('.sl-zoom');

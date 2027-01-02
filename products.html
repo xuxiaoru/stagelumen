@@ -282,26 +282,6 @@
     </div>
     <h1>All Stage Lighting Products</h1>
     <p class="section-sub"><span id="productCount">741</span> SKUs in catalog · CE test reports for listed models · OEM &amp; ODM Ready · Updated <span id="lastUpdated">2027-01-01</span></p>
-    <p style="margin:6px 0 14px;font-size:.92rem"><a href="finder.html" style="color:#ff8a2b;border-bottom:1px dashed #ff8a2b;text-decoration:none">Not sure which fixture? Find your match in 30 seconds →</a></p>
-            <nav class="catp-range-strip" aria-label="Browse by range">
-              <a href="pixel-effect-lighting.html">Pixel &amp; Effects</a>
-              <a href="led-dance-floor.html">LED Dance Floors</a>
-              <a href="kinetic-lighting.html">Kinetic Lifting Lights</a>
-              <a href="moving-heads.html">Moving Heads</a>
-              <a href="led-par-uplights.html">LED PAR &amp; Uplights</a>
-              <a href="led-profile-spot.html">LED Profile Spot</a>
-              <a href="theatre-lighting.html">Theatre Lighting</a>
-              <a href="laser-lights.html">Lasers</a>
-              <a href="led-gobo-projector.html">LED Gobo &amp; Projector</a>
-              <a href="dmx-controllers.html">DMX Controllers</a>
-              <a href="stage-effect-machines.html">Stage Effect Machines</a>
-              <a href="aluminium-truss.html">Aluminium Truss &amp; Stage</a>
-              <a href="products.html?cat=wireless-battery">Wireless Battery LED Light</a>
-              <a href="products.html?cat=follow-spot">Follow Spot Light</a>
-              <a href="products.html?cat=dj-booth">LED DJ Booth &amp; DJ Table</a>
-              <a href="products.html?cat=hook-clamp">Light Hook &amp; Clamp</a>
-              <a href="products.html?cat=truss-lift">Truss Lift</a>
-            </nav>
   </div>
 </section>
 
@@ -405,13 +385,39 @@
           </div>
         </div>
         <div class="sub-chips" id="sizeToolbar"></div>
-        <div class="sub-chips" id="subToolbar"></div>
         <div class="product-grid" id="productGrid">
           <div class="loading-placeholder">Loading products…</div>
         </div>
       </div>
 
     </div>
+  </div>
+</section>
+
+
+<section class="catp-bottom" aria-label="Browse by Product Category">
+  <div class="container">
+    <h2 class="catp-bottom-title">Browse by Product Category</h2>
+    <nav class="catp-range-strip" aria-label="Browse by range">
+      <a href="pixel-effect-lighting.html">Pixel &amp; Effects</a>
+      <a href="led-dance-floor.html">LED Dance Floors</a>
+      <a href="kinetic-lighting.html">Kinetic Lifting Lights</a>
+      <a href="moving-heads.html">Moving Heads</a>
+      <a href="led-par-uplights.html">LED PAR &amp; Uplights</a>
+      <a href="led-profile-spot.html">LED Profile Spot</a>
+      <a href="theatre-lighting.html">Theatre Lighting</a>
+      <a href="laser-lights.html">Lasers</a>
+      <a href="led-gobo-projector.html">LED Gobo &amp; Projector</a>
+      <a href="dmx-controllers.html">DMX Controllers</a>
+      <a href="stage-effect-machines.html">Stage Effect Machines</a>
+      <a href="aluminium-truss.html">Aluminium Truss &amp; Stage</a>
+      <a href="products.html?cat=wireless-battery">Wireless Battery LED Light</a>
+      <a href="products.html?cat=follow-spot">Follow Spot Light</a>
+      <a href="products.html?cat=dj-booth">LED DJ Booth &amp; DJ Table</a>
+      <a href="products.html?cat=hook-clamp">Light Hook &amp; Clamp</a>
+      <a href="products.html?cat=truss-lift">Truss Lift</a>
+    </nav>
+    <p style="margin:6px 0 14px;font-size:.92rem"><a href="finder.html" style="color:#ff8a2b;border-bottom:1px dashed #ff8a2b;text-decoration:none">Not sure which fixture? Find your match in 30 seconds →</a></p>
   </div>
 </section>
 
@@ -528,7 +534,6 @@
     }
 
     const catList = document.getElementById('catList');
-    const subChips = document.getElementById('subToolbar');
     // Sidebar counters, computed from the live catalogue. They used to be
     // hard-coded (a stale "41" for every category) and never updated when new
     // SKUs were imported, so the numbers disagreed with the grid.
@@ -552,27 +557,6 @@
       });
     }
 
-    function renderSubChips() {
-      const subs = (data.subcategories && data.subcategories[currentFilter]) || [];
-      if (!subs.length) { subChips.innerHTML = ''; return; }
-      const allLabel = (currentFilter === 'moving') ? 'All Heads'
-        : (currentFilter === 'pixel') ? 'All Effects'
-        : (currentFilter === 'par') ? 'All Units'
-        : (currentFilter === 'theatre') ? 'All Fixtures'
-        : 'All';
-      const allBtn = '<button class="chip' + (currentSub === 'all' ? ' active' : '') + '" data-sub="all">' + allLabel + '</button>';
-      const subBtns = subs.map(function(s){
-        return '<button class="chip' + (s.id === currentSub ? ' active' : '') + '" data-sub="' + s.id + '">' + s.label + '</button>';
-      }).join('');
-      subChips.innerHTML = allBtn + subBtns;
-      subChips.querySelectorAll('.chip').forEach(function(btn){
-        btn.addEventListener('click', function(){
-          currentSub = btn.dataset.sub;
-          renderSubChips();
-          apply();
-        });
-      });
-    }
 
     function renderSizeChips() {
       const sizeBar = document.getElementById('sizeToolbar');
@@ -638,6 +622,7 @@
         const alreadyActive = (currentFilter === b.dataset.cat);
         currentFilter = b.dataset.cat;
         currentSub = 'all';
+        catList.querySelectorAll('.sub-a.active').forEach(function(x){ x.classList.remove('active'); });
         // Second click on the already-open parent collapses its subcategory
         // list instead of keeping it stuck open.
         if (alreadyActive && wasOpen) {
@@ -648,7 +633,6 @@
         } else {
           openCat(currentFilter);
         }
-        renderSubChips();
         renderSizeChips();
         apply();
         const u = new URL(location.href);
@@ -664,7 +648,6 @@
         currentSub = b.dataset.sub;
         catList.querySelectorAll('.sub-a').forEach(function(x){ x.classList.toggle('active', x === b); });
         catList.querySelectorAll('.cat-a').forEach(function(x){ x.classList.toggle('active', x.dataset.cat === currentFilter); });
-        renderSubChips();
         renderSizeChips();
         apply();
         const u = new URL(location.href);
@@ -707,8 +690,12 @@
       history.replaceState(null, '', u.toString());
     });
 
+    if (currentSub !== 'all') {
+      catList.querySelectorAll('.sub-a').forEach(function(x){
+        x.classList.toggle('active', x.dataset.cat === currentFilter && x.dataset.sub === currentSub);
+      });
+    }
     openCat(currentFilter);
-    renderSubChips();
     renderSizeChips();
     apply();
   })();

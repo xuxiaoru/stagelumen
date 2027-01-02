@@ -149,20 +149,6 @@
     </div>
     <h1>Todos los Productos de Iluminación Escénica</h1>
     <p class="section-sub"><span id="productCount">741</span> SKUs en catálogo · Informes de ensayo CE para modelos listados · OEM y ODM disponibles · Actualizado <span id="lastUpdated">2027-01-01</span></p>
-    <nav class="catp-range-strip" aria-label="Por familia de productos">
-      <a href="led-dance-floor.html">Pistas de Baile LED</a>
-      <a href="kinetic-lighting.html">Cabrestante Cinético y Bolas de Luz</a>
-      <a href="pixel-effect-lighting.html">Pixel y Efectos</a>
-      <a href="moving-heads.html">Moving Heads</a>
-      <a href="led-par-uplights.html">LED PAR y Uplights</a>
-      <a href="led-profile-spot.html">Foco Perfil LED</a>
-      <a href="theatre-lighting.html">Iluminación de Teatro</a>
-      <a href="laser-lights.html">Láseres</a>
-      <a href="led-gobo-projector.html">Proyector LED Gobo y Logo</a>
-      <a href="dmx-controllers.html">Controladoras DMX</a>
-      <a href="stage-effect-machines.html">Máquinas de Efectos Escénicos</a>
-      <a href="aluminium-truss.html">Truss de Aluminio y Escenario</a>
-    </nav>
   </div>
 </section>
 
@@ -241,13 +227,33 @@
             </select>
           </div>
         </div>
-        <div class="sub-chips" id="subToolbar"></div>
         <div class="product-grid" id="productGrid">
           <div class="loading-placeholder">Cargando productos…</div>
         </div>
       </div>
 
     </div>
+  </div>
+</section>
+
+
+<section class="catp-bottom" aria-label="Explorar por categoría de producto">
+  <div class="container">
+    <h2 class="catp-bottom-title">Explorar por categoría de producto</h2>
+    <nav class="catp-range-strip" aria-label="Por familia de productos">
+      <a href="led-dance-floor.html">Pistas de Baile LED</a>
+      <a href="kinetic-lighting.html">Cabrestante Cinético y Bolas de Luz</a>
+      <a href="pixel-effect-lighting.html">Pixel y Efectos</a>
+      <a href="moving-heads.html">Moving Heads</a>
+      <a href="led-par-uplights.html">LED PAR y Uplights</a>
+      <a href="led-profile-spot.html">Foco Perfil LED</a>
+      <a href="theatre-lighting.html">Iluminación de Teatro</a>
+      <a href="laser-lights.html">Láseres</a>
+      <a href="led-gobo-projector.html">Proyector LED Gobo y Logo</a>
+      <a href="dmx-controllers.html">Controladoras DMX</a>
+      <a href="stage-effect-machines.html">Máquinas de Efectos Escénicos</a>
+      <a href="aluminium-truss.html">Truss de Aluminio y Escenario</a>
+    </nav>
   </div>
 </section>
 
@@ -367,7 +373,6 @@
     }
 
     const catList = document.getElementById('catList');
-    const subChips = document.getElementById('subToolbar');
     (function fillCategoryCounts() {
       const counts = { all: data.products.length };
       data.products.forEach(function (p) {
@@ -388,27 +393,6 @@
       });
     }
 
-    function renderSubChips() {
-      const subs = (data.subcategories && data.subcategories[currentFilter]) || [];
-      if (!subs.length) { subChips.innerHTML = ''; return; }
-      const allLabel = (currentFilter === 'moving') ? 'Todos los heads'
-        : (currentFilter === 'pixel') ? 'Todos los efectos'
-        : (currentFilter === 'par') ? 'Todas las unidades'
-        : (currentFilter === 'theatre') ? 'Todos los fixtures'
-        : 'Todos';
-      const allBtn = '<button class="chip' + (currentSub === 'all' ? ' active' : '') + '" data-sub="all">' + allLabel + '</button>';
-      const subBtns = subs.map(function(s){
-        return '<button class="chip' + (s.id === currentSub ? ' active' : '') + '" data-sub="' + s.id + '">' + s.label + '</button>';
-      }).join('');
-      subChips.innerHTML = allBtn + subBtns;
-      subChips.querySelectorAll('.chip').forEach(function(btn){
-        btn.addEventListener('click', function(){
-          currentSub = btn.dataset.sub;
-          renderSubChips();
-          apply();
-        });
-      });
-    }
 
     function apply() {
       const inCat = data.products.filter(function(p){
@@ -427,8 +411,8 @@
       b.addEventListener('click', function(){
         currentFilter = b.dataset.cat;
         currentSub = 'all';
+        catList.querySelectorAll('.sub-a.active').forEach(function(x){ x.classList.remove('active'); });
         openCat(currentFilter);
-        renderSubChips();
         apply();
         const u = new URL(location.href);
         u.searchParams.set('cat', currentFilter);
@@ -443,7 +427,6 @@
         currentSub = b.dataset.sub;
         catList.querySelectorAll('.sub-a').forEach(function(x){ x.classList.toggle('active', x === b); });
         catList.querySelectorAll('.cat-a').forEach(function(x){ x.classList.toggle('active', x.dataset.cat === currentFilter); });
-        renderSubChips();
         apply();
         const u = new URL(location.href);
         u.searchParams.set('cat', currentFilter);
@@ -456,8 +439,12 @@
       currentSort = e.target.value; apply();
     });
 
+    if (currentSub !== 'all') {
+      catList.querySelectorAll('.sub-a').forEach(function(x){
+        x.classList.toggle('active', x.dataset.cat === currentFilter && x.dataset.sub === currentSub);
+      });
+    }
     openCat(currentFilter);
-    renderSubChips();
     apply();
   })();
 </script>

@@ -298,7 +298,7 @@
   // URL-based product filter（products.html 有自己的初始化逻辑，避免重复渲染）
   const urlParams = new URLSearchParams(window.location.search);
   const catFilter = urlParams.get('cat');
-  if (catFilter && typeof StageLumenProducts !== 'undefined' && !document.getElementById('subToolbar')) {
+  if (catFilter && typeof StageLumenProducts !== 'undefined' && !document.getElementById('catList')) {
     const toolbar = document.getElementById('productToolbar');
     if (toolbar) {
       toolbar.querySelectorAll('[data-filter]').forEach((btn) => {
