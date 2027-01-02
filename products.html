@@ -507,7 +507,7 @@
 <script src="assets/js/quote-cart.js?v=1"></script>
 <script src="assets/js/products.js?v=13"></script>
 <script src="assets/js/main.js?v=9"></script>
-<script src="assets/js/assistant.js?v=21"></script>
+<script src="assets/js/assistant.js?v=22"></script>
 
 <script>
   (async () => {
@@ -633,9 +633,21 @@
 
     catList.querySelectorAll('.cat-a').forEach(function(b){
       b.addEventListener('click', function(){
+        const li = b.closest('li');
+        const wasOpen = li.classList.contains('open');
+        const alreadyActive = (currentFilter === b.dataset.cat);
         currentFilter = b.dataset.cat;
         currentSub = 'all';
-        openCat(currentFilter);
+        // Second click on the already-open parent collapses its subcategory
+        // list instead of keeping it stuck open.
+        if (alreadyActive && wasOpen) {
+          catList.querySelectorAll('li').forEach(function(x){
+            if (x !== li) x.classList.remove('open');
+          });
+          li.classList.remove('open');
+        } else {
+          openCat(currentFilter);
+        }
         renderSubChips();
         renderSizeChips();
         apply();

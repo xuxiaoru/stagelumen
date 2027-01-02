@@ -1283,7 +1283,8 @@
     //    detach e.target (e.g. selecting a model re-renders the picker list),
     //    which previously caused the panel to collapse mid-selection.
     function isWidgetClick(t) {
-      return !!(t && t.closest && (t.closest('.sl-asst') || t.closest('[data-chat-open]')));
+      return !!(t && t.closest && (t.closest('.sl-asst') || t.closest('[data-chat-open]') ||
+        t.closest('.sl-lightbox')));
     }
     // Full-screen image viewer: opens in place instead of a new browser tab.
     document.addEventListener('click', function (e) {
