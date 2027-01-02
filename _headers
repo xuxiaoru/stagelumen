@@ -5,15 +5,12 @@
 # "! Cache-Control" (otherwise the earlier catch-all value is joined and the first
 # max-age wins in the browser).
 #
-# IMPORTANT (verified 2027-01-02): the Cloudflare zone has "Browser Cache TTL" = 4 hours,
-# which forces Cache-Control: max-age=14400 on .js/.css when the origin value is shorter
-# (even "no-cache" became max-age=14400). So CSS/JS stay 1-year immutable and are
-# busted by the `?v=N` query string in HTML. A version bump is now cheap (~80s for all
-# 990 pages with push_batch.py v2) — see push_bump.py in the WorkBuddy work folder.
-# If zone Browser Cache TTL is ever set to "Respect Existing Headers", CSS/JS can switch
-# to `max-age=0, must-revalidate` and the sitewide bump becomes unnecessary.
+# 2027-01-02: zone "Browser Cache TTL" is now "Respect Existing Headers", so the
+# values below are sent as-is. CSS/JS are `max-age=0, must-revalidate`: every edit goes
+# live without touching the `?v=N` query string in the 990+ HTML pages (browser gets a
+# cheap 304 from the edge). Do NOT put immutable on /assets/css or /assets/js again.
 
-# --- security + SEO defaults; HTML is revalidated on every load ---
+# --- security + SEO defaults; HTML, CSS and JS are revalidated on every load ---
 /*
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
@@ -23,14 +20,14 @@
   X-Robots-Tag: index, follow
   Cache-Control: public, max-age=0, must-revalidate
 
-# --- CSS / JS: versioned via ?v=N, safe to cache for a year ---
+# --- CSS / JS: always revalidate (ETag 304), no sitewide ?v= bumps needed ---
 /assets/css/*
   ! Cache-Control
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=0, must-revalidate
 
 /assets/js/*
   ! Cache-Control
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=0, must-revalidate
 
 # --- media: rarely replaced in place, cache for 1 year ---
 /assets/images/*
