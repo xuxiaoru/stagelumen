@@ -204,7 +204,8 @@ async function ensureColumns(env) {
     }
     for (const m of COLUMN_MIGRATIONS) {
       if (existing[m.table] && existing[m.table].indexOf(m.column) === -1) {
-        await run(env, m.ddl);
+        const okCol = await run(env, m.ddl);
+        if (!okCol) return false; // D1 error (e.g. quota): do not cache, retry later
         console.log('[schema] added column ' + m.table + '.' + m.column);
       }
     }
@@ -239,7 +240,10 @@ export async function ensureSchema(env) {
     for (const r of (existing || [])) have[r.name] = true;
     const missing = REQUIRED_TABLES.filter((t) => !have[t]);
     if (missing.length) {
-      for (const sql of STATEMENTS) await run(env, sql);
+      for (const sql of STATEMENTS) {
+        const okDdl = await run(env, sql);
+        if (!okDdl) return false; // D1 error (e.g. quota): do not cache, retry later
+      }
       console.log('[schema] created missing tables: ' + missing.join(', '));
     }
     const colsOk = await ensureColumns(env);
