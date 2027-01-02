@@ -37,12 +37,24 @@ function err(code, message, status) {
 }
 
 const ALLOWED_EXT = [
-  'pdf', 'jpg', 'jpeg', 'png', 'webp', 'heic',
+  'pdf', 'jpg', 'jpeg', 'png', 'webp', 'heic', 'gif',
+  'mp4', 'mov', 'm4v', 'webm',
   'dwg', 'dxf', 'skp', 'rvt', 'ies',
   'zip', 'rar', '7z',
   'xlsx', 'xls', 'csv', 'ods',
   'doc', 'docx', 'odt', 'ppt', 'pptx', 'txt', 'rtf',
 ];
+
+/**
+ * `scope=chat` files land under uploads/chat/… and are served inline by the
+ * public /api/chat-file endpoint so a buyer can view what the sales agent sent
+ * them. Everything else (RFQ drawings, quotes) stays under uploads/<ym>/… and
+ * keeps requiring the admin token — commercial documents must not go public.
+ */
+function scopeOf(form) {
+  const v = String(form.get('scope') || '').toLowerCase();
+  return v === 'chat' ? 'chat' : 'rfq';
+}
 
 export async function onRequest(context) {
   const { request, env } = context;
@@ -109,9 +121,10 @@ async function handleUpload(context) {
       return err('too_large', '"' + name + '" is larger than 10 MB.', 413);
     }
 
-    const now = new Date();
-    const ym = now.getUTCFullYear() + '-' + String(now.getUTCMonth() + 1).padStart(2, '0');
-    const key = 'uploads/' + ym + '/' + uid() + '-' + name;
+  const now = new Date();
+  const ym = now.getUTCFullYear() + '-' + String(now.getUTCMonth() + 1).padStart(2, '0');
+  const scope = scopeOf(form);
+  const key = 'uploads/' + (scope === 'chat' ? 'chat/' : '') + ym + '/' + uid() + '-' + name;
 
     try {
       await env.UPLOADS.put(key, f.stream(), {

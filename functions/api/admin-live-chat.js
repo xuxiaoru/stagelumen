@@ -5,7 +5,9 @@
  * GET    (no sessionId)              -> presence + active conversation queue
  * POST   {action:'heartbeat', online:true, handledBy:'Vivian'}
  * POST   {action:'heartbeat', online:false, manual:true}   (agent clicked Offline)
- * POST   {action:'reply', sessionId, message, handledBy}   (send to visitor)
+ * POST   {action:'reply', sessionId, message, attachments?, products?, handledBy}
+ *        (send to visitor; attachments must be uploads/chat/… R2 keys minted by
+ *         /api/upload?scope=chat so /api/chat-file can serve them to the buyer)
  * POST   {action:'close', sessionId}                       (mark thread closed)
  *
  * Auth: Authorization: Bearer <ADMIN_TOKEN>  (or ?token=… for the browser).
@@ -19,6 +21,63 @@ import {
   insertChatMessage, updateChatSession, liveMessages, listChatMessages, scalar,
 } from '../_lib/db.js';
 import { ensureSchema } from '../_lib/schema.js';
+
+const MAX_ATT = 5;
+const MAX_PRODUCTS = 8;
+const MAX_BYTES = 10 * 1024 * 1024;
+const IMG_PATH_RE = /^\/?assets\/images\/[A-Za-z0-9._\-\/]+$/;
+
+/** Agent-sent files must live under uploads/chat/… so /api/chat-file can serve
+ *  them to the buyer. RFQ attachments (uploads/<ym>/…) stay admin-only. */
+function sanitizeAgentAttachments(raw) {
+  let arr = raw;
+  if (typeof raw === 'string') {
+    if (!raw) return [];
+    try { arr = JSON.parse(raw); } catch (e) { return []; }
+  }
+  if (!Array.isArray(arr)) return [];
+  const out = [];
+  for (const a of arr.slice(0, MAX_ATT)) {
+    if (!a || typeof a !== 'object') continue;
+    const key = str(a.key, 300);
+    if (!key || key.indexOf('uploads/chat/') !== 0 || key.indexOf('..') !== -1) continue;
+    out.push({
+      key,
+      name: str(a.name, 120) || 'file',
+      size: Math.min(Math.max(parseInt(a.size, 10) || 0, 0), MAX_BYTES),
+      type: str(a.type, 80),
+    });
+  }
+  return out;
+}
+
+/** Product cards the agent picks in the console. `url` carries the pretty
+ *  product path resolved client-side from the catalog. */
+function sanitizeAgentProducts(raw) {
+  let arr = raw;
+  if (typeof raw === 'string') {
+    if (!raw) return [];
+    try { arr = JSON.parse(raw); } catch (e) { return []; }
+  }
+  if (!Array.isArray(arr)) return [];
+  const out = [];
+  const seen = new Set();
+  for (const p of arr.slice(0, MAX_PRODUCTS)) {
+    if (!p || typeof p !== 'object') continue;
+    const model = str(p.model, 64);
+    if (!model || seen.has(model)) continue;
+    seen.add(model);
+    const image = str(p.image, 300);
+    out.push({
+      model,
+      name: str(p.name, 200),
+      image: IMG_PATH_RE.test(image) && image.indexOf('..') === -1 ? image : '',
+      category: str(p.category, 80),
+      url: str(p.url, 300),
+    });
+  }
+  return out;
+}
 
 export async function onRequest(context) {
   const { request, env } = context;
@@ -87,14 +146,29 @@ async function post_(context) {
   if (action === 'reply') {
     const sid = str(body.sessionId, 48);
     const message = str(body.message, 2000);
-    if (!sid || !message) return fail('sessionId and message are required', 422);
+    const attachments = sanitizeAgentAttachments(body.attachments);
+    const products = sanitizeAgentProducts(body.products);
+    if (!sid || (!message && !attachments.length && !products.length)) {
+      return fail('sessionId and (message, attachments or products) are required', 422);
+    }
     const session = await getChatSession(env, sid);
     if (!session) return fail('Conversation not found', 404);
 
     const handledBy = str(body.handledBy, 80) || 'RiGeBa sales';
+    // A media/product-only reply still needs readable transcript text for D1,
+    // the AI hand-off and email alerts.
+    const parts = [];
+    if (message) parts.push(message);
+    if (products.length) {
+      parts.push('[Product: ' + products.map((p) => p.model).join(', ') + ']');
+    }
+    if (attachments.length) {
+      parts.push('[Attached: ' + attachments.map((a) => a.name).join(', ') + ']');
+    }
     const written = await insertChatMessage(env, {
       id: uid('cm'), session_id: sid, role: 'human',
-      content: message, model: '', degraded: 0, sources: '',
+      content: parts.join('\n'), model: '', degraded: 0, sources: '',
+      attachments, products,
     });
     if (!written) return fail('Could not save reply', 500);
     const rows = await listChatMessages(env, sid, 300);
@@ -102,7 +176,7 @@ async function post_(context) {
       status: 'claimed', handled_by: handledBy, msg_count: rows.length,
     });
     return ok({
-      message: { role: 'human', content: message, created_at: nowIso() },
+      message: { role: 'human', content: parts.join('\n'), attachments, products, created_at: nowIso() },
       session: await getChatSession(env, sid),
     });
   }

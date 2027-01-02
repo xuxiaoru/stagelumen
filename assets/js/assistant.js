@@ -348,6 +348,11 @@
       'background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:3px 7px;max-width:100%}',
       '.sl-msg.bot .sl-att-chip,.sl-msg.human .sl-att-chip{background:#f3f4f6;border-color:#e2e5ea;color:#333}',
       '.sl-att-chip img{width:20px;height:20px;object-fit:cover;border-radius:3px;flex:none}',
+      '.sl-att-media{display:block;max-width:100%}',
+      '.sl-att-media img{display:block;max-width:210px;max-height:160px;border-radius:8px;border:1px solid #e2e5ea;background:#fff;cursor:zoom-in}',
+      '.sl-att-media video{display:block;max-width:240px;max-height:180px;border-radius:8px;border:1px solid #e2e5ea;background:#000}',
+      '.sl-prod-chip{cursor:pointer}',
+      '.sl-prod-chip a{color:inherit;text-decoration:none}',
       '.sl-note{font-size:11px;color:#888;text-align:center;margin:4px 0 10px}',
       '.sl-quick{padding:8px 12px 0;display:flex;flex-wrap:wrap;gap:6px;flex:none;max-height:96px;overflow-y:auto}',
       '.sl-chip{border:1px solid #ff6b00;color:#ff6b00;background:#fff;border-radius:14px;',
@@ -412,14 +417,56 @@
     document.head.appendChild(s);
   }
 
-  /** Attachment chips rendered inside a message bubble. */
+  /** Public URL for a chat attachment. uploads/chat/… files (agent-sent or
+   *  visitor chat uploads) are served inline by /api/chat-file; RFQ uploads
+   *  stay private. */
+  function attUrl(f) {
+    if (f && f._url) return f._url;
+    var k = (f && f.key) || '';
+    if (k.indexOf('uploads/chat/') === 0) {
+      return '/api/chat-file?key=' + encodeURIComponent(k);
+    }
+    return '';
+  }
+
+  /** Product page URL resolved from the catalog (id may differ from the model slug). */
+  function prodLink(p) {
+    if (p && p.url) return p.url;
+    var cat = window.__SL_CHAT_CATALOG__ || [];
+    var model = (p && (p.model || p.id)) || '';
+    for (var i = 0; i < cat.length; i++) {
+      if (cat[i].model === model && cat[i].category && cat[i].id) {
+        return '/products/' + cat[i].category + '/' + cat[i].id;
+      }
+    }
+    if (p && p.category && model) {
+      return '/products/' + p.category + '/' + String(model).toLowerCase();
+    }
+    return '';
+  }
+
+  /** Attachment chips rendered inside a message bubble. Images the buyer can
+   *  view inline, videos play in place, other files stay as chips. */
   function attRow(files) {
     if (!files || !files.length) return '';
     var html = '<div class="sl-att-row">' + files.map(function (f) {
-      var thumb = f._url ? '<img src="' + escHtml(f._url) + '" alt="" />' : '';
-      return '<span class="sl-att-chip">' + thumb + '📎 ' +
-        escHtml(f.name || 'file') +
-        (f.size ? ' · ' + fmtSize(f.size) : '') + '</span>';
+      if (!f) return '';
+      var url = attUrl(f);
+      var name = escHtml(f.name || 'file');
+      var size = f.size ? ' · ' + fmtSize(f.size) : '';
+      var kind = String((f && f.type) || '');
+      var nm = String((f && f.name) || '').toLowerCase();
+      var isImg = kind.indexOf('image/') === 0 || /\.(png|jpe?g|webp|gif)$/i.test(nm);
+      var isVid = kind.indexOf('video/') === 0 || /\.(mp4|mov|m4v|webm)$/i.test(nm);
+      if (url && isImg) {
+        return '<a class="sl-att-media" href="' + escHtml(url) + '" target="_blank" rel="noopener">' +
+          '<img src="' + escHtml(url) + '" alt="' + name + '" loading="lazy" /></a>';
+      }
+      if (url && isVid) {
+        return '<div class="sl-att-media"><video src="' + escHtml(url) + '" controls preload="metadata"></video></div>';
+      }
+      var thumb = f._url && isImg ? '<img src="' + escHtml(f._url) + '" alt="" />' : '';
+      return '<span class="sl-att-chip">' + thumb + '📎 ' + name + size + '</span>';
     }).join('') + '</div>';
     return html;
   }
@@ -431,8 +478,11 @@
       var img = p.image ? '<img src="' + escHtml(imgPath(p.image)) + '" alt="" />' : '';
       var model = escHtml(p.model || p.id || '');
       var name = p.name ? '<em>' + escHtml(p.name) + '</em>' : '';
-      return '<span class="sl-prod-chip">' + img +
-        '<span><b>' + model + '</b>' + name + '</span></span>';
+      var inner = '<span><b>' + model + '</b>' + name + '</span>';
+      var url = prodLink(p);
+      return url
+        ? '<a class="sl-prod-chip" href="' + escHtml(url) + '" target="_blank" rel="noopener">' + img + inner + '</a>'
+        : '<span class="sl-prod-chip">' + img + inner + '</span>';
     }).join('') + '</div>';
   }
 
@@ -628,6 +678,9 @@
     good.forEach(function (f) {
       chain = chain.then(function () {
         var fd = new FormData();
+        // scope=chat keeps live-chat media under uploads/chat/… so both sides
+        // can view it via /api/chat-file. RFQ drawings (inquiry form) stay private.
+        fd.append('scope', 'chat');
         fd.append('file', f, f.name || 'image.png');
         return fetch(UPLOAD_ENDPOINT, { method: 'POST', body: fd })
           .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
