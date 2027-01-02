@@ -444,6 +444,12 @@
       "video": "assets/videos/rg-w52tb30-k4-v2.mp4",
       "videos": [
         "assets/videos/rg-w52tb30-k4-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-w52tb30-k4-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -518,6 +524,20 @@
       "videos": [
         "assets/videos/rgws100a-36p3w.mp4",
         "assets/videos/rgws100a-36p3w-2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rgws100a-36p3w-dmx-chart.xlsx",
+          "label": "DMX Chart & Channel List (XLSX)"
+        },
+        {
+          "filename": "rgws100a-36p3w-user-manual.doc",
+          "label": "User Manual · 中文 (DOC)"
+        },
+        {
+          "filename": "rgws100a-36p3w-parameters.doc",
+          "label": "Parameters (DOC)"
+        }
       ]
     },
     {
@@ -591,6 +611,12 @@
       "video": "assets/videos/rg-w37ib72-kf12v3-v2.mp4",
       "videos": [
         "assets/videos/rg-w37ib72-kf12v3-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-w37ib72-kf12v3-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -664,6 +690,12 @@
       "video": "assets/videos/rg-w39ib72-kf12v3-v2.mp4",
       "videos": [
         "assets/videos/rg-w39ib72-kf12v3-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-w39ib72-kf12v3-parameters.doc",
+          "label": "Parameters (DOC)"
+        }
       ]
     },
     {
@@ -737,6 +769,12 @@
       "video": "assets/videos/rg-w38tb30-ke14-v2.mp4",
       "videos": [
         "assets/videos/rg-w38tb30-ke14-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-w38tb30-ke14-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -1029,6 +1067,12 @@
       "videos": [
         "assets/videos/rg-w38tb12-kg18-v2.mp4",
         "assets/videos/rg-w38tb12-kg18-2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-w38tb12-kg18-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -1393,6 +1437,12 @@
       "video": "assets/videos/rg-w25tb10-ke120a-v2.mp4",
       "videos": [
         "assets/videos/rg-w25tb10-ke120a-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-w25tb10-ke120a-user-manual.docx",
+          "label": "User Manual (DOCX)"
+        }
       ]
     },
     {
@@ -1462,6 +1512,12 @@
       "video": "assets/videos/rg-w25tb10-ke96a-v2.mp4",
       "videos": [
         "assets/videos/rg-w25tb10-ke96a-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-w25tb10-ke96a-user-manual.docx",
+          "label": "User Manual (DOCX)"
+        }
       ]
     },
     {
@@ -1534,6 +1590,12 @@
       "video": "assets/videos/rg-w35tb3-kf180a-v2.mp4",
       "videos": [
         "assets/videos/rg-w35tb3-kf180a-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-w35tb3-kf180a-user-manual.doc",
+          "label": "User Manual · 中文 (DOC)"
+        }
       ]
     },
     {
@@ -1672,6 +1734,12 @@
       "video": "assets/videos/rg-w19tb8-ke36a-v2.mp4",
       "videos": [
         "assets/videos/rg-w19tb8-ke36a-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-w19tb8-ke36a-dimension-drawing.dwg",
+          "label": "Dimension Drawing (DWG)"
+        }
       ]
     },
     {
@@ -1811,7 +1879,13 @@
       "incoterm": "EXW",
       "moq": 50,
       "sourceRow": 31,
-      "sourceFile": "Led  Wall Washer and city color Light.xlsx"
+      "sourceFile": "Led  Wall Washer and city color Light.xlsx",
+      "downloads": [
+        {
+          "filename": "rg-w13ib8-ke6a-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
+      ]
     },
     {
       "id": "rg-w39ib3-we84",
@@ -1876,6 +1950,12 @@
       "video": "assets/videos/rg-w39ib3-we84-v2.mp4",
       "videos": [
         "assets/videos/rg-w39ib3-we84-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-w39ib3-we84-user-manual.pdf",
+          "label": "User Manual · 中文 (PDF)"
+        }
       ]
     },
     {
@@ -2020,6 +2100,12 @@
       "video": "assets/videos/rg-p47ob10-kf18-v2.mp4",
       "videos": [
         "assets/videos/rg-p47ob10-kf18-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-p47ob10-kf18-user-manual.doc",
+          "label": "User Manual · 中文 (DOC)"
+        }
       ]
     },
     {
@@ -2092,6 +2178,12 @@
       "videos": [
         "assets/videos/rg-p58ob10-kf18-v2.mp4",
         "assets/videos/rg-p58ob10-kf18-2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-p58ob10-kf18-user-manual.doc",
+          "label": "User Manual (DOC)"
+        }
       ]
     },
     {
@@ -2498,6 +2590,12 @@
       "video": "assets/videos/rg-p64tc200-kg1a.mp4",
       "videos": [
         "assets/videos/rg-p64tc200-kg1a.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-p64tc200-kg1a-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -2566,7 +2664,13 @@
       "incoterm": "EXW",
       "moq": 1,
       "sourceRow": 13,
-      "sourceFile": "Led Par Light帕灯.xlsx"
+      "sourceFile": "Led Par Light帕灯.xlsx",
+      "downloads": [
+        {
+          "filename": "rg-p56ib3-kf27-user-manual.doc",
+          "label": "User Manual · 中文 (DOC)"
+        }
+      ]
     },
     {
       "id": "rg-p50tc15-kg9a",
@@ -2711,6 +2815,12 @@
       "video": "assets/videos/rg-p61tc10-ke18a-v2.mp4",
       "videos": [
         "assets/videos/rg-p61tc10-ke18a-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-p61tc10-ke18a-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -2783,6 +2893,12 @@
       "video": "assets/videos/rg-p20ic3-kn5s4-v2.mp4",
       "videos": [
         "assets/videos/rg-p20ic3-kn5s4-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-p20ic3-kn5s4-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -2915,6 +3031,12 @@
       "video": "assets/videos/rg-p16ic10-ke1a-v2.mp4",
       "videos": [
         "assets/videos/rg-p16ic10-ke1a-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-p16ic10-ke1a-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -3059,6 +3181,12 @@
       "video": "assets/videos/rg-p36ib8-ke7a.mp4",
       "videos": [
         "assets/videos/rg-p36ib8-ke7a.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-p36ib8-ke7a-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -3390,7 +3518,13 @@
       "incoterm": "EXW",
       "moq": 1,
       "sourceRow": 25,
-      "sourceFile": "Led Par Light帕灯.xlsx"
+      "sourceFile": "Led Par Light帕灯.xlsx",
+      "downloads": [
+        {
+          "filename": "rg-p46tc3-kr6g18b12-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
+      ]
     },
     {
       "id": "rg-p56ib10-kf18",
@@ -3459,6 +3593,12 @@
       "video": "assets/videos/rg-p56ib10-kf18-v2.mp4",
       "videos": [
         "assets/videos/rg-p56ib10-kf18-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-p56ib10-kf18-user-manual.doc",
+          "label": "User Manual · 中文 (DOC)"
+        }
       ]
     },
     {
@@ -3662,6 +3802,12 @@
       "videos": [
         "assets/videos/rg-p47tc10-we7a-v2.mp4",
         "assets/videos/rg-p47tc10-we7a-2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-p47tc10-we7a-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -3733,6 +3879,12 @@
       "video": "assets/videos/rg-p57tc10-ke18ae-v2.mp4",
       "videos": [
         "assets/videos/rg-p57tc10-ke18ae-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-p57tc10-ke18ae-user-manual.pdf",
+          "label": "User Manual · 中文 (PDF)"
+        }
       ]
     },
     {
@@ -3869,6 +4021,12 @@
       "video": "assets/videos/rg-p57ic3-kr12j36w6-v2.mp4",
       "videos": [
         "assets/videos/rg-p57ic3-kr12j36w6-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-p57ic3-kr12j36w6-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -3940,6 +4098,12 @@
       "video": "assets/videos/rg-p57tc3-kr12j36w6.mp4",
       "videos": [
         "assets/videos/rg-p57tc3-kr12j36w6.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-p57tc3-kr12j36w6-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -4017,6 +4181,12 @@
       "video": "assets/videos/rg-ml420wc-kch93-v2.mp4",
       "videos": [
         "assets/videos/rg-ml420wc-kch93-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-ml420wc-kch93-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -4095,6 +4265,12 @@
       "videos": [
         "assets/videos/rg-ml760wc-kch99-v2.mp4",
         "assets/videos/rg-ml760wc-kch99-2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-ml760wc-kch99-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -4244,7 +4420,13 @@
       "incoterm": "EXW",
       "moq": 30,
       "sourceRow": 5,
-      "sourceFile": "Led Moving Head Light摇头灯_RIGEBA.xlsx"
+      "sourceFile": "Led Moving Head Light摇头灯_RIGEBA.xlsx",
+      "downloads": [
+        {
+          "filename": "rg-ml400br-kcre10ah49-user-manual.pdf",
+          "label": "User Manual · 中文 (PDF)"
+        }
+      ]
     },
     {
       "id": "rg-ml80b-kcre8ah38",
@@ -4392,6 +4574,12 @@
       "video": "assets/videos/rg-ml500bl-kcre12ah194-v2.mp4",
       "videos": [
         "assets/videos/rg-ml500bl-kcre12ah194-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-ml500bl-kcre12ah194-user-manual.pdf",
+          "label": "User Manual · 中文 (PDF)"
+        }
       ]
     },
     {
@@ -4468,6 +4656,12 @@
       "videos": [
         "assets/videos/rg-ml720bl-kcre12ah179-v2.mp4",
         "assets/videos/rg-ml720bl-kcre12ah179-2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-ml720bl-kcre12ah179-user-manual.doc",
+          "label": "User Manual (DOC)"
+        }
       ]
     },
     {
@@ -4621,6 +4815,12 @@
       "video": "assets/videos/rg-ml340wc-kch37.mp4",
       "videos": [
         "assets/videos/rg-ml340wc-kch37.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-ml340wc-kch37-parameters.txt",
+          "label": "Parameters (TXT)"
+        }
       ]
     },
     {
@@ -4850,6 +5050,12 @@
       "video": "assets/videos/rg-ml300br-kn1h17-v2.mp4",
       "videos": [
         "assets/videos/rg-ml300br-kn1h17-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-ml300br-kn1h17-user-manual.doc",
+          "label": "User Manual · 中文 (DOC)"
+        }
       ]
     },
     {
@@ -5000,6 +5206,12 @@
       "video": "assets/videos/rg-ml400rs-knnw1h21-v2.mp4",
       "videos": [
         "assets/videos/rg-ml400rs-knnw1h21-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-ml400rs-knnw1h21-user-manual.pdf",
+          "label": "User Manual · 中文 (PDF)"
+        }
       ]
     },
     {
@@ -5069,7 +5281,13 @@
       "moq": 1,
       "sourceRow": 16,
       "sourceFile": "Led Moving Head Light摇头灯_RIGEBA.xlsx",
-      "video": "assets/videos/rg-ml150bd-kee1h16.mp4"
+      "video": "assets/videos/rg-ml150bd-kee1h16.mp4",
+      "downloads": [
+        {
+          "filename": "rg-ml150bd-kee1h16-user-manual.pdf",
+          "label": "User Manual · 中文 (PDF)"
+        }
+      ]
     },
     {
       "id": "rg-ml250br-kn1h18",
@@ -5455,6 +5673,12 @@
       "videos": [
         "assets/videos/rg-ml100bp-knnw1h13-v2.mp4",
         "assets/videos/rg-ml100bp-knnw1h13-2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-ml100bp-knnw1h13-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -5609,6 +5833,12 @@
       "video": "assets/videos/rg-ml150br-knnw1h16.mp4",
       "videos": [
         "assets/videos/rg-ml150br-knnw1h16.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-ml150br-knnw1h16-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -5747,6 +5977,12 @@
       "video": "assets/videos/rg-ml100bd-kc6ah40.mp4",
       "videos": [
         "assets/videos/rg-ml100bd-kc6ah40.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-ml100bd-kc6ah40-user-manual.doc",
+          "label": "User Manual (DOC)"
+        }
       ]
     },
     {
@@ -6115,6 +6351,12 @@
       "video": "assets/videos/rg-ml500br-knnd16ah79-v2.mp4",
       "videos": [
         "assets/videos/rg-ml500br-knnd16ah79-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-ml500br-knnd16ah79-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -6264,6 +6506,12 @@
       "video": "assets/videos/rg-ml130bd-klme4ah15-v2.mp4",
       "videos": [
         "assets/videos/rg-ml130bd-klme4ah15-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-ml130bd-klme4ah15-user-manual.pdf",
+          "label": "User Manual · 中文 (PDF)"
+        }
       ]
     },
     {
@@ -6337,6 +6585,12 @@
       "video": "assets/videos/rg-ml200bc-kcre12ah63-v2.mp4",
       "videos": [
         "assets/videos/rg-ml200bc-kcre12ah63-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-ml200bc-kcre12ah63-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -6410,6 +6664,12 @@
       "video": "assets/videos/rg-ml108br-kcre9ah43-v2.mp4",
       "videos": [
         "assets/videos/rg-ml108br-kcre9ah43-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-ml108br-kcre9ah43-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -6487,6 +6747,12 @@
       "video": "assets/videos/rg-ml100bd-kcre5ah21-v2.mp4",
       "videos": [
         "assets/videos/rg-ml100bd-kcre5ah21-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-ml100bd-kcre5ah21-user-manual.pdf",
+          "label": "User Manual · 中文 (PDF)"
+        }
       ]
     },
     {
@@ -6560,7 +6826,13 @@
       "incoterm": "EXW",
       "moq": 50,
       "sourceRow": 45,
-      "sourceFile": "Led Moving Head Light摇头灯_RIGEBA.xlsx"
+      "sourceFile": "Led Moving Head Light摇头灯_RIGEBA.xlsx",
+      "downloads": [
+        {
+          "filename": "rg-ml60br-kcre3ah12-user-manual.pdf",
+          "label": "User Manual · 中文 (PDF)"
+        }
+      ]
     },
     {
       "id": "rg-ml100bd-kose9ah48",
@@ -6633,6 +6905,12 @@
       "video": "assets/videos/rg-ml100bd-kose9ah48-v2.mp4",
       "videos": [
         "assets/videos/rg-ml100bd-kose9ah48-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-ml100bd-kose9ah48-user-manual.pdf",
+          "label": "User Manual · 中文 (PDF)"
+        }
       ]
     },
     {
@@ -6782,6 +7060,12 @@
       "videos": [
         "assets/videos/rg-m230bn-kmh16-v2.mp4",
         "assets/videos/rg-m230bn-kmh16-2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-m230bn-kmh16-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -6921,6 +7205,12 @@
       "videos": [
         "assets/videos/rg-m300bh-kyh16.mp4",
         "assets/videos/rg-m300bh-kyh16-2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-m300bh-kyh16-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -7126,6 +7416,12 @@
       "video": "assets/videos/rg-ml380bn-kyh17-v2.mp4",
       "videos": [
         "assets/videos/rg-ml380bn-kyh17-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-ml380bn-kyh17-user-manual.pdf",
+          "label": "User Manual · 中文 (PDF)"
+        }
       ]
     },
     {
@@ -7261,6 +7557,12 @@
       "video": "assets/videos/rg-m280bh-v2.mp4",
       "videos": [
         "assets/videos/rg-m280bh-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-m280bh-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -7330,6 +7632,12 @@
       "video": "assets/videos/rg-m350bh-kyh20.mp4",
       "videos": [
         "assets/videos/rg-m350bh-kyh20.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-m350bh-kyh20-user-manual.docx",
+          "label": "User Manual · 中文 (DOCX)"
+        }
       ]
     },
     {
@@ -7404,6 +7712,12 @@
       "videos": [
         "assets/videos/rg-m230b-koh20.mp4",
         "assets/videos/rg-m230b-koh20-2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-m230b-koh20-user-manual.docx",
+          "label": "User Manual · 中文 (DOCX)"
+        }
       ]
     },
     {
@@ -7612,6 +7926,12 @@
       "videos": [
         "assets/videos/rg-m380b-koh16.mp4",
         "assets/videos/rg-m380b-koh16-2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-m380b-koh16-user-manual.docx",
+          "label": "User Manual · 中文 (DOCX)"
+        }
       ]
     },
     {
@@ -8297,6 +8617,12 @@
       "videos": [
         "assets/videos/rg-ml10000f1l-v2.mp4",
         "assets/videos/rg-ml10000f1l-2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-ml10000f1l-parameters.xlsx",
+          "label": "Parameters (XLSX)"
+        }
       ]
     },
     {
@@ -8518,6 +8844,12 @@
       "videos": [
         "assets/videos/rg-ll10000f1l.mp4",
         "assets/videos/rg-ll10000f1l-2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-ll10000f1l-user-manual.pdf",
+          "label": "User Manual · 中文 (PDF)"
+        }
       ]
     },
     {
@@ -19960,6 +20292,12 @@
       "videos": [
         "assets/videos/rg-st864a-sol-v2.mp4",
         "assets/videos/rg-st864a-sol-2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-st864a-sol-user-manual.docx",
+          "label": "User Manual · 中文 (DOCX)"
+        }
       ]
     },
     {
@@ -20152,6 +20490,12 @@
       "videos": [
         "assets/videos/rg-st3000a-v2.mp4",
         "assets/videos/rg-st3000a-2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-st3000a-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -25688,6 +26032,12 @@
       "videos": [
         "assets/videos/rg-tb140s28d-f60-v2.mp4",
         "assets/videos/rg-tb140s28d-f60-2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-tb140s28d-f60-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -26068,6 +26418,12 @@
       "video": "assets/videos/6-eye-40w-meteor-effect-light-v2.mp4",
       "videos": [
         "assets/videos/6-eye-40w-meteor-effect-light-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "6-eye-40w-meteor-effect-light-dmx-chart.pdf",
+          "label": "DMX Menu & Channel List (PDF)"
+        }
       ]
     },
     {
@@ -26682,6 +27038,12 @@
       "videos": [
         "assets/videos/rg-fr350h3-d3.mp4",
         "assets/videos/rg-fr350h3-d3-2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-fr350h3-d3-user-manual.pdf",
+          "label": "User Manual · 中文 (PDF)"
+        }
       ]
     },
     {
@@ -26795,6 +27157,12 @@
       "video": "assets/videos/rg-fr350h2-d3.mp4",
       "videos": [
         "assets/videos/rg-fr350h2-d3.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-fr350h2-d3-user-manual.pdf",
+          "label": "User Manual · 中文 (PDF)"
+        }
       ]
     },
     {
@@ -27093,7 +27461,13 @@
       "incoterm": "EXW",
       "moq": 1,
       "sourceRow": 6,
-      "sourceFile": "Bubble Fog Machine C02 And Foam Stage Effect泡泡机烟雾机喷火机.xlsx"
+      "sourceFile": "Bubble Fog Machine C02 And Foam Stage Effect泡泡机烟雾机喷火机.xlsx",
+      "downloads": [
+        {
+          "filename": "rg-fr750-b1-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
+      ]
     },
     {
       "id": "rg-fr650h5s-k",
@@ -27212,6 +27586,12 @@
       "video": "assets/videos/rg-fr650h5s-k.mp4",
       "videos": [
         "assets/videos/rg-fr650h5s-k.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-fr650h5s-k-user-manual.pdf",
+          "label": "User Manual · 中文 (PDF)"
+        }
       ]
     },
     {
@@ -27487,7 +27867,13 @@
       "incoterm": "EXW",
       "moq": 1,
       "sourceRow": 12,
-      "sourceFile": "Bubble Fog Machine C02 And Foam Stage Effect泡泡机烟雾机喷火机.xlsx"
+      "sourceFile": "Bubble Fog Machine C02 And Foam Stage Effect泡泡机烟雾机喷火机.xlsx",
+      "downloads": [
+        {
+          "filename": "rg-fr700h2-d7-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
+      ]
     },
     {
       "id": "rg-fr1500h8s-d",
@@ -27688,6 +28074,12 @@
       "video": "assets/videos/rg-fr750h5-d8.mp4",
       "videos": [
         "assets/videos/rg-fr750h5-d8.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-fr750h5-d8-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -28713,7 +29105,13 @@
       "incoterm": "EXW",
       "moq": 1,
       "sourceRow": 28,
-      "sourceFile": "Bubble Fog Machine C02 And Foam Stage Effect泡泡机烟雾机喷火机.xlsx"
+      "sourceFile": "Bubble Fog Machine C02 And Foam Stage Effect泡泡机烟雾机喷火机.xlsx",
+      "downloads": [
+        {
+          "filename": "rg-fo3000v10dw-k-user-manual.pdf",
+          "label": "User Manual · 中文 (PDF)"
+        }
+      ]
     },
     {
       "id": "rg-fo600v17dw",
@@ -31791,6 +32189,12 @@
       "video": "assets/videos/rg-gb150l0c6-bk-v2.mp4",
       "videos": [
         "assets/videos/rg-gb150l0c6-bk-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-gb150l0c6-bk-user-manual.doc",
+          "label": "User Manual · 中文 (DOC)"
+        }
       ]
     },
     {
@@ -32219,6 +32623,12 @@
       "video": "assets/videos/rg-gb400l6c0-zk-v2.mp4",
       "videos": [
         "assets/videos/rg-gb400l6c0-zk-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-gb400l6c0-zk-user-manual.doc",
+          "label": "User Manual (DOC)"
+        }
       ]
     },
     {
@@ -32337,6 +32747,12 @@
       "video": "assets/videos/rg-pj60le4r1y1-bk-v2.mp4",
       "videos": [
         "assets/videos/rg-pj60le4r1y1-bk-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-pj60le4r1y1-bk-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
       ]
     },
     {
@@ -33574,6 +33990,12 @@
       "video": "assets/videos/rg-gb200l0c4-bk-v2.mp4",
       "videos": [
         "assets/videos/rg-gb200l0c4-bk-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-gb200l0c4-bk-user-manual.doc",
+          "label": "User Manual (DOC)"
+        }
       ]
     },
     {
@@ -34340,7 +34762,13 @@
       "incoterm": "EXW",
       "moq": 1,
       "sourceRow": 30,
-      "sourceFile": "Logo gobo projector water wave  Light _RIGEBA(3).xlsx"
+      "sourceFile": "Logo gobo projector water wave  Light _RIGEBA(3).xlsx",
+      "downloads": [
+        {
+          "filename": "rg-gb400l1c0-bk400w-user-manual.docx",
+          "label": "User Manual (DOCX)"
+        }
+      ]
     },
     {
       "id": "rg-gb30l0c1-bk",
@@ -34487,6 +34915,12 @@
       "video": "assets/videos/rg-gb30l0c1-bk.mp4",
       "videos": [
         "assets/videos/rg-gb30l0c1-bk.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-gb30l0c1-bk-user-manual.docx",
+          "label": "User Manual · 中文 (DOCX)"
+        }
       ]
     },
     {
@@ -34634,6 +35068,12 @@
       "video": "assets/videos/rg-pj80le8r1y1-bk.mp4",
       "videos": [
         "assets/videos/rg-pj80le8r1y1-bk.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-pj80le8r1y1-bk-parameters.docx",
+          "label": "Parameters (DOCX)"
+        }
       ]
     },
     {
@@ -34781,6 +35221,12 @@
       "video": "assets/videos/rg-pj150le8r1y1-bk.mp4",
       "videos": [
         "assets/videos/rg-pj150le8r1y1-bk.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-pj150le8r1y1-bk-user-manual.docx",
+          "label": "User Manual · 中文 (DOCX)"
+        }
       ]
     },
     {
@@ -45910,6 +46356,12 @@
       "video": "assets/videos/rg-p50tc18-k9-v2.mp4",
       "videos": [
         "assets/videos/rg-p50tc18-k9-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-p50tc18-k9-user-manual.doc",
+          "label": "User Manual (DOC)"
+        }
       ]
     },
     {
@@ -46031,6 +46483,12 @@
       "video": "assets/videos/rg-p38ib18n-kg12a.mp4",
       "videos": [
         "assets/videos/rg-p38ib18n-kg12a.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-p38ib18n-kg12a-user-manual.doc",
+          "label": "User Manual · 中文 (DOC)"
+        }
       ]
     },
     {
@@ -46291,6 +46749,12 @@
       "video": "assets/videos/rg-w35ib10-kc6am-v2.mp4",
       "videos": [
         "assets/videos/rg-w35ib10-kc6am-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-w35ib10-kc6am-user-manual.pdf",
+          "label": "User Manual · 中文 (PDF)"
+        }
       ]
     },
     {
@@ -46427,6 +46891,12 @@
       "video": "assets/videos/rg-w25ia20-ke9.mp4",
       "videos": [
         "assets/videos/rg-w25ia20-ke9.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-w25ia20-ke9-parameters.doc",
+          "label": "Parameters (DOC)"
+        }
       ]
     },
     {
@@ -46824,6 +47294,12 @@
       "video": "assets/videos/rg-w24ib18-kg9a-v2.mp4",
       "videos": [
         "assets/videos/rg-w24ib18-kg9a-v2.mp4"
+      ],
+      "downloads": [
+        {
+          "filename": "rg-w24ib18-kg9a-parameters.doc",
+          "label": "Parameters (DOC)"
+        }
       ]
     },
     {
@@ -46906,7 +47382,13 @@
       "incoterm": "EXW",
       "moq": 30,
       "sourceRow": 19,
-      "sourceFile": "Wireless Battery Led light.xlsx"
+      "sourceFile": "Wireless Battery Led light.xlsx",
+      "downloads": [
+        {
+          "filename": "rg-w18ib8-ke8am-2-user-manual.pdf",
+          "label": "User Manual (PDF)"
+        }
+      ]
     },
     {
       "id": "rg-200wmanual",
