@@ -6,7 +6,7 @@
   <title>All Stage Lighting Products | RiGeBa Lighting</title>
   <meta name="description" content="Browse the RiGeBa Lighting catalog: moving heads, LED par, lasers, outdoor IP65 fixtures, DMX controllers and ready-to-ship packages. OEM / ODM available." />
   <link rel="canonical" href="https://www.rigebalighting.com/products" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20" />
+  <link rel="stylesheet" href="assets/css/style.css?v=21" />
   <link rel="alternate" hreflang="en" href="https://www.rigebalighting.com/products" />
   <link rel="alternate" hreflang="de" href="https://www.rigebalighting.com/de/products" />
   <link rel="alternate" hreflang="es" href="https://www.rigebalighting.com/es/products" />
@@ -389,6 +389,10 @@
       <div class="products-main">
         <div class="main-toolbar">
           <div class="count">Showing <b id="visibleCount">741</b> of <b id="totalCount">741</b> products</div>
+          <div class="search-box" id="searchBox">
+            <input type="search" id="productSearch" placeholder="Search model, name, feature… e.g. 380W, IP65, beam bar" aria-label="Search products" />
+            <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">&#10005;</button>
+          </div>
           <div class="sort">
             <span>Sort:</span>
             <select id="productSort">
@@ -400,6 +404,7 @@
             </select>
           </div>
         </div>
+        <div class="sub-chips" id="sizeToolbar"></div>
         <div class="sub-chips" id="subToolbar"></div>
         <div class="product-grid" id="productGrid">
           <div class="loading-placeholder">Loading products…</div>
@@ -500,7 +505,7 @@
 </footer>
 <script src="assets/js/cookie-consent.js"></script>
 <script src="assets/js/quote-cart.js?v=1"></script>
-<script src="assets/js/products.js?v=12"></script>
+<script src="assets/js/products.js?v=13"></script>
 <script src="assets/js/main.js?v=9"></script>
 <script src="assets/js/assistant.js?v=19"></script>
 
@@ -510,6 +515,8 @@
     let currentFilter = params.get('cat') || 'all';
     let currentSub = params.get('sub') || 'all';
     let currentSort = 'featured';
+    let currentSearch = params.get('q') || '';
+    let currentSize = params.get('size') || 'all';
 
     const data = await StageLumenProducts.load();
     document.getElementById('productCount').textContent = data.products.length;
@@ -567,17 +574,61 @@
       });
     }
 
+    function renderSizeChips() {
+      const sizeBar = document.getElementById('sizeToolbar');
+      const inCat = data.products.filter(function(p){
+        return (currentFilter === 'all' || p.category === currentFilter) && (currentSub === 'all' || p.sub === currentSub);
+      });
+      const defs = [
+        ['all', 'All Sizes'],
+        ['small', 'Small \u2264 200W'],
+        ['medium', 'Standard 200\u2013450W'],
+        ['large', 'Large > 450W']
+      ];
+      sizeBar.innerHTML = defs.map(function(d){
+        const n = (d[0] === 'all') ? inCat.length : inCat.filter(function(p){ return StageLumenProducts.watts(p) !== null && matchSizeLocal(p, d[0]); }).length;
+        const disabled = (d[0] !== 'all' && n === 0) ? ' disabled' : '';
+        return '<button class="chip' + (currentSize === d[0] ? ' active' : '') + '"' + disabled + ' data-size="' + d[0] + '">' + d[1] + ' <span style="opacity:.65">(' + n + ')</span></button>';
+      }).join('');
+      sizeBar.querySelectorAll('.chip').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          if (btn.disabled) return;
+          currentSize = btn.dataset.size;
+          renderSizeChips();
+          apply();
+        });
+      });
+    }
+    function matchSizeLocal(p, size) {
+      const w = StageLumenProducts.watts(p);
+      if (w === null) return false;
+      if (size === 'small') return w <= 200;
+      if (size === 'medium') return w > 200 && w <= 450;
+      if (size === 'large') return w > 450;
+      return true;
+    }
+
+    function matchSearchLocal(p) {
+      const q = (currentSearch || '').trim().toLowerCase();
+      if (!q) return true;
+      return [p.name, p.model, p.id, p.shortDesc, p.tagline, (p.features || []).join(' ')]
+        .join(' ').toLowerCase().includes(q);
+    }
+
     function apply() {
       const inCat = data.products.filter(function(p){
         return (currentFilter === 'all' || p.category === currentFilter);
       });
       const visible = inCat.filter(function(p){
-        return (currentSub === 'all' || p.sub === currentSub);
+        return (currentSub === 'all' || p.sub === currentSub)
+          && matchSearchLocal(p)
+          && (currentSize === 'all' || matchSizeLocal(p, currentSize));
       });
       document.getElementById('visibleCount').textContent = visible.length;
       const tc = document.getElementById('totalCount');
       if (tc) tc.textContent = inCat.length;
-      StageLumenProducts.renderGrid('productGrid', currentFilter, currentSort, currentSub);
+      StageLumenProducts.renderGrid('productGrid', currentFilter, currentSort, currentSub,
+        { search: currentSearch, size: currentSize });
     }
 
     catList.querySelectorAll('.cat-a').forEach(function(b){
@@ -586,6 +637,7 @@
         currentSub = 'all';
         openCat(currentFilter);
         renderSubChips();
+        renderSizeChips();
         apply();
         const u = new URL(location.href);
         u.searchParams.set('cat', currentFilter);
@@ -601,6 +653,7 @@
         catList.querySelectorAll('.sub-a').forEach(function(x){ x.classList.toggle('active', x === b); });
         catList.querySelectorAll('.cat-a').forEach(function(x){ x.classList.toggle('active', x.dataset.cat === currentFilter); });
         renderSubChips();
+        renderSizeChips();
         apply();
         const u = new URL(location.href);
         u.searchParams.set('cat', currentFilter);
@@ -613,8 +666,38 @@
       currentSort = e.target.value; apply();
     });
 
+    // 搜索框（防抖）+ 清除
+    const searchInput = document.getElementById('productSearch');
+    const searchBox = document.getElementById('searchBox');
+    const searchClear = document.getElementById('searchClear');
+    if (currentSearch) { searchInput.value = currentSearch; searchBox.classList.add('has-value'); }
+    let searchTimer = null;
+    searchInput.addEventListener('input', function(){
+      currentSearch = searchInput.value;
+      searchBox.classList.toggle('has-value', !!currentSearch.trim());
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function(){
+        renderSizeChips();
+        apply();
+        const u = new URL(location.href);
+        if (currentSearch.trim()) u.searchParams.set('q', currentSearch.trim()); else u.searchParams.delete('q');
+        history.replaceState(null, '', u.toString());
+      }, 300);
+    });
+    searchClear.addEventListener('click', function(){
+      searchInput.value = '';
+      currentSearch = '';
+      searchBox.classList.remove('has-value');
+      renderSizeChips();
+      apply();
+      const u = new URL(location.href);
+      u.searchParams.delete('q');
+      history.replaceState(null, '', u.toString());
+    });
+
     openCat(currentFilter);
     renderSubChips();
+    renderSizeChips();
     apply();
   })();
 </script>
