@@ -16,12 +16,18 @@
 
 # --- CSS / JS: never cache without revalidating (no more sitewide ?v= bumps) ---
 /assets/css/*
+  X-Debug-Rule: css
   ! Cache-Control
   Cache-Control: public, max-age=60, must-revalidate
 
 /assets/js/*
+  X-Debug-Rule: js
   ! Cache-Control
   Cache-Control: public, max-age=60, must-revalidate
+
+/assets/js/assistant.js
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
 
 # --- media: content-addressed enough (rarely replaced in place), cache for 1 year ---
 /assets/images/*
