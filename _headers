@@ -1,46 +1,39 @@
-/*
-  Cloudflare Pages Headers
-  https://developers.cloudflare.com/pages/configuration/headers/
-*/
+# RiGeBa Lighting — Cloudflare Pages headers
+# Docs: https://developers.cloudflare.com/pages/configuration/headers/
+# NOTE: rules are applied in file order and duplicate header names get joined with a
+# comma, so a narrower rule that changes Cache-Control must detach it first with
+# "! Cache-Control" (otherwise the earlier catch-all value wins in the browser).
 
+# --- security + SEO defaults; HTML/CSS/JS are revalidated on every load ---
 /*
-  Security & Caching for all pages
-*/
-/
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Robots-Tag: index, follow
+  Cache-Control: public, max-age=0, must-revalidate
 
-/*
-  Static assets - long-term caching (1 year, immutable)
-*/
+# --- media: content-addressed enough (rarely replaced in place), cache for 1 year ---
+/assets/images/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
-/*
-  CSS / JS - browser always revalidates (cheap 304 via edge),
-  so a code change goes live WITHOUT rewriting ?v= in all 1000+ HTML files.
-  (2027-01-02: was 1-year immutable, which forced a sitewide version bump every release.)
-*/
-/*.css
-  Content-Type: text/css; charset=utf-8
-  Cache-Control: public, max-age=0, must-revalidate
+/assets/videos/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
 
-/*.js
-  Content-Type: application/javascript; charset=utf-8
-  Cache-Control: public, max-age=0, must-revalidate
+/assets/video/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
 
-/*
-  HTML files - short-term caching (browser must revalidate)
-*/
-  Cache-Control: public, max-age=3600, must-revalidate
+/assets/specs/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
 
-/*
-  SEO & AI bot rules
-*/
-  X-Robots-Tag: index, follow
-
+# --- admin panel: never cache ---
 /admin/*
+  ! Cache-Control
   Cache-Control: no-store, must-revalidate
+  ! X-Robots-Tag
   X-Robots-Tag: noindex, nofollow
