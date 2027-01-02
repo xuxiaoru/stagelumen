@@ -95,9 +95,7 @@
              background:rgba(255,107,0,.10);border:1px solid rgba(255,107,0,.35);color:var(--txt);font-size:12px}
   .prod-card img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:5px;flex:none}
   .prod-card b{color:var(--brand)}
-  .chips{padding:8px 12px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-  .chips button{font-size:11px;padding:4px 9px;border-radius:99px;color:var(--dim)}
-  .chips button.chip-del{padding:2px 6px;color:var(--red);border-color:transparent;background:transparent;font-size:10px}
+  .tools{display:flex;gap:5px;flex-wrap:wrap;padding:8px 12px 0;background:var(--panel2)}
   .composer{padding:10px 12px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:flex-end;background:var(--panel2)}
   .composer textarea{flex:1;min-height:40px;max-height:110px;resize:vertical}
   .tools{display:flex;gap:5px;flex-wrap:wrap;padding:8px 12px 0;background:var(--panel2)}
@@ -171,7 +169,6 @@
     <div class="boxhead" id="threadHead">Select a conversation</div>
     <div class="chatmeta" id="chatMeta" style="display:none"></div>
     <div class="thread" id="thread"><div class="empty">Pick a conversation on the left to reply in real time.</div></div>
-    <div class="chips" id="chips"></div>
     <div class="tools">
       <button id="btnImg" title="Send image (10MB)">🖼 Image</button>
       <button id="btnVid" title="Send video (10MB)">🎬 Video</button>
@@ -214,7 +211,6 @@
 (function(){
   'use strict';
   var TOKEN_KEY = 'sl_admin_token';
-  var CANNED_KEY = 'sl_canned_replies';
   var token = localStorage.getItem(TOKEN_KEY) || '';
   var online = false;
   var current = null;
@@ -227,12 +223,6 @@
   var pendingFiles = [];            // [{key,name,size,type}] uploaded to uploads/chat/
   var pendingProducts = [];         // [{model,name,image,category,url}]
   var uploadBusy = false;
-  var DEFAULT_CANNED = [
-    'Could you share your target quantity and destination port?',
-    'We will send the quotation within 24 hours.',
-    'Yes, OEM logo printing and custom packaging are available.',
-    'Could you leave your email so we can send the spec sheet and price list?'
-  ];
 
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){
@@ -389,47 +379,6 @@
       setPresenceUI(d.presence);
       $('err').innerHTML = '';
     }).catch(function(e){ fail(String(e)); });
-  }
-
-  // ------------------------------------------------------------ canned replies
-  function loadCanned(){
-    try {
-      var v = JSON.parse(localStorage.getItem(CANNED_KEY) || 'null');
-      if (Array.isArray(v) && v.length) return v.filter(function(s){ return typeof s === 'string' && s.trim(); });
-    } catch(e){}
-    return DEFAULT_CANNED.slice();
-  }
-  function renderCanned(){
-    var box = $('chips');
-    box.innerHTML = '';
-    loadCanned().forEach(function(q, i){
-      var b = document.createElement('button');
-      b.textContent = q.length > 46 ? q.slice(0, 46) + '…' : q;
-      b.title = 'Click to insert · right-click to delete';
-      b.onclick = function(){ $('reply').value = q; $('reply').focus(); };
-      b.oncontextmenu = function(ev){
-        ev.preventDefault();
-        var list = loadCanned();
-        list.splice(i, 1);
-        localStorage.setItem(CANNED_KEY, JSON.stringify(list));
-        renderCanned();
-        return false;
-      };
-      box.appendChild(b);
-    });
-    var plus = document.createElement('button');
-    plus.textContent = '＋ Save current text';
-    plus.title = 'Save the composer text as a canned reply';
-    plus.onclick = function(){
-      var t = $('reply').value.trim();
-      if (!t) return;
-      var list = loadCanned();
-      if (list.indexOf(t) !== -1) return;
-      list.push(t);
-      localStorage.setItem(CANNED_KEY, JSON.stringify(list));
-      renderCanned();
-    };
-    box.appendChild(plus);
   }
 
   // ------------------------------------------------------------ queue + search
@@ -776,7 +725,6 @@
   renderQueue = function(rows){ window.__sl_rows = rows; _renderQueue(rows); };
 
   function start(){
-    renderCanned();
     loadQueue();
     // Email alerts deep-link to ?session=<id> so the owner lands on the thread.
     var initial = new URLSearchParams(location.search).get('session');

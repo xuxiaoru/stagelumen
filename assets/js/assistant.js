@@ -349,8 +349,14 @@
       '.sl-msg.bot .sl-att-chip,.sl-msg.human .sl-att-chip{background:#f3f4f6;border-color:#e2e5ea;color:#333}',
       '.sl-att-chip img{width:20px;height:20px;object-fit:cover;border-radius:3px;flex:none}',
       '.sl-att-media{display:block;max-width:100%}',
-      '.sl-att-media img{display:block;max-width:210px;max-height:160px;border-radius:8px;border:1px solid #e2e5ea;background:#fff;cursor:zoom-in}',
-      '.sl-att-media video{display:block;max-width:240px;max-height:180px;border-radius:8px;border:1px solid #e2e5ea;background:#000}',
+      '.sl-att-media img{display:block;max-width:250px;max-height:210px;border-radius:8px;border:1px solid #e2e5ea;background:#fff;cursor:zoom-in}',
+      '.sl-att-media video{display:block;max-width:100%;max-height:300px;width:auto;border-radius:8px;border:1px solid #e2e5ea;background:#000}',
+      'a.sl-att-chip{text-decoration:none;color:inherit;cursor:pointer}',
+      'a.sl-att-chip:hover{border-color:#ff6b00;color:#ff6b00}',
+      '.sl-lightbox{position:fixed;inset:0;z-index:10001;background:rgba(10,12,16,.85);',
+      'display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:28px}',
+      '.sl-lightbox img{max-width:min(94vw,1080px);max-height:88vh;border-radius:10px;',
+      'box-shadow:0 14px 52px rgba(0,0,0,.55);background:#fff}',
       '.sl-prod-chip{cursor:pointer}',
       '.sl-prod-chip a{color:inherit;text-decoration:none}',
       '.sl-note{font-size:11px;color:#888;text-align:center;margin:4px 0 10px}',
@@ -459,14 +465,19 @@
       var isImg = kind.indexOf('image/') === 0 || /\.(png|jpe?g|webp|gif)$/i.test(nm);
       var isVid = kind.indexOf('video/') === 0 || /\.(mp4|mov|m4v|webm)$/i.test(nm);
       if (url && isImg) {
-        return '<a class="sl-att-media" href="' + escHtml(url) + '" target="_blank" rel="noopener">' +
+        return '<a class="sl-att-media sl-zoom" href="' + escHtml(url) + '">' +
           '<img src="' + escHtml(url) + '" alt="' + name + '" loading="lazy" /></a>';
       }
       if (url && isVid) {
-        return '<div class="sl-att-media"><video src="' + escHtml(url) + '" controls preload="metadata"></video></div>';
+        return '<div class="sl-att-media"><video src="' + escHtml(url) + '" controls preload="metadata" playsinline></video></div>';
       }
       var thumb = f._url && isImg ? '<img src="' + escHtml(f._url) + '" alt="" />' : '';
-      return '<span class="sl-att-chip">' + thumb + '📎 ' + name + size + '</span>';
+      var chipInner = thumb + '📎 ' + name + size;
+      if (url) {
+        return '<a class="sl-att-chip" href="' + escHtml(url) + '" download="' +
+          escHtml((f && f.name) || 'file') + '">' + chipInner + '</a>';
+      }
+      return '<span class="sl-att-chip">' + chipInner + '</span>';
     }).join('') + '</div>';
     return html;
   }
@@ -494,7 +505,13 @@
     var ts = fmtTime(createdAt);
     if (ts) line.appendChild(el('span', 'sl-time', ts));
     if (line.childNodes.length) n.appendChild(line);
-    n.appendChild(document.createTextNode(text));
+    var showText = String(text || '');
+    if (files && files.length) {
+      // Media is rendered as thumbnails below; drop the redundant
+      // "[Attached: name]" markers the agent console puts in the text.
+      showText = showText.replace(/\[Attached:[^\]]*\]\s*/g, '').trim();
+    }
+    if (showText) n.appendChild(document.createTextNode(showText));
     if (products && products.length) {
       var pw = document.createElement('div');
       pw.innerHTML = prodRow(products);
@@ -1268,6 +1285,28 @@
     function isWidgetClick(t) {
       return !!(t && t.closest && (t.closest('.sl-asst') || t.closest('[data-chat-open]')));
     }
+    // Full-screen image viewer: opens in place instead of a new browser tab.
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest && e.target.closest('.sl-zoom');
+      if (!a) return;
+      e.preventDefault();
+      var img = a.querySelector('img');
+      var ov = document.createElement('div');
+      ov.className = 'sl-lightbox';
+      ov.setAttribute('role', 'dialog');
+      ov.innerHTML = '<img src="' + escHtml(a.getAttribute('href') || '') + '" alt="' +
+        escHtml((img && img.alt) || '') + '" />';
+      ov.addEventListener('click', function () {
+        if (ov.parentNode) ov.parentNode.removeChild(ov);
+      });
+      document.addEventListener('keydown', function onKey(ev) {
+        if (ev.key === 'Escape' && ov.parentNode) {
+          ov.parentNode.removeChild(ov);
+          document.removeEventListener('keydown', onKey);
+        }
+      });
+      document.body.appendChild(ov);
+    }, true);
     document.addEventListener('click', function (e) {
       if (insideClicks && isWidgetClick(e.target)) insideClicks.add(e);
       e.__slInside = isWidgetClick(e.target);
